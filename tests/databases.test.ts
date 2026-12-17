@@ -3,8 +3,10 @@ import bureau144 from '../data/taiyi_bureau_144.json';
 import calcRules from '../data/taiyi_calculation_rules.json';
 import destiny720 from '../data/taiyi_destiny_720.json';
 import glossaryData from '../data/glossary.json';
+import historicalCases from '../data/historical_cases.json';
 import patternRulesDb from '../data/taiyi_pattern_rules.json';
-import { calculateTaiyiChart } from '../src/engine';
+import { analyzeFourLayers, calculateTaiyiChart } from '../src/engine';
+import { analyzeSanshiIntegration, computeWeightedFourLayerScore } from '../src/engine/research';
 import type { TaiyiInput } from '../src/types/taiyi';
 
 const BASE_DESTINY_INPUT: TaiyiInput = {
@@ -78,5 +80,21 @@ describe('인도명법 720수 천지인 삼수 및 한운 엔진 검증', () => 
     expect(res.destiny!.lifePalace).toBeTruthy();
     expect(res.destiny!.bodyPalace).toBeTruthy();
     expect(res.destiny!.limits.length).toBe(3);
+  });
+
+  it('역사 검증 데이터셋(사건군·대조군), 사계 가중치 모형, 삼식 통합 분석이 정상 동작해야 한다', () => {
+    expect(historicalCases.some((c) => c.type === 'event')).toBe(true);
+    expect(historicalCases.some((c) => c.type === 'control')).toBe(true);
+
+    const layers = analyzeFourLayers({ ...BASE_DESTINY_INPUT, mode: 'year' });
+    const weighted = computeWeightedFourLayerScore(layers, 'annual_biz');
+    expect(weighted.score).toBeGreaterThanOrEqual(5);
+    expect(weighted.score).toBeLessThanOrEqual(98);
+
+    const sanshi = analyzeSanshiIntegration({ ...BASE_DESTINY_INPUT, mode: 'hour' });
+    expect(sanshi.qimen.bureau).toBeGreaterThanOrEqual(1);
+    expect(sanshi.qimen.bureau).toBeLessThanOrEqual(9);
+    expect(sanshi.liuren.monthGeneral).toBeTruthy();
+    expect(sanshi.synthesis).toContain('천시·태을수');
   });
 });

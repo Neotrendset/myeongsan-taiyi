@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, Info, RotateCcw, Sparkles } from 'lucide-react'
 import { BottomAnalysisTabs, RightComparisonPanel } from './components/AnalysisPanels';
 import { GlossaryDrawer, GlossaryView, TermLink } from './components/GlossaryView';
 import { Bureau144ExplorerView, PeriodAnalysisView, SchoolComparisonView } from './components/PeriodAndSchoolViews';
+import { HistoricalCasesView, SanshiIntegrationView } from './components/ResearchAndSanshiViews';
 import { TaiyiChartSvg } from './components/TaiyiChartSvg';
 import { calculateTaiyiChart } from './engine';
 import type {
@@ -18,7 +19,7 @@ import type {
   YearBoundary,
 } from './types/taiyi';
 
-type ActiveView = TaiyiMode | 'period' | 'schools' | 'bureau144' | 'glossary';
+type ActiveView = TaiyiMode | 'period' | 'schools' | 'bureau144' | 'history' | 'sanshi' | 'glossary';
 
 const REGION_PRESETS: Record<string, { lon: number; lat: number; tz: number }> = {
   '대한민국 (서울)': { lon: 126.978, lat: 37.5665, tz: 9 },
@@ -68,7 +69,7 @@ export function App() {
 
   const handleModeSwitch = (view: ActiveView) => {
     setActiveView(view);
-    if (view !== 'period' && view !== 'schools' && view !== 'bureau144' && view !== 'glossary') {
+    if (view !== 'period' && view !== 'schools' && view !== 'bureau144' && view !== 'history' && view !== 'sanshi' && view !== 'glossary') {
       setInput((prev) => ({ ...prev, mode: view }));
     }
   };
@@ -99,7 +100,7 @@ export function App() {
     }));
   };
 
-  const isChartView = activeView !== 'period' && activeView !== 'schools' && activeView !== 'bureau144' && activeView !== 'glossary';
+  const isChartView = activeView !== 'period' && activeView !== 'schools' && activeView !== 'bureau144' && activeView !== 'history' && activeView !== 'sanshi' && activeView !== 'glossary';
 
   return (
     <div className="app-shell">
@@ -167,6 +168,8 @@ export function App() {
             { id: 'period', label: '기간·역검색' },
             { id: 'schools', label: '4대 유파 비교' },
             { id: 'bureau144', label: '144국 조견표' },
+            { id: 'history', label: '역사 검증' },
+            { id: 'sanshi', label: '삼식 통합' },
             { id: 'glossary', label: '용어사전' },
           ].map((tab) => (
             <button
@@ -200,6 +203,10 @@ export function App() {
           <PeriodAnalysisView input={input} />
         ) : activeView === 'bureau144' ? (
           <Bureau144ExplorerView />
+        ) : activeView === 'history' ? (
+          <HistoricalCasesView input={input} />
+        ) : activeView === 'sanshi' ? (
+          <SanshiIntegrationView input={input} />
         ) : activeView === 'glossary' ? (
           <GlossaryView highlightedTermId={highlightedGlossaryId} />
         ) : (

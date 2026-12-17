@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowLeftRight, BookOpen, CheckCircle2, Copy, Download, FileText, Layers, Printer, ShieldAlert } from 'lucide-react';
+import { ArrowLeftRight, BookOpen, CheckCircle2, Copy, Download, FileText, Layers, Printer, ShieldAlert, Sparkles } from 'lucide-react';
 import { analyzeFourLayers } from '../engine';
+import { computeWeightedFourLayerScore, FOUR_LAYER_WEIGHTS, type FourLayerPurpose } from '../engine/research';
 import type { RuleTrace, TaiyiChartResult, TaiyiInput } from '../types/taiyi';
 import { findGlossaryIdForPattern, TermLink } from './GlossaryView';
 
@@ -255,8 +256,11 @@ export const BottomAnalysisTabs: React.FC<BottomAnalysisTabsProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'interpretation' | 'layers' | 'traces' | 'report'>('interpretation');
   const [copied, setCopied] = useState(false);
+  const [copiedAiPrompt, setCopiedAiPrompt] = useState(false);
+  const [layerPurpose, setLayerPurpose] = useState<FourLayerPurpose>('annual_biz');
 
   const fourLayers = analyzeFourLayers(input);
+  const weightedLayer = computeWeightedFourLayerScore(fourLayers, layerPurpose);
 
   const generateMarkdownReport = () => {
     const lines = [
@@ -292,6 +296,36 @@ export const BottomAnalysisTabs: React.FC<BottomAnalysisTabsProps> = ({
     await navigator.clipboard.writeText(generateMarkdownReport());
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const generateAiPrompt = () => {
+    const compactPayload = {
+      dateTime: `${chart.calendar.solarDate.year}-${chart.calendar.solarDate.month}-${chart.calendar.solarDate.day} ${chart.calendar.solarDate.hour}:${chart.calendar.solarDate.minute}`,
+      pillars: `${chart.calendar.yearPillar.hanja} ${chart.calendar.monthPillar.hanja} ${chart.calendar.dayPillar.hanja} ${chart.calendar.hourPillar.hanja}`,
+      school: chart.schoolName,
+      bureau: `${chart.dun === 'yang' ? '양둔' : '음둔'} ${chart.bureau}국 (${chart.governingOrder})`,
+      taiyiPalace: chart.taiyiPalace,
+      hostCount: `${chart.counts.hostCount} (${chart.counts.hostHarmony})`,
+      guestCount: `${chart.counts.guestCount} (${chart.counts.guestHarmony})`,
+      directGate: `${chart.gates.directGateName}(${chart.gates.directGateNature})`,
+      patterns: chart.patterns.map((p) => `${p.nameKr}[${p.polarity}]: ${p.reason}`),
+      question: input.question || '일반 거시 운세 및 주객 세력 해석',
+    };
+    return [
+      `당신은 태을수(太乙數) 원전(《태을금경식경》, 《태을통종보감》, 《태을금약시》)에 정통한 전문 역학 연구자입니다.`,
+      `아래 계산 엔진이 산출한 검증된 명반 JSON 데이터만을 근거로 ${input.interpretationLevel === 'beginner' ? '초보자도 이해하기 쉬운' : '전문가 수준의'} 통변을 작성하세요.`,
+      `[엄격 준수] 제공된 JSON에 없는 신장·격국·수치를 임의로 창작하지 마세요.`,
+      ``,
+      `\`\`\`json`,
+      JSON.stringify(compactPayload, null, 2),
+      `\`\`\``,
+    ].join('\n');
+  };
+
+  const handleCopyAiPrompt = async () => {
+    await navigator.clipboard.writeText(generateAiPrompt());
+    setCopiedAiPrompt(true);
+    setTimeout(() => setCopiedAiPrompt(false), 2000);
   };
 
   const handleDownloadJson = () => {
@@ -406,7 +440,29 @@ export const BottomAnalysisTabs: React.FC<BottomAnalysisTabsProps> = ({
       )}
 
       {activeTab === 'layers' && (
-        <div style={{ overflowX: 'auto' }}>
+        <div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', background: '#faf7f0', padding: '10px 12px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+              <strong style={{ fontSize: '0.84rem' }}>사계 중첩 연구모형:</strong>
+              <select
+                className="form-select"
+                style={{ width: 'auto' }}
+                value={layerPurpose}
+                onChange={(e) => setLayerPurpose(e.target.value as FourLayerPurpose)}
+              >
+                {(Object.keys(FOUR_LAYER_WEIGHTS) as FourLayerPurpose[]).map((k) => (
+                  <option key={k} value={k}>{FOUR_LAYER_WEIGHTS[k].label}</option>
+                ))}
+              </select>
+            </div>
+            <div style={{ fontSize: '0.84rem' }}>
+              가중 통합 지수: <strong>{weightedLayer.score}점</strong>{' '}
+              <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                (세계 {Math.round(weightedLayer.weights.year * 100)}% · 월계 {Math.round(weightedLayer.weights.month * 100)}% · 일계 {Math.round(weightedLayer.weights.day * 100)}% · 시계 {Math.round(weightedLayer.weights.hour * 100)}% — 연구용 제안값)
+              </span>
+            </div>
+          </div>
+          <div style={{ overflowX: 'auto' }}>
           <table className="data-table">
             <thead>
               <tr>
@@ -441,6 +497,7 @@ export const BottomAnalysisTabs: React.FC<BottomAnalysisTabsProps> = ({
               })}
             </tbody>
           </table>
+        </div>
         </div>
       )}
 
@@ -492,6 +549,9 @@ export const BottomAnalysisTabs: React.FC<BottomAnalysisTabsProps> = ({
           <div style={{ display: 'flex', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
             <button type="button" className="btn-secondary" onClick={handleCopyMarkdown}>
               <Copy size={14} /> {copied ? '복사 완료!' : 'Markdown 감명서 복사'}
+            </button>
+            <button type="button" className="btn-secondary" onClick={handleCopyAiPrompt}>
+              <Sparkles size={14} /> {copiedAiPrompt ? 'AI 프롬프트 복사 완료!' : 'AI 통변용 프롬프트 복사'}
             </button>
             <button type="button" className="btn-secondary" onClick={handleDownloadJson}>
               <Download size={14} /> JSON 명반 다운로드
