@@ -26,6 +26,7 @@ const BASE_DESTINY_INPUT: TaiyiInput = {
   useTrueSolarTime: false,
   question: '',
   school: 'jinjing',
+  calendarMode: 'modern',
   yearBoundary: 'source',
   dayBoundary: '23:00',
   dunOverride: 'auto',

@@ -24,6 +24,7 @@ const BASE_INPUT: TaiyiInput = {
   useTrueSolarTime: false,
   question: '',
   school: 'jinjing',
+  calendarMode: 'modern',
   yearBoundary: 'source',
   dayBoundary: '23:00',
   dunOverride: 'auto',
@@ -156,5 +157,12 @@ describe('태을 구궁·십육신·음양둔 절기 경계 검증', () => {
       mode: 'day',
     });
     expect(found.length).toBeGreaterThan(0);
+  });
+
+  it('고전 상수(장세·삭법) 역법 모드와 현대 JDN 역법 모드가 각각 독립적으로 계산되어야 한다', () => {
+    const modernMonth = calculateTaiyiChart({ ...BASE_INPUT, mode: 'month', calendarMode: 'modern' });
+    const classicalMonth = calculateTaiyiChart({ ...BASE_INPUT, mode: 'month', calendarMode: 'classical' });
+    expect(modernMonth.accumulatedNumber).not.toBe(classicalMonth.accumulatedNumber);
+    expect(classicalMonth.traces[0].title).toContain('고전 장세법');
   });
 });

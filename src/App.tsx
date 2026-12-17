@@ -1,12 +1,11 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, Info, RotateCcw, Sparkles } from 'lucide-react';
 import { BottomAnalysisTabs, RightComparisonPanel } from './components/AnalysisPanels';
-import { GlossaryDrawer, GlossaryView, TermLink } from './components/GlossaryView';
-import { Bureau144ExplorerView, PeriodAnalysisView, SchoolComparisonView } from './components/PeriodAndSchoolViews';
-import { HistoricalCasesView, SanshiIntegrationView } from './components/ResearchAndSanshiViews';
-import { TaiyiChartSvg } from './components/TaiyiChartSvg';
+import { GlossaryDrawer, TermLink } from './components/GlossaryView';
+import { TaiyiChartSvg, type LocationInspection } from './components/TaiyiChartSvg';
 import { calculateTaiyiChart } from './engine';
 import type {
+  CalendarMode,
   ChartOrientation,
   DayBoundary,
   DunType,
@@ -18,6 +17,23 @@ import type {
   TaiyiMode,
   YearBoundary,
 } from './types/taiyi';
+
+const GlossaryView = lazy(() => import('./components/GlossaryView').then((m) => ({ default: m.GlossaryView })));
+const Bureau144ExplorerView = lazy(() =>
+  import('./components/PeriodAndSchoolViews').then((m) => ({ default: m.Bureau144ExplorerView }))
+);
+const PeriodAnalysisView = lazy(() =>
+  import('./components/PeriodAndSchoolViews').then((m) => ({ default: m.PeriodAnalysisView }))
+);
+const SchoolComparisonView = lazy(() =>
+  import('./components/PeriodAndSchoolViews').then((m) => ({ default: m.SchoolComparisonView }))
+);
+const HistoricalCasesView = lazy(() =>
+  import('./components/ResearchAndSanshiViews').then((m) => ({ default: m.HistoricalCasesView }))
+);
+const SanshiIntegrationView = lazy(() =>
+  import('./components/ResearchAndSanshiViews').then((m) => ({ default: m.SanshiIntegrationView }))
+);
 
 type ActiveView = TaiyiMode | 'period' | 'schools' | 'bureau144' | 'history' | 'sanshi' | 'glossary';
 
@@ -46,6 +62,7 @@ const INITIAL_INPUT: TaiyiInput = {
   useTrueSolarTime: false,
   question: '',
   school: 'jinjing',
+  calendarMode: 'modern',
   yearBoundary: 'source',
   dayBoundary: '23:00',
   dunOverride: 'auto',
@@ -61,6 +78,7 @@ export function App() {
   const [activeView, setActiveView] = useState<ActiveView>('year');
   const [input, setInput] = useState<TaiyiInput>(INITIAL_INPUT);
   const [selectedTrace, setSelectedTrace] = useState<RuleTrace | null>(null);
+  const [locationInspection, setLocationInspection] = useState<LocationInspection | null>(null);
   const [mobileSettingsOpen, setMobileSettingsOpen] = useState<boolean>(false);
   const [drawerTermId, setDrawerTermId] = useState<string | null>(null);
   const [highlightedGlossaryId, setHighlightedGlossaryId] = useState<string | null>(null);
@@ -159,19 +177,24 @@ export function App() {
 
       {/* Main Content */}
       <main className="main-container">
-        {activeView === 'schools' ? (
-          <SchoolComparisonView input={input} />
-        ) : activeView === 'period' ? (
-          <PeriodAnalysisView input={input} />
-        ) : activeView === 'bureau144' ? (
-          <Bureau144ExplorerView />
-        ) : activeView === 'history' ? (
-          <HistoricalCasesView input={input} />
-        ) : activeView === 'sanshi' ? (
-          <SanshiIntegrationView input={input} />
-        ) : activeView === 'glossary' ? (
-          <GlossaryView highlightedTermId={highlightedGlossaryId} />
-        ) : (
+        <Suspense fallback={<div className="card" style={{ textAlign: 'center', padding: '40px' }}>모듈을 불러오는 중...</div>}>
+          {activeView === 'schools' ? (
+            <SchoolComparisonView input={input} />
+          ) : activeView === 'period' ? (
+            <PeriodAnalysisView input={input} />
+          ) : activeView === 'bureau144' ? (
+            <Bureau144ExplorerView />
+          ) : activeView === 'history' ? (
+            <HistoricalCasesView input={input} />
+          ) : activeView === 'sanshi' ? (
+            <SanshiIntegrationView input={input} />
+          ) : activeView === 'glossary' ? (
+            <GlossaryView highlightedTermId={highlightedGlossaryId} />
+          ) : (
+            <></>
+          )}
+        </Suspense>
+        {isChartView && (
           <>
             <div className="workspace-grid">
               {/* Left Panel: Inputs & Settings */}
@@ -326,18 +349,31 @@ export function App() {
                   <hr style={{ border: 'none', borderTop: '1px solid var(--border-color)', margin: '10px 0' }} />
 
                   {/* Calculation Settings */}
-                  <div className="form-group">
-                    <label className="form-label">적용 원전 (유파 프로필)</label>
-                    <select
-                      className="form-select"
-                      value={input.school}
-                      onChange={(e) => setInput((p) => ({ ...p, school: e.target.value as SchoolId }))}
-                    >
-                      <option value="jinjing">태을금경식경 (太乙金鏡式經)</option>
-                      <option value="tongzong">태을통종보감 (太乙統宗寶鑑)</option>
-                      <option value="taojinge">태을도금가 (太乙淘金歌)</option>
-                      <option value="taiyiju">태을국 (太乙局)</option>
-                    </select>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label className="form-label">적용 원전 (유파)</label>
+                      <select
+                        className="form-select"
+                        value={input.school}
+                        onChange={(e) => setInput((p) => ({ ...p, school: e.target.value as SchoolId }))}
+                      >
+                        <option value="jinjing">태을금경식경</option>
+                        <option value="tongzong">태을통종보감</option>
+                        <option value="taojinge">태을도금가</option>
+                        <option value="taiyiju">태을국</option>
+                      </select>
+                    </div>
+                    <div className="form-group">
+                      <label className="form-label">역법 계산 모드</label>
+                      <select
+                        className="form-select"
+                        value={input.calendarMode}
+                        onChange={(e) => setInput((p) => ({ ...p, calendarMode: e.target.value as CalendarMode }))}
+                      >
+                        <option value="modern">현대 천문·JDN</option>
+                        <option value="classical">고전 상수(장세·삭법)</option>
+                      </select>
+                    </div>
                   </div>
 
                   <div className="form-row">
@@ -515,7 +551,40 @@ export function App() {
                   </button>
                 </div>
 
-                <TaiyiChartSvg chart={chart} onSelectTrace={setSelectedTrace} />
+                <TaiyiChartSvg chart={chart} onSelectTrace={setSelectedTrace} onInspectLocation={setLocationInspection} />
+
+                {/* Full Location Inspector (all overlapping spirits/generals/gates) */}
+                {locationInspection && locationInspection.items.length > 0 && (
+                  <div
+                    style={{
+                      marginTop: '10px',
+                      padding: '10px 12px',
+                      background: '#f8fafc',
+                      border: '1px solid #cbd5e1',
+                      borderRadius: '8px',
+                      fontSize: '0.8rem',
+                    }}
+                  >
+                    <div style={{ fontWeight: 700, marginBottom: '6px', color: '#1e293b' }}>
+                      {locationInspection.title}
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      {locationInspection.items.map((item, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          className="btn-secondary"
+                          style={{ padding: '4px 8px', fontSize: '0.76rem' }}
+                          onClick={() => item.trace && setSelectedTrace(item.trace)}
+                        >
+                          <strong>{item.label}</strong>
+                          <span style={{ color: '#64748b' }}>· {item.role}</span>
+                          {item.grade && <span className="badge badge-neutral">{item.grade}</span>}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* Selected Trace Quick Inspector */}
                 {selectedTrace && (

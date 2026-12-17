@@ -65,11 +65,13 @@ export function calculateDestinyAnalysis(params: {
 }): DestinyAnalysis {
   const { input, calendar, bureau, dun, taiyiPalace } = params;
 
-  // 고금도서집성 제698권: 천지인 삼수 구조 (총수 -> 720 천수 -> 72 지수 -> 12 인수)
-  // 절기 경과일수 근사 (15일 주기 내 경과일)
+  // 고금도서집성 제698권: N = Z(조수) + Y(세실수) + Q(절기 성수) + 10000*d(절후일수)
+  const Z = destinyData.ancestorNumber ?? 10155219;
+  const Y = input.year + (calendar.monthPillar.index60 + 1) * 12;
+  const termMap = destinyData.solarTermNumbers as Record<string, number>;
+  const Q = termMap[calendar.solarTerm] ?? 1;
   const dayInTerm = (calendar.solarDate.day - 1) % 15;
-  const baseCount = (calendar.yearPillar.index60 + 1) * 100 + (calendar.monthPillar.index60 + 1) * 10 + dayInTerm * 10000;
-  const totalNumber = baseCount + calendar.hourPillar.index60 + 1;
+  const totalNumber = Z + Y + Q + dayInTerm * 10000 + (calendar.hourPillar.index60 + 1);
   const heaven720 = mod1(totalNumber, 720);
   const earth72 = mod1(heaven720, 72);
   const human12 = mod1(earth72, 12);

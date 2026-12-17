@@ -6,6 +6,7 @@ export type DayBoundary = '23:00' | '23:30' | '00:00';
 export type ChartOrientation = 'southTop' | 'northTop';
 export type HanjaDisplay = 'both' | 'kr' | 'hanja';
 export type InterpretationLevel = 'beginner' | 'expert' | 'researcher';
+export type CalendarMode = 'modern' | 'classical';
 export type VerificationStatus = 'source_reviewed' | 'classical_formula' | 'experimental_model';
 export type VerificationGrade = 'A' | 'B' | 'C' | 'D';
 
@@ -27,6 +28,7 @@ export interface TaiyiInput {
   question: string;
   // Calculation settings
   school: SchoolId;
+  calendarMode: CalendarMode;
   yearBoundary: YearBoundary;
   dayBoundary: DayBoundary;
   dunOverride: 'auto' | DunType;

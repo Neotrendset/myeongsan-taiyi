@@ -2,9 +2,15 @@ import React from 'react';
 import { getPalaceInfo, GRID_ORDER, SIXTEEN_SPIRITS } from '../engine/math';
 import type { HanjaDisplay, RuleTrace, TaiyiChartResult } from '../types/taiyi';
 
+export interface LocationInspection {
+  title: string;
+  items: Array<{ label: string; role: string; grade?: string; trace?: RuleTrace }>;
+}
+
 interface TaiyiChartSvgProps {
   chart: TaiyiChartResult;
   onSelectTrace: (trace: RuleTrace) => void;
+  onInspectLocation?: (inspection: LocationInspection) => void;
 }
 
 function formatLabel(kr: string, hanja: string, mode: HanjaDisplay): string {
@@ -20,7 +26,7 @@ const GENERAL_HANJA: Record<string, string> = {
   객참: '客參',
 };
 
-export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTrace }) => {
+export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTrace, onInspectLocation }) => {
   const { input, taiyiPalace, spirits, counts, gates } = chart;
   const orientation = input.orientation;
   const hanjaMode = input.hanjaDisplay;
@@ -105,7 +111,18 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
               key={sp.order}
               style={{ cursor: placed.length > 0 ? 'pointer' : 'default' }}
               onClick={() => {
-                if (placed.length > 0) onSelectTrace(placed[0].ruleTrace);
+                if (placed.length > 0) {
+                  onSelectTrace(placed[0].ruleTrace);
+                  onInspectLocation?.({
+                    title: `${sp.positionKr}(${sp.position}) · ${sp.nameKr}(${sp.name}) 방위 전체 신장 (${placed.length}개)`,
+                    items: placed.map((p) => ({
+                      label: `${p.nameKr}(${p.hanja})`,
+                      role: p.role,
+                      grade: p.ruleTrace.grade,
+                      trace: p.ruleTrace,
+                    })),
+                  });
+                }
               }}
             >
               <path
@@ -190,6 +207,26 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                 key={palaceId}
                 style={{ cursor: 'pointer' }}
                 onClick={() => {
+                  const allSpiritsInPalace = spirits.filter((s) => s.palace === palaceId);
+                  const items: LocationInspection['items'] = [];
+                  if (isTaiyi) {
+                    const tTrace = chart.traces.find((t) => t.id === 'trace-taiyi-palace');
+                    items.push({ label: '태을(太乙)', role: `${chart.governingOrder} 중심 별`, grade: tTrace?.grade, trace: tTrace });
+                  }
+                  for (const s of allSpiritsInPalace) {
+                    items.push({ label: `${s.nameKr}(${s.hanja})`, role: s.role, grade: s.ruleTrace.grade, trace: s.ruleTrace });
+                  }
+                  if (counts.hostGeneral === palaceId) items.push({ label: '주장(主將)', role: `주산(${counts.hostCount}) 대장` });
+                  if (counts.hostViceGeneral === palaceId) items.push({ label: '주참장(主參將)', role: '주산 보조 참장' });
+                  if (counts.guestGeneral === palaceId) items.push({ label: '객장(客將)', role: `객산(${counts.guestCount}) 대장` });
+                  if (counts.guestViceGeneral === palaceId) items.push({ label: '객참장(客參將)', role: '객산 보조 참장' });
+                  if (gate && !isCenter) items.push({ label: `${gate.nameKr}(${gate.nameHanja})`, role: `팔문 · ${gate.nature}`, grade: gates.trace.grade, trace: gates.trace });
+
+                  onInspectLocation?.({
+                    title: `${palaceId}궁(${pInfo.trigramKr}·${pInfo.direction}) 전체 배치 상세`,
+                    items,
+                  });
+
                   if (isTaiyi) {
                     const tTrace = chart.traces.find((t) => t.id === 'trace-taiyi-palace');
                     if (tTrace) onSelectTrace(tTrace);

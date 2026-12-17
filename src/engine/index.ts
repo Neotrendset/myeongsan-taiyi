@@ -29,7 +29,7 @@ export function calculateTaiyiChart(input: TaiyiInput): TaiyiChartResult {
   });
 
   const profile = getSchoolProfile(input.school);
-  const acc = calculateAccumulation(input.mode, calendar, input.school);
+  const acc = calculateAccumulation(input.mode, calendar, input.school, input.calendarMode ?? 'modern');
   const bur = calculateBureauAndDun({
     accumulatedNumber: acc.accumulatedNumber,
     mode: input.mode,
