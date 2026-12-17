@@ -1,0 +1,24 @@
+{
+  "yang": [
+    { "bureau": 1, "taiyi": 1, "wenchang": "武德", "hostCount": 7, "shiji": "大武", "guestCount": 13 },
+    { "bureau": 16, "taiyi": 7, "wenchang": "天道", "hostCount": 1, "shiji": "太簇", "guestCount": 33 },
+    { "bureau": 23, "taiyi": 9, "wenchang": "陰德", "hostCount": 16, "shiji": "武德", "guestCount": 23 },
+    { "bureau": 27, "taiyi": 1, "wenchang": "和德", "hostCount": 31, "shiji": "高叢", "guestCount": 28 },
+    { "bureau": 30, "taiyi": 2, "wenchang": "太陽", "hostCount": 10, "shiji": "武德", "guestCount": 32 }
+  ],
+  "yin": [
+    { "bureau": 2, "taiyi": 9, "wenchang": "高叢", "hostCount": 4, "shiji": "陰主", "guestCount": 17, "jishen": "未" },
+    { "bureau": 3, "taiyi": 9, "wenchang": "太陽", "hostCount": 1, "shiji": "大義", "guestCount": 16, "jishen": "午" },
+    { "bureau": 4, "taiyi": 8, "wenchang": "大炅", "hostCount": 25, "shiji": "陽德", "guestCount": 33, "jishen": "巳" },
+    { "bureau": 5, "taiyi": 8, "wenchang": "大炅", "hostCount": 25, "shiji": "呂申", "guestCount": 30, "jishen": "辰" },
+    { "bureau": 6, "taiyi": 8, "wenchang": "大神", "hostCount": 17, "shiji": "太陽", "guestCount": 26, "jishen": "卯" },
+    { "bureau": 7, "taiyi": 7, "wenchang": "大威", "hostCount": 2, "shiji": "大神", "guestCount": 3, "jishen": "寅" },
+    { "bureau": 8, "taiyi": 7, "wenchang": "天道", "hostCount": 1, "shiji": "大武", "guestCount": 7, "jishen": "丑" },
+    { "bureau": 9, "taiyi": 7, "wenchang": "大武", "hostCount": 7, "shiji": "太簇", "guestCount": 33, "jishen": "子" },
+    { "bureau": 10, "taiyi": 6, "wenchang": "武德", "hostCount": 1, "shiji": "陰德", "guestCount": 34, "jishen": "亥" },
+    { "bureau": 11, "taiyi": 6, "wenchang": "太簇", "hostCount": 6, "shiji": "陽德", "guestCount": 36, "jishen": "戌" },
+    { "bureau": 12, "taiyi": 6, "wenchang": "陰主", "hostCount": 35, "shiji": "呂申", "guestCount": 23, "jishen": "酉" },
+    { "bureau": 71, "taiyi": 1, "wenchang": "和德", "hostCount": 31, "shiji": "大神", "guestCount": 16, "jishen": "戌" },
+    { "bureau": 72, "taiyi": 1, "wenchang": "和德", "hostCount": 31, "shiji": "大義", "guestCount": 25, "jishen": "酉" }
+  ]
+}

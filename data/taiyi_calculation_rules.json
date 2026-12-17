@@ -1,0 +1,122 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "sources": [
+      "太乙金鏡式經 (王希明)",
+      "太乙統宗寶鑑 (曉山老人)",
+      "太乙秘書",
+      "古今圖書集成 第697~702卷"
+    ],
+    "grades": {
+      "A": "원전에서 산출 근거를 직접 확인",
+      "B": "원전 근거는 확인하였으나 세부 산법 또는 예외 검증 필요",
+      "C": "후대 문헌·공개 구현을 통한 보조 확인 필요",
+      "D": "추가 원전 대조 및 조사 필요"
+    }
+  },
+  "accumulationRules": [
+    {
+      "rule_id": "TY-ACC-YEAR-JINJING",
+      "name": "금경식경 세계 적년",
+      "source": "太乙金鏡式經 卷一",
+      "grade": "A",
+      "formula": "A_y = 1937281 + (Y - 724) = Y + 1936557",
+      "baseYear": 724,
+      "baseAccumulatedYear": 1937281
+    },
+    {
+      "rule_id": "TY-ACC-YEAR-TONGZONG",
+      "name": "통종보감 세계 적년",
+      "source": "太乙統宗寶鑑 卷一",
+      "grade": "A",
+      "formula": "A_y = 11155219 + (Y - 1303) = Y + 11153916",
+      "baseYear": 1303,
+      "baseAccumulatedYear": 11155219
+    },
+    {
+      "rule_id": "TY-ACC-MONTH-JINJING",
+      "name": "금경식경 월계 적월 상수",
+      "source": "太乙金鏡式經 卷一",
+      "grade": "B",
+      "constants": { "zhangsui": 657, "zhangyue": 8726, "runcha": 20, "miao": 27, "miaofa": 200 },
+      "formula": "A_m = floor((A_y * 8726) / 657) + monthOffset"
+    },
+    {
+      "rule_id": "TY-ACC-DAY-MODERN",
+      "name": "현대 등가 적일 (JDN 기준)",
+      "source": "현대 천문·역법 기준일 변환",
+      "grade": "B",
+      "formula": "A_d = A_{d,ref} + JDN(t) - JDN(t_{ref})"
+    },
+    {
+      "rule_id": "TY-ACC-HOUR-TONGZONG",
+      "name": "시계 적시 기본식",
+      "source": "太乙統宗寶鑑 卷一",
+      "grade": "B",
+      "formula": "A_h = 12 * (A_d - 1) + h"
+    }
+  ],
+  "spiritRules": [
+    {
+      "rule_id": "TY-TAIYI-PALACE",
+      "name": "태을 24주기 행궁",
+      "source": "太乙金鏡式經 卷一 · 推太乙所在法",
+      "grade": "A",
+      "cycle": 24,
+      "dwell": 3,
+      "yangOrder": [1, 2, 3, 4, 6, 7, 8, 9],
+      "yinOrder": [9, 8, 7, 6, 4, 3, 2, 1],
+      "excludedPalaces": [5]
+    },
+    {
+      "rule_id": "TY-WENCHANG-18",
+      "name": "천목(문창) 18주기",
+      "source": "太乙金鏡式經 卷一·卷三",
+      "grade": "A",
+      "cycle": 18,
+      "yangSequence": ["武德", "太簇", "陰主", "陰德", "陰德", "大義", "地主", "陽德", "和德", "呂申", "高叢", "太陽", "大炅", "大神", "大威", "天道", "大武", "大武"],
+      "yinSequence": ["呂申", "高叢", "太陽", "大炅", "大炅", "大神", "大威", "天道", "大武", "武德", "太簇", "陰主", "陰德", "大義", "地主", "陽德", "和德", "和德"]
+    },
+    {
+      "rule_id": "TY-JISHEN-12",
+      "name": "계신 12주기 역행",
+      "source": "太乙金鏡式經 卷一",
+      "grade": "A",
+      "cycle": 12,
+      "yangSequence": ["寅", "丑", "子", "亥", "戌", "酉", "申", "未", "午", "巳", "辰", "卯"],
+      "yinSequence": ["申", "未", "午", "巳", "辰", "卯", "寅", "丑", "子", "亥", "戌", "酉"]
+    },
+    {
+      "rule_id": "TY-WUFU-225",
+      "name": "오복태을 225년 소주기",
+      "source": "太乙統宗寶鑑 卷七",
+      "grade": "A",
+      "constants": { "bigCycle": 2250, "smallCycle": 225, "dwell": 45, "offset": 115 },
+      "palaceOrder": [1, 3, 9, 7, 5]
+    },
+    {
+      "rule_id": "TY-SISHEN-36",
+      "name": "사신 36년 소주기",
+      "source": "太乙統宗寶鑑 卷七",
+      "grade": "B",
+      "constants": { "bigCycle": 360, "smallCycle": 36, "dwell": 3 }
+    },
+    {
+      "rule_id": "TY-THREE-BASES",
+      "name": "군기·신기·민기 (삼기)",
+      "source": "太乙統宗寶鑑 卷七",
+      "grade": "D",
+      "status": "pending_verification"
+    }
+  ],
+  "countRules": {
+    "rule_id": "TY-THREE-COUNTS",
+    "source": "太乙金鏡式經 卷二",
+    "grade": "A",
+    "mainPalaces": { "子": 8, "艮": 3, "卯": 4, "巽": 9, "午": 2, "坤": 7, "酉": 6, "乾": 1 },
+    "intercardinalSpirits": ["丑", "寅", "辰", "巳", "未", "申", "戌", "亥"],
+    "intercardinalStartValue": 1,
+    "generalRule": "산수 일의 자리 (10의 배수는 1궁 특수 처리, 5궁 허용)",
+    "viceGeneralRule": "(대장 * 3) % 10"
+  }
+}

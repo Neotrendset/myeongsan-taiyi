@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "source": "古今圖書集成 第697~702卷 · 太乙人道命法",
+    "grade": "A~B",
+    "structure": "총수(N) -> 720 천수(T = N mod 720) -> 72 지수(E = T mod 72) -> 12 인수(H = E mod 12)"
+  },
+  "fiveYuan": [
+    { "yuan": 1, "name": "갑자원", "hanja": "甲子元", "range": [1, 72], "startGanzhi": "甲子", "endGanzhi": "乙亥" },
+    { "yuan": 2, "name": "병자원", "hanja": "丙子元", "range": [73, 144], "startGanzhi": "丙子", "endGanzhi": "丁亥" },
+    { "yuan": 3, "name": "무자원", "hanja": "戊子元", "range": [145, 216], "startGanzhi": "戊子", "endGanzhi": "己亥" },
+    { "yuan": 4, "name": "경자원", "hanja": "庚子元", "range": [217, 288], "startGanzhi": "庚子", "endGanzhi": "辛亥" },
+    { "yuan": 5, "name": "임자원", "hanja": "壬子元", "range": [289, 360], "startGanzhi": "壬子", "endGanzhi": "癸亥" }
+  ],
+  "seriesComparison": {
+    "series1Count": 360,
+    "series2Count": 360,
+    "totalPositions": 720,
+    "note": "고금도서집성 제697권의 두 계열 360국(총 720수) 대조용 스키마"
+  },
+  "twelvePalaces": [
+    "명궁(命宮)", "형제(兄弟)", "부처(夫妻)", "자녀(子女)",
+    "재백(財帛)", "질액(疾厄)", "천이(遷移)", "노복(奴僕)",
+    "관록(官祿)", "전택(田宅)", "복덕(福德)", "부모(父母)"
+  ],
+  "limits": [
+    { "id": "dayou", "name": "대유한(大游限)", "periodYears": 36, "source": "古今圖書集成 第698卷" },
+    { "id": "yangjiu", "name": "양구한(陽九限)", "periodYears": 9, "source": "古今圖書集成 第698卷" },
+    { "id": "bailiu", "name": "백륙한(百六限)", "periodYears": 106, "source": "古今圖書集成 第698卷" },
+    { "id": "xiaoyun", "name": "소운·소한(小運·小限)", "periodYears": 1, "source": "古今圖書集成 第698卷" }
+  ]
+}

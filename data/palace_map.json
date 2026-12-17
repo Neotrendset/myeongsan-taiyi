@@ -1,0 +1,32 @@
+{
+  "palaces": [
+    { "id": 1, "trigram": "乾", "trigramKr": "건", "direction": "서북", "element": "金", "yinYang": "陽", "type": "間宮" },
+    { "id": 2, "trigram": "離", "trigramKr": "리", "direction": "남", "element": "火", "yinYang": "陰", "type": "正宮" },
+    { "id": 3, "trigram": "艮", "trigramKr": "간", "direction": "동북", "element": "土", "yinYang": "陽", "type": "間宮" },
+    { "id": 4, "trigram": "震", "trigramKr": "진", "direction": "동", "element": "木", "yinYang": "陽", "type": "正宮" },
+    { "id": 5, "trigram": "中", "trigramKr": "중", "direction": "중앙", "element": "土", "yinYang": "中", "type": "中宮" },
+    { "id": 6, "trigram": "兌", "trigramKr": "태", "direction": "서", "element": "金", "yinYang": "陰", "type": "正宮" },
+    { "id": 7, "trigram": "坤", "trigramKr": "곤", "direction": "서남", "element": "土", "yinYang": "陰", "type": "間宮" },
+    { "id": 8, "trigram": "坎", "trigramKr": "감", "direction": "북", "element": "水", "yinYang": "陽", "type": "正宮" },
+    { "id": 9, "trigram": "巽", "trigramKr": "손", "direction": "동남", "element": "木", "yinYang": "陰", "type": "間宮" }
+  ],
+  "gridOrder": {
+    "southTop": [9, 2, 7, 4, 5, 6, 3, 8, 1],
+    "northTop": [1, 8, 3, 6, 5, 4, 7, 2, 9]
+  },
+  "taiyiOrder": {
+    "yang": [1, 2, 3, 4, 6, 7, 8, 9],
+    "yin": [9, 8, 7, 6, 4, 3, 2, 1]
+  },
+  "qimenComparison": {
+    "북": { "taiyi": 8, "qimen": 1 },
+    "동북": { "taiyi": 3, "qimen": 8 },
+    "동": { "taiyi": 4, "qimen": 3 },
+    "동남": { "taiyi": 9, "qimen": 4 },
+    "남": { "taiyi": 2, "qimen": 9 },
+    "서남": { "taiyi": 7, "qimen": 2 },
+    "서": { "taiyi": 6, "qimen": 7 },
+    "서북": { "taiyi": 1, "qimen": 6 },
+    "중앙": { "taiyi": 5, "qimen": 5 }
+  }
+}

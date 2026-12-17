@@ -1,0 +1,18 @@
+[
+  { "order": 1, "position": "子", "positionKr": "자", "name": "地主", "nameKr": "지주", "palace": 8, "isIntercardinal": false, "element": "水", "angleDeg": 180 },
+  { "order": 2, "position": "丑", "positionKr": "축", "name": "陽德", "nameKr": "양덕", "palace": 3, "isIntercardinal": false, "element": "土", "angleDeg": 157.5 },
+  { "order": 3, "position": "艮", "positionKr": "간", "name": "和德", "nameKr": "화덕", "palace": 3, "isIntercardinal": true,  "element": "土", "angleDeg": 135 },
+  { "order": 4, "position": "寅", "positionKr": "인", "name": "呂申", "nameKr": "여신", "palace": 3, "isIntercardinal": false, "element": "木", "angleDeg": 112.5 },
+  { "order": 5, "position": "卯", "positionKr": "묘", "name": "高叢", "nameKr": "고총", "palace": 4, "isIntercardinal": false, "element": "木", "angleDeg": 90 },
+  { "order": 6, "position": "辰", "positionKr": "진", "name": "太陽", "nameKr": "태양", "palace": 9, "isIntercardinal": false, "element": "土", "angleDeg": 67.5 },
+  { "order": 7, "position": "巽", "positionKr": "손", "name": "大炅", "nameKr": "대경", "palace": 9, "isIntercardinal": true,  "element": "木", "angleDeg": 45 },
+  { "order": 8, "position": "巳", "positionKr": "사", "name": "大神", "nameKr": "대신", "palace": 9, "isIntercardinal": false, "element": "火", "angleDeg": 22.5 },
+  { "order": 9, "position": "午", "positionKr": "오", "name": "大威", "nameKr": "대위", "palace": 2, "isIntercardinal": false, "element": "火", "angleDeg": 0 },
+  { "order": 10, "position": "未", "positionKr": "미", "name": "天道", "nameKr": "천도", "palace": 7, "isIntercardinal": false, "element": "土", "angleDeg": 337.5 },
+  { "order": 11, "position": "坤", "positionKr": "곤", "name": "大武", "nameKr": "대무", "palace": 7, "isIntercardinal": true,  "element": "土", "angleDeg": 315 },
+  { "order": 12, "position": "申", "positionKr": "신", "name": "武德", "nameKr": "무덕", "palace": 7, "isIntercardinal": false, "element": "金", "angleDeg": 292.5 },
+  { "order": 13, "position": "酉", "positionKr": "유", "name": "太簇", "nameKr": "태족", "palace": 6, "isIntercardinal": false, "element": "金", "angleDeg": 270 },
+  { "order": 14, "position": "戌", "positionKr": "술", "name": "陰主", "nameKr": "음주", "palace": 1, "isIntercardinal": false, "element": "土", "angleDeg": 247.5 },
+  { "order": 15, "position": "乾", "positionKr": "건", "name": "陰德", "nameKr": "음덕", "palace": 1, "isIntercardinal": true,  "element": "金", "angleDeg": 225 },
+  { "order": 16, "position": "亥", "positionKr": "해", "name": "大義", "nameKr": "대의", "palace": 1, "isIntercardinal": false, "element": "水", "angleDeg": 202.5 }
+]

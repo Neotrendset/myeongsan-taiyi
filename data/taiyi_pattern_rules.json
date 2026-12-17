@@ -1,0 +1,41 @@
+{
+  "eightGates": {
+    "baseMapping": [
+      { "order": 1, "id": "kai", "nameKr": "개문", "nameHanja": "開門", "direction": "乾", "palace": 1 },
+      { "order": 2, "id": "xiu", "nameKr": "휴문", "nameHanja": "休門", "direction": "坎", "palace": 8 },
+      { "order": 3, "id": "sheng", "nameKr": "생문", "nameHanja": "生門", "direction": "艮", "palace": 3 },
+      { "order": 4, "id": "shang", "nameKr": "상문", "nameHanja": "傷門", "direction": "震", "palace": 4 },
+      { "order": 5, "id": "du", "nameKr": "두문", "nameHanja": "杜門", "direction": "巽", "palace": 9 },
+      { "order": 6, "id": "jing_bright", "nameKr": "경문(景)", "nameHanja": "景門", "direction": "離", "palace": 2 },
+      { "order": 7, "id": "si", "nameKr": "사문", "nameHanja": "死門", "direction": "坤", "palace": 7 },
+      { "order": 8, "id": "jing_alarm", "nameKr": "경문(驚)", "nameHanja": "驚門", "direction": "兌", "palace": 6 }
+    ],
+    "yearCycle": { "dwellYears": 30, "totalCycle": 240, "order": ["開", "休", "生", "傷", "杜", "景", "死", "驚"] },
+    "hourSolsticeCycle": {
+      "dongzhi": ["開", "生", "驚", "休"],
+      "xiazhi": ["杜", "死", "傷", "景"],
+      "dwellHours": 30,
+      "halfCycle": 120
+    }
+  },
+  "patterns": [
+    { "id": "yan", "nameKr": "엄(掩)", "nameHanja": "掩", "polarity": "凶", "type": "basic", "condition": "시격이 태을궁에 임함", "grade": "A" },
+    { "id": "ji_strike", "nameKr": "격(擊)", "nameHanja": "擊", "polarity": "凶", "type": "basic", "condition": "시격·객장이 태을 인접 또는 주장과 충돌", "grade": "A" },
+    { "id": "po", "nameKr": "박(迫)", "nameHanja": "迫", "polarity": "凶", "type": "basic", "condition": "문창·시격·장수가 태을의 인접 위치에 근접", "grade": "A" },
+    { "id": "qiu", "nameKr": "수(囚)", "nameHanja": "囚", "polarity": "凶", "type": "basic", "condition": "문창 또는 주객 대장·참장이 태을과 동궁", "grade": "A" },
+    { "id": "guan", "nameKr": "관(關)", "nameHanja": "關", "polarity": "凶", "type": "basic", "condition": "주대장과 객대장이 동일 궁에 놓이는 대치 관계", "grade": "B" },
+    { "id": "ge_oppose", "nameKr": "격(格)", "nameHanja": "格", "polarity": "凶", "type": "basic", "condition": "객목(시격) 또는 객장이 태을과 대궁(충궁) 관계", "grade": "A" },
+    { "id": "dui", "nameKr": "대(對)", "nameHanja": "對", "polarity": "注意", "type": "basic", "condition": "문창(주목)과 태을이 대궁(충궁)에서 마주보는 관계", "grade": "B" },
+    { "id": "siguoguo", "nameKr": "사곽고(四郭固)", "nameHanja": "四郭固", "polarity": "注意", "type": "compound", "condition": "동궁·관(關) 등이 복합되어 세력이 고착됨", "grade": "B" },
+    { "id": "siguodu", "nameKr": "사곽두(四郭杜)", "nameHanja": "四郭杜", "polarity": "凶", "type": "compound", "condition": "주대장·객대장 동궁(關)과 함께 객참장·문창이 막히는 복합 차단", "grade": "B" },
+    { "id": "xie", "nameKr": "협(挾)", "nameHanja": "挾", "polarity": "凶", "type": "compound", "condition": "문창과 시격이 태을의 양쪽 인접 궁을 협공", "grade": "B" },
+    { "id": "ti", "nameKr": "제(提)", "nameHanja": "提", "polarity": "注意", "type": "basic", "condition": "장수가 중궁(5궁)에 갇히거나 견제 관계 성립", "grade": "B" },
+    { "id": "gu", "nameKr": "고(固)", "nameHanja": "固", "polarity": "吉", "type": "basic", "condition": "주산 화(和) 및 흉격 최소화로 수성이 견고함", "grade": "B" },
+    { "id": "du_block", "nameKr": "두(杜)", "nameHanja": "杜", "polarity": "注意", "type": "basic", "condition": "주산·객산 모두 불화(不和)하여 흐름이 막힘", "grade": "B" },
+    { "id": "jufa", "nameKr": "구발(具發)", "nameHanja": "具發", "polarity": "吉", "type": "basic", "condition": "주산과 객산이 모두 화(和)를 이루는 길격", "grade": "B" }
+  ],
+  "harmonyExamples": {
+    "7": { "classification": "單陽", "harmony": "不和", "source": "太乙金鏡式經 陽遁1局" },
+    "13": { "classification": "陰陽雜", "harmony": "不和", "source": "太乙金鏡式經 陽遁1局" }
+  }
+}

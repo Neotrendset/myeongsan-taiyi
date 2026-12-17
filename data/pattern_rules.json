@@ -1,0 +1,12 @@
+[
+  { "id": "yan", "nameKr": "엄(掩)", "nameHanja": "掩", "polarity": "凶", "summary": "덮임·세력 제약", "description": "객목(시격) 또는 문창이 태을과 같은 궁이나 대치 조건에서 세력을 가리는 격국으로, 주체의 시야와 기세가 제약됨을 뜻한다.", "source": "太乙金鏡式經·太乙金鑰匙" },
+  { "id": "po", "nameKr": "박(迫)", "nameHanja": "迫", "polarity": "凶", "summary": "압박·근접", "description": "문창이나 시격이 태을의 인접 궁에 바짝 다가서서 압박하는 형상으로, 내외의 긴장과 촉박한 압력이 작용한다.", "source": "太乙金鏡式經·太乙金鑰匙" },
+  { "id": "ge_oppose", "nameKr": "격(格)", "nameHanja": "格", "polarity": "凶", "summary": "대립·저지", "description": "신장이 태을의 대궁(충궁)에 놓여 정면으로 대립하며 흐름이 막히고 저지되는 격국이다.", "source": "太乙金鏡式經·太乙金鑰匙" },
+  { "id": "ji_strike", "nameKr": "격(擊)", "nameHanja": "擊", "polarity": "凶", "summary": "공격·충돌", "description": "상대 세력(시격·객장)이 태을이나 주체 측을 직접 타격·충돌하는 형태로, 돌발적 경쟁이나 분쟁에 주의해야 한다.", "source": "太乙金鏡式經·太乙金鑰匙" },
+  { "id": "qiu", "nameKr": "수(囚)", "nameHanja": "囚", "polarity": "凶", "summary": "구속·활동 제한", "description": "문창 또는 시격이 태을과 동궁에 갇혀 제 역할을 펴지 못하고 활동이 구속되는 상태이다.", "source": "太乙金鏡式經·太乙金鑰匙" },
+  { "id": "ti", "nameKr": "제(提)", "nameHanja": "提", "polarity": "注意", "summary": "견제·특정 관계", "description": "태을과 신장 사이에 상생·상극 또는 전후 견제 관계가 형성되어 주도권 다툼이 일어나는 구조이다.", "source": "太乙金鑰匙" },
+  { "id": "xie", "nameKr": "협(挾)", "nameHanja": "挾", "polarity": "凶", "summary": "양측에서 제약", "description": "주체와 상대 측 신장이 태을의 양옆에서 협공하듯 배치되어 운신의 폭이 좁아지는 형상이다.", "source": "太乙金鏡式經·太乙金鑰匙" },
+  { "id": "gu", "nameKr": "고(固)", "nameHanja": "固", "polarity": "吉", "summary": "고정·방어", "description": "산수가 안정되고 장수가 본궁을 지켜 방어와 수성이 견고한 상태로, 기존 기반을 지키는 데 유리하다.", "source": "太乙金鑰匙" },
+  { "id": "du_block", "nameKr": "두(杜)", "nameHanja": "杜", "polarity": "注意", "summary": "막힘·차단", "description": "유통과 소통의 통로가 막혀 전진이 더디므로 우회 전략이나 내실 다지기가 필요한 격국이다.", "source": "太乙金鑰匙" },
+  { "id": "jufa", "nameKr": "구발(具發)", "nameHanja": "具發", "polarity": "吉", "summary": "작용 조건의 형성", "description": "주산과 객산이 모두 화(和)를 이루고 장·참장이 막힘 없이 배치되어 계획이 순조롭게 발현되는 길격이다.", "source": "太乙金鏡式經·太乙金鑰匙" }
+]

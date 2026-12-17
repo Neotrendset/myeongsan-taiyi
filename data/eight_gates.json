@@ -1,0 +1,10 @@
+[
+  { "id": "xiu", "nameKr": "휴문", "nameHanja": "休門", "nature": "吉", "meaning": "휴식·안정·회복·조화", "advice": "무리한 확장보다 내부 정비와 휴식, 신뢰 구축에 유리한 시기" },
+  { "id": "sheng", "nameKr": "생문", "nameHanja": "生門", "nature": "大吉", "meaning": "성장·생산·재물·발생", "advice": "신규 사업 개시, 투자, 재물 증식 및 창조적 활동에 매우 길함" },
+  { "id": "shang", "nameKr": "상문", "nameHanja": "傷門", "nature": "凶", "meaning": "손상·충돌·경쟁·쟁투", "advice": "경쟁과 마찰이 강하므로 적극적 공세나 분쟁 대응 외에는 신중해야 함" },
+  { "id": "du", "nameKr": "두문", "nameHanja": "杜門", "nature": "平", "meaning": "폐쇄·차단·은밀함·보류", "advice": "비밀 유지, 연구, 방어적 운영에 적합하며 외부 노출은 자제" },
+  { "id": "jing_bright", "nameKr": "경문(景)", "nameHanja": "景門", "nature": "中吉", "meaning": "드러남·명성·문서·계획", "advice": "문서 계약, 홍보, 학술 발표, 명예와 관련된 일에 유리" },
+  { "id": "si", "nameKr": "사문", "nameHanja": "死門", "nature": "大凶", "meaning": "정체·종결·쇠퇴·전환", "advice": "기존 방식의 종결 및 정리에는 맞으나 신규 개시나 확장은 불리" },
+  { "id": "jing_alarm", "nameKr": "경문(驚)", "nameHanja": "驚門", "nature": "凶", "meaning": "놀람·분쟁·변동·구설", "advice": "돌발 변수와 구설수에 대비하고 계약 조건을 재점검할 필요 있음" },
+  { "id": "kai", "nameKr": "개문", "nameHanja": "開門", "nature": "大吉", "meaning": "개방·시작·진출·개척", "advice": "새로운 출발, 대외 개방, 관직·승진·사업 확장에 길한 문" }
+]

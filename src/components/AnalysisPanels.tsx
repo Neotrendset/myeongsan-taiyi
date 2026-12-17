@@ -1,0 +1,515 @@
+import React, { useState } from 'react';
+import { ArrowLeftRight, BookOpen, CheckCircle2, Copy, Download, FileText, Layers, Printer, ShieldAlert } from 'lucide-react';
+import { analyzeFourLayers } from '../engine';
+import type { RuleTrace, TaiyiChartResult, TaiyiInput } from '../types/taiyi';
+
+interface RightComparisonPanelProps {
+  chart: TaiyiChartResult;
+  onToggleSwap: () => void;
+  onUpdateLabels: (hostLabel: string, guestLabel: string) => void;
+  onSelectTrace: (trace: RuleTrace) => void;
+}
+
+export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
+  chart,
+  onToggleSwap,
+  onUpdateLabels,
+  onSelectTrace,
+}) => {
+  const { counts, patterns, gates, tasIndex, input } = chart;
+  const maxCount = Math.max(counts.hostCount, counts.guestCount, counts.fixedCount, 1);
+
+  const hostName = input.swapHostGuest ? input.guestLabel || '객(상대)' : input.hostLabel || '주(나)';
+  const guestName = input.swapHostGuest ? input.hostLabel || '주(나)' : input.guestLabel || '객(상대)';
+
+  return (
+    <div className="right-panel" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      {/* 주객 비교 카드 */}
+      <div className="card">
+        <div className="card-title">
+          <span>주객 세력 비교 (三算)</span>
+          <button type="button" className="btn-secondary" onClick={onToggleSwap} title="주객 역할 반전 비교">
+            <ArrowLeftRight size={13} /> 주객 반전
+          </button>
+        </div>
+
+        <div className="form-row" style={{ marginBottom: '10px' }}>
+          <div>
+            <label className="form-label">주체(主) 역할</label>
+            <input
+              className="form-input"
+              value={input.hostLabel}
+              onChange={(e) => onUpdateLabels(e.target.value, input.guestLabel)}
+              placeholder="예: 사업주 / 나"
+            />
+          </div>
+          <div>
+            <label className="form-label">상대(客) 역할</label>
+            <input
+              className="form-input"
+              value={input.guestLabel}
+              onChange={(e) => onUpdateLabels(input.hostLabel, e.target.value)}
+              placeholder="예: 경쟁사 / 시장"
+            />
+          </div>
+        </div>
+
+        {/* Bars */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '3px' }}>
+              <span>
+                <strong>주산(主算)</strong> · {hostName}
+              </span>
+              <span>
+                <strong>{counts.hostCount}</strong>{' '}
+                <span className={`badge ${counts.hostHarmony === '和' ? 'badge-good' : 'badge-bad'}`}>
+                  {counts.hostHarmony}
+                </span>
+              </span>
+            </div>
+            <div style={{ height: '9px', background: '#efeae0', borderRadius: '99px', overflow: 'hidden' }}>
+              <div
+                style={{
+                  width: `${Math.round((counts.hostCount / maxCount) * 100)}%`,
+                  height: '100%',
+                  background: '#9e2a2b',
+                }}
+              />
+            </div>
+          </div>
+
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '3px' }}>
+              <span>
+                <strong>객산(客算)</strong> · {guestName}
+              </span>
+              <span>
+                <strong>{counts.guestCount}</strong>{' '}
+                <span className={`badge ${counts.guestHarmony === '和' ? 'badge-good' : 'badge-bad'}`}>
+                  {counts.guestHarmony}
+                </span>
+              </span>
+            </div>
+            <div style={{ height: '9px', background: '#efeae0', borderRadius: '99px', overflow: 'hidden' }}>
+              <div
+                style={{
+                  width: `${Math.round((counts.guestCount / maxCount) * 100)}%`,
+                  height: '100%',
+                  background: '#1d4ed8',
+                }}
+              />
+            </div>
+          </div>
+
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '3px' }}>
+              <span>
+                <strong>정산(定算)</strong> · 기준점
+              </span>
+              <span>
+                <strong>{counts.fixedCount}</strong>
+              </span>
+            </div>
+            <div style={{ height: '7px', background: '#efeae0', borderRadius: '99px', overflow: 'hidden' }}>
+              <div
+                style={{
+                  width: `${Math.round((counts.fixedCount / maxCount) * 100)}%`,
+                  height: '100%',
+                  background: '#64748b',
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div
+          style={{
+            marginTop: '12px',
+            padding: '8px 10px',
+            background: '#faf7f0',
+            borderRadius: '8px',
+            fontSize: '0.79rem',
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: '6px',
+          }}
+        >
+          <div>주장: {counts.hostGeneral}궁 / 주참: {counts.hostViceGeneral}궁</div>
+          <div>객장: {counts.guestGeneral}궁 / 객참: {counts.guestViceGeneral}궁</div>
+          <div>삼재: {counts.threeTalents.heaven}</div>
+          <div>직문: {gates.directGateName}({gates.directGateNature})</div>
+        </div>
+
+        <button
+          type="button"
+          className="btn-secondary"
+          style={{ marginTop: '10px', width: '100%', justifyContent: 'center' }}
+          onClick={() => onSelectTrace(counts.traces[0])}
+        >
+          주산·객산 산출 근거 보기
+        </button>
+      </div>
+
+      {/* 성립 격국 */}
+      <div className="card">
+        <div className="card-title">
+          <span>성립 격국 (格局)</span>
+          <span style={{ fontSize: '0.76rem', color: '#64748b' }}>{patterns.length}건 감지</span>
+        </div>
+        {patterns.length === 0 ? (
+          <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>
+            특수 흉격이나 제약 조건이 강하게 걸리지 않은 평온한 국입니다.
+          </p>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {patterns.map((p) => (
+              <div
+                key={p.id}
+                style={{
+                  padding: '8px 10px',
+                  borderRadius: '8px',
+                  border: '1px solid #e7e0d3',
+                  background: p.polarity === '吉' ? '#f0fdf4' : p.polarity === '凶' ? '#fef2f2' : '#fffbeb',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3px' }}>
+                  <strong style={{ fontSize: '0.84rem' }}>{p.nameKr}</strong>
+                  <span
+                    className={`badge ${
+                      p.polarity === '吉' ? 'badge-good' : p.polarity === '凶' ? 'badge-bad' : 'badge-warn'
+                    }`}
+                  >
+                    {p.polarity} · {p.summary}
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.78rem', color: '#475569' }}>{p.reason}</div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* 연구용 TAS 지수 */}
+      <div className="card">
+        <div className="card-title">
+          <span>태을 길흉 연구지수 (TAS)</span>
+          <span
+            className={`badge ${
+              tasIndex.grade.includes('吉') ? 'badge-good' : tasIndex.grade === '平' ? 'badge-neutral' : 'badge-bad'
+            }`}
+          >
+            {tasIndex.total}점 ({tasIndex.grade})
+          </span>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '4px', textAlign: 'center', fontSize: '0.75rem' }}>
+          <div style={{ background: '#f8f5ee', padding: '6px 2px', borderRadius: '6px' }}>
+            <div style={{ color: '#64748b' }}>TPI</div>
+            <strong>{tasIndex.tpi}</strong>
+          </div>
+          <div style={{ background: '#f8f5ee', padding: '6px 2px', borderRadius: '6px' }}>
+            <div style={{ color: '#64748b' }}>HGI</div>
+            <strong>{tasIndex.hgi}</strong>
+          </div>
+          <div style={{ background: '#f8f5ee', padding: '6px 2px', borderRadius: '6px' }}>
+            <div style={{ color: '#64748b' }}>SRI</div>
+            <strong>{tasIndex.sri}</strong>
+          </div>
+          <div style={{ background: '#f8f5ee', padding: '6px 2px', borderRadius: '6px' }}>
+            <div style={{ color: '#64748b' }}>GSI</div>
+            <strong>{tasIndex.gsi}</strong>
+          </div>
+          <div style={{ background: '#f8f5ee', padding: '6px 2px', borderRadius: '6px' }}>
+            <div style={{ color: '#64748b' }}>PCI</div>
+            <strong>{tasIndex.pci}</strong>
+          </div>
+        </div>
+        <p style={{ margin: '8px 0 0', fontSize: '0.72rem', color: '#64748b', lineHeight: 1.4 }}>
+          <ShieldAlert size={11} style={{ verticalAlign: '-1px', marginRight: '3px' }} />
+          {tasIndex.disclaimer}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+interface BottomAnalysisTabsProps {
+  chart: TaiyiChartResult;
+  input: TaiyiInput;
+  selectedTrace: RuleTrace | null;
+  onSelectTrace: (trace: RuleTrace) => void;
+}
+
+export const BottomAnalysisTabs: React.FC<BottomAnalysisTabsProps> = ({
+  chart,
+  input,
+  selectedTrace,
+  onSelectTrace,
+}) => {
+  const [activeTab, setActiveTab] = useState<'interpretation' | 'layers' | 'traces' | 'report'>('interpretation');
+  const [copied, setCopied] = useState(false);
+
+  const fourLayers = analyzeFourLayers(input);
+
+  const generateMarkdownReport = () => {
+    const lines = [
+      `# 명산컨설팅 태을신수(太乙神數) 감명서`,
+      `- **일시**: ${chart.calendar.solarDate.year}-${String(chart.calendar.solarDate.month).padStart(2, '0')}-${String(chart.calendar.solarDate.day).padStart(2, '0')} ${String(chart.calendar.solarDate.hour).padStart(2, '0')}:${String(chart.calendar.solarDate.minute).padStart(2, '0')} (${chart.calendar.lunarText}, 절기: ${chart.calendar.solarTerm})`,
+      `- **사주 간지**: ${chart.calendar.yearPillar.hanja}年 ${chart.calendar.monthPillar.hanja}月 ${chart.calendar.dayPillar.hanja}日 ${chart.calendar.hourPillar.hanja}時`,
+      `- **적용 원전**: ${chart.schoolName} (${chart.schoolHanja})`,
+      `- **국수 및 태을**: ${chart.dun === 'yang' ? '양둔' : '음둔'} ${chart.bureau}국 · 태을 ${chart.taiyiPalace}궁 · 직문 ${chart.gates.directGateName}(${chart.gates.directGateHanja})`,
+      `- **적수**: ${chart.accumulatedNumber.toLocaleString()} (360주기: ${chart.cycle360}, 24주기: ${chart.taiyiCycle24})`,
+      input.question ? `- **문점 내용**: ${input.question}` : '',
+      ``,
+      `## 1. 종합 통변`,
+      chart.interpretation.summary,
+      ``,
+      `## 2. 주객 세력 분석`,
+      chart.interpretation.hostGuestSummary,
+      `- 주산: ${chart.counts.hostCount} (${chart.counts.hostHarmony}) / 주장 ${chart.counts.hostGeneral}궁`,
+      `- 객산: ${chart.counts.guestCount} (${chart.counts.guestHarmony}) / 객장 ${chart.counts.guestGeneral}궁`,
+      `- 정산: ${chart.counts.fixedCount}`,
+      ``,
+      `## 3. 성립 격국`,
+      ...(chart.patterns.length > 0
+        ? chart.patterns.map((p) => `- **${p.nameKr} [${p.polarity}]**: ${p.reason} (${p.description})`)
+        : ['- 특이 흉격 없음']),
+      ``,
+      `## 4. 실천 권고`,
+      ...chart.interpretation.actionAdvice.map((a) => `- ${a}`),
+    ];
+    return lines.filter(Boolean).join('\n');
+  };
+
+  const handleCopyMarkdown = async () => {
+    await navigator.clipboard.writeText(generateMarkdownReport());
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleDownloadJson = () => {
+    const blob = new Blob([JSON.stringify(chart, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `taiyi-chart-${chart.calendar.solarDate.year}${String(chart.calendar.solarDate.month).padStart(2, '0')}${String(chart.calendar.solarDate.day).padStart(2, '0')}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="card" style={{ marginTop: '16px' }}>
+      <div style={{ display: 'flex', gap: '6px', borderBottom: '1px solid var(--border-color)', paddingBottom: '10px', marginBottom: '14px', flexWrap: 'wrap' }}>
+        <button
+          type="button"
+          className={activeTab === 'interpretation' ? 'btn-primary' : 'btn-secondary'}
+          style={activeTab === 'interpretation' ? { width: 'auto' } : undefined}
+          onClick={() => setActiveTab('interpretation')}
+        >
+          <BookOpen size={14} /> 원전 해석 · 종합 통변
+        </button>
+        <button
+          type="button"
+          className={activeTab === 'layers' ? 'btn-primary' : 'btn-secondary'}
+          style={activeTab === 'layers' ? { width: 'auto' } : undefined}
+          onClick={() => setActiveTab('layers')}
+        >
+          <Layers size={14} /> 세계·월계·일계·시계 통합
+        </button>
+        <button
+          type="button"
+          className={activeTab === 'traces' ? 'btn-primary' : 'btn-secondary'}
+          style={activeTab === 'traces' ? { width: 'auto' } : undefined}
+          onClick={() => setActiveTab('traces')}
+        >
+          <CheckCircle2 size={14} /> 산출 근거 추적 ({chart.traces.length})
+        </button>
+        <button
+          type="button"
+          className={activeTab === 'report' ? 'btn-primary' : 'btn-secondary'}
+          style={activeTab === 'report' ? { width: 'auto' } : undefined}
+          onClick={() => setActiveTab('report')}
+        >
+          <FileText size={14} /> 감명서 · 내보내기
+        </button>
+      </div>
+
+      {activeTab === 'interpretation' && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
+          <div>
+            <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--font-serif)' }}>종합 통변 ({input.interpretationLevel === 'beginner' ? '초급' : input.interpretationLevel === 'expert' ? '전문가' : '연구자'})</h4>
+            <p style={{ fontSize: '0.88rem', lineHeight: 1.6, margin: '0 0 10px' }}>{chart.interpretation.summary}</p>
+            <p style={{ fontSize: '0.86rem', lineHeight: 1.6, margin: '0 0 10px', color: '#334155' }}>
+              {chart.interpretation.hostGuestSummary}
+            </p>
+            <h5 style={{ margin: '12px 0 6px', fontSize: '0.84rem' }}>행동 및 전략 제언</h5>
+            <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.83rem', lineHeight: 1.6 }}>
+              {chart.interpretation.actionAdvice.map((adv, idx) => (
+                <li key={idx}>{adv}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--font-serif)' }}>원전 조문 근거</h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {chart.interpretation.classicalQuotes.map((q, i) => (
+                <div key={i} style={{ background: '#faf7f0', borderLeft: '3px solid #b45309', padding: '10px 12px', borderRadius: '0 8px 8px 0' }}>
+                  <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#9e2a2b', marginBottom: '4px' }}>{q.book}</div>
+                  <div style={{ fontFamily: 'var(--font-serif)', fontSize: '0.86rem', marginBottom: '4px' }}>{q.quote}</div>
+                  <div style={{ fontSize: '0.8rem', color: '#475569' }}>{q.translation}</div>
+                </div>
+              ))}
+            </div>
+
+            {chart.destiny && (
+              <div style={{ marginTop: '14px', background: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: '8px', padding: '12px' }}>
+                <h4 style={{ margin: '0 0 6px', fontSize: '0.9rem', color: '#0369a1' }}>
+                  태을인도명법 개인 명운 ({chart.destiny.elementOrigin})
+                </h4>
+                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '8px' }}>
+                  <span className="badge badge-neutral">720 천수: {chart.destiny.threeNumbers.heaven720}</span>
+                  <span className="badge badge-neutral">72 지수: {chart.destiny.threeNumbers.earth72}</span>
+                  <span className="badge badge-neutral">12 인수: {chart.destiny.threeNumbers.human12}</span>
+                  <span className="badge badge-good">명궁: {chart.destiny.lifePalace}</span>
+                  <span className="badge badge-good">신궁: {chart.destiny.bodyPalace}</span>
+                </div>
+                <p style={{ margin: '0 0 6px', fontSize: '0.82rem' }}>{chart.destiny.innateTemperament}</p>
+                <p style={{ margin: '0 0 4px', fontSize: '0.8rem' }}><strong>직업:</strong> {chart.destiny.career}</p>
+                <p style={{ margin: '0 0 4px', fontSize: '0.8rem' }}><strong>재물:</strong> {chart.destiny.wealth}</p>
+                <p style={{ margin: '0 0 8px', fontSize: '0.8rem' }}><strong>인간관계:</strong> {chart.destiny.relationships}</p>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '6px', marginBottom: '8px' }}>
+                  {chart.destiny.limits.map((lim) => (
+                    <div key={lim.name} style={{ background: '#ffffff', padding: '6px 8px', borderRadius: '6px', border: '1px solid #bae6fd', fontSize: '0.75rem' }}>
+                      <strong>{lim.name}</strong>: {lim.currentSpan}
+                    </div>
+                  ))}
+                </div>
+                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                  {chart.destiny.yearlyFlow.map((yf) => (
+                    <span key={yf.year} className="badge badge-neutral">
+                      {yf.year}({yf.age}세): {yf.palace}궁
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'layers' && (
+        <div style={{ overflowX: 'auto' }}>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>사계 층위</th>
+                <th>적수</th>
+                <th>국수 · 음양둔</th>
+                <th>태을 위치</th>
+                <th>문창 / 시격</th>
+                <th>주산 vs 객산</th>
+                <th>직문</th>
+                <th>TAS</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(['year', 'month', 'day', 'hour'] as const).map((m) => {
+                const c = fourLayers[m];
+                const label = m === 'year' ? '세계(歲計)' : m === 'month' ? '월계(月計)' : m === 'day' ? '일계(日計)' : '시계(時計)';
+                const wc = c.spirits.find((s) => s.id === 'wenchang');
+                const sj = c.spirits.find((s) => s.id === 'shiji');
+                return (
+                  <tr key={m}>
+                    <td><strong>{label}</strong></td>
+                    <td style={{ fontFamily: 'var(--font-mono)' }}>{c.accumulatedNumber.toLocaleString()}</td>
+                    <td>{c.dun === 'yang' ? '양둔' : '음둔'} {c.bureau}국</td>
+                    <td><strong>{c.taiyiPalace}궁</strong></td>
+                    <td>{wc?.palace}궁 / {sj?.palace}궁</td>
+                    <td>{c.counts.hostCount}({c.counts.hostHarmony}) vs {c.counts.guestCount}({c.counts.guestHarmony})</td>
+                    <td>{c.gates.directGateName}({c.gates.directGateNature})</td>
+                    <td><strong>{c.tasIndex.total}</strong></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {activeTab === 'traces' && (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '14px' }}>
+          <div style={{ maxHeight: '320px', overflowY: 'auto', border: '1px solid var(--border-color)', borderRadius: '8px' }}>
+            {chart.traces.map((t) => (
+              <div
+                key={t.id}
+                onClick={() => onSelectTrace(t)}
+                style={{
+                  padding: '9px 12px',
+                  borderBottom: '1px solid var(--border-color)',
+                  cursor: 'pointer',
+                  background: selectedTrace?.id === t.id ? '#fff1f0' : 'transparent',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
+                  <strong>{t.title}</strong>
+                  <span className={`badge ${t.grade === 'A' ? 'badge-good' : t.grade === 'B' ? 'badge-neutral' : 'badge-warn'}`}>
+                    검증 {t.grade ?? 'B'}등급
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '2px' }}>{t.value}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{ background: '#faf7f0', padding: '14px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
+            {selectedTrace ? (
+              <>
+                <div style={{ fontSize: '0.76rem', color: '#9e2a2b', fontWeight: 700 }}>{selectedTrace.source}</div>
+                <h4 style={{ margin: '4px 0 8px' }}>{selectedTrace.title}: {selectedTrace.value}</h4>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', background: '#ffffff', padding: '8px 10px', borderRadius: '6px', border: '1px solid #e2e8f0', marginBottom: '10px' }}>
+                  {selectedTrace.formula}
+                </div>
+                <p style={{ margin: 0, fontSize: '0.84rem', lineHeight: 1.55 }}>{selectedTrace.detail}</p>
+              </>
+            ) : (
+              <p style={{ margin: 0, color: '#64748b', fontSize: '0.84rem' }}>
+                좌측 목록 또는 명반의 궁위를 클릭하면 산출 공식과 원전 출처가 표시됩니다.
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'report' && (
+        <div>
+          <div style={{ display: 'flex', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
+            <button type="button" className="btn-secondary" onClick={handleCopyMarkdown}>
+              <Copy size={14} /> {copied ? '복사 완료!' : 'Markdown 감명서 복사'}
+            </button>
+            <button type="button" className="btn-secondary" onClick={handleDownloadJson}>
+              <Download size={14} /> JSON 명반 다운로드
+            </button>
+            <button type="button" className="btn-secondary" onClick={() => window.print()}>
+              <Printer size={14} /> 인쇄 / PDF 저장
+            </button>
+          </div>
+          <pre
+            style={{
+              background: '#faf7f0',
+              padding: '14px',
+              borderRadius: '8px',
+              border: '1px solid var(--border-color)',
+              fontSize: '0.8rem',
+              whiteSpace: 'pre-wrap',
+              fontFamily: 'var(--font-sans)',
+              lineHeight: 1.6,
+              margin: 0,
+            }}
+          >
+            {generateMarkdownReport()}
+          </pre>
+        </div>
+      )}
+    </div>
+  );
+};

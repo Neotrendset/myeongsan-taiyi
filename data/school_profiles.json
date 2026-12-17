@@ -1,0 +1,58 @@
+{
+  "jinjing": {
+    "id": "jinjing",
+    "name": "태을금경식경",
+    "hanja": "太乙金鏡式經",
+    "author": "王希明 (唐)",
+    "baseYear": 724,
+    "baseAccumulatedYear": 1937281,
+    "monthOffset": 0,
+    "dayEpochJulianOffset": 0,
+    "hourOffset": 0,
+    "dayDunRule": "yang_only",
+    "wenchangMode": "classical_18",
+    "description": "당대 왕희명이 편찬한 태을수 대표 원전. 서기 724년(개원 12년) 적년 1,937,281(A_y = Y + 1,936,557)을 기준으로 하며, 세계·월계·일계는 양둔 순행, 시계는 동지·하지 음양둔 전환을 기본으로 합니다."
+  },
+  "tongzong": {
+    "id": "tongzong",
+    "name": "태을통종보감",
+    "hanja": "太乙統宗寶鑑",
+    "author": "曉山老人 (元·明)",
+    "baseYear": 1303,
+    "baseAccumulatedYear": 11155219,
+    "monthOffset": 0,
+    "dayEpochJulianOffset": 12,
+    "hourOffset": 0,
+    "dayDunRule": "yang_only",
+    "wenchangMode": "classical_18",
+    "description": "원 대덕 7년(서기 1303년) 적년 11,155,219(A_y = Y + 11,153,916)를 기준으로 하는 통종보감 판본. 금경식경과 적년 기산점이 달라 360주기 및 국수에 차이가 발생합니다."
+  },
+  "taojinge": {
+    "id": "taojinge",
+    "name": "태을도금가",
+    "hanja": "太乙淘金歌",
+    "author": "유파 전승본",
+    "baseYear": 724,
+    "baseAccumulatedYear": 1937281,
+    "monthOffset": 1,
+    "dayEpochJulianOffset": 6,
+    "hourOffset": 2,
+    "dayDunRule": "solstice",
+    "wenchangMode": "classical_18",
+    "description": "산출 공식과 포국 요결을 가결(歌訣) 형태로 정리한 문헌. 일계에도 동지·하지 음양둔을 적용하는 비교용 프로필입니다."
+  },
+  "taiyiju": {
+    "id": "taiyiju",
+    "name": "태을국",
+    "hanja": "太乙局",
+    "author": "별도 국식 비교본",
+    "baseYear": 724,
+    "baseAccumulatedYear": 1937281,
+    "monthOffset": 2,
+    "dayEpochJulianOffset": 24,
+    "hourOffset": 4,
+    "dayDunRule": "solstice",
+    "wenchangMode": "classical_18",
+    "description": "72국 배국과 시진 적수 기산점에서 별도 산법을 취하는 비교용 프로필입니다."
+  }
+}
