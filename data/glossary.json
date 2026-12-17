@@ -1,0 +1,342 @@
+[
+  {
+    "id": "taiyi",
+    "termKr": "태을수",
+    "termHanja": "太乙數·太乙神數",
+    "category": "기본·체계",
+    "shortDesc": "삼식(三式) 중 천시(天時)를 관장하며 시대 흐름과 주객 세력 관계를 판단하는 동양 전통 술수",
+    "detailDesc": "하늘의 중심 질서인 태을(太乙)이 시간의 경과에 따라 구궁을 순행한다고 설정하고, 십육신·문창·시격·주산·객산·팔문·격국의 수리적 관계를 통해 국가운·사회 변화·사업 경쟁·개인 명운을 판단하는 체계입니다.",
+    "classicalRef": "太乙金鏡式經 · 太乙統宗寶鑑",
+    "relatedIds": ["sanshi", "siji_four", "yang_yin_dun"]
+  },
+  {
+    "id": "sanshi",
+    "termKr": "삼식",
+    "termHanja": "三式",
+    "category": "기본·체계",
+    "shortDesc": "태을수(天時)·기문둔갑(地利)·육임신과(人事)로 구성된 동양 역학의 최고위 술수 체계",
+    "detailDesc": "거시 환경과 시대의 주객 세력을 보는 태을수, 공간·방위와 행동 전략을 보는 기문둔갑, 인간관계와 사건의 전개를 보는 육임신과를 통칭합니다.",
+    "classicalRef": "전통 술수 분류",
+    "relatedIds": ["taiyi", "host_guest"]
+  },
+  {
+    "id": "siji_four",
+    "termKr": "사계",
+    "termHanja": "四計",
+    "category": "기본·체계",
+    "shortDesc": "분석 시간 단위에 따른 세계(歲計)·월계(月計)·일계(日計)·시계(時計)의 4가지 포국 방식",
+    "detailDesc": "세계는 1년(장기 환경·국가운), 월계는 1개월(중기 운영), 일계는 1일(당일 사건·인도명법 기반), 시계는 1시진(특정 시점·문점·택일)을 다룹니다.",
+    "classicalRef": "太乙金鏡式經 卷一",
+    "relatedIds": ["accumulated_num", "bureau_72"]
+  },
+  {
+    "id": "accumulated_num",
+    "termKr": "적수",
+    "termHanja": "積數 (積年·積月·積日·積時)",
+    "category": "기본·체계",
+    "shortDesc": "상원갑자 등 기준 기원으로부터 대상 시점까지 누적한 시간 수치",
+    "detailDesc": "금경식경은 서기 724년 적년 1,937,281(A_y = Y + 1,936,557)을, 통종보감은 서기 1303년 적년 11,155,219(A_y = Y + 11,153,916)를 기산점으로 삼아 360주기·72국·24주기를 산출합니다.",
+    "classicalRef": "太乙金鏡式經 卷一 · 太乙統宗寶鑑 卷一",
+    "relatedIds": ["bureau_72", "siji_four"]
+  },
+  {
+    "id": "bureau_72",
+    "termKr": "72국",
+    "termHanja": "七十二局",
+    "category": "기본·체계",
+    "shortDesc": "적수를 72로 나눈 1-기반 나머지로 정해지는 양둔 72국·음둔 72국(총 144국) 체계",
+    "detailDesc": "360주기(周紀法) 안에 72국이 5번 반복되며, 국수 J = ((A - 1) mod 72) + 1 공식으로 산출됩니다.",
+    "classicalRef": "太乙金鏡式經 卷三 · 太乙秘書",
+    "relatedIds": ["accumulated_num", "yang_yin_dun", "governing_order"]
+  },
+  {
+    "id": "yang_yin_dun",
+    "termKr": "양둔·음둔",
+    "termHanja": "陽遁·陰遁",
+    "category": "기본·체계",
+    "shortDesc": "태을과 신장이 순행(1→9)하는지 역행(9→1)하는지를 가르는 음양 운행 기준",
+    "detailDesc": "금경식경 기준 세계·월계·일계는 양둔 순행을 기본으로 하며, 시계는 동지~하지 기간에 양둔(乾1궁 기점), 하지~동지 기간에 음둔(巽9궁 기점)을 적용합니다.",
+    "classicalRef": "太乙金鏡式經 卷一",
+    "relatedIds": ["bureau_72", "palace_9"]
+  },
+  {
+    "id": "governing_order",
+    "termKr": "치천·치지·치인",
+    "termHanja": "治天·治地·治人",
+    "category": "기본·체계",
+    "shortDesc": "태을이 한 궁에 3단위 체류할 때 각 단계가 관장하는 천·지·인 질서",
+    "detailDesc": "국수를 3으로 나눈 나머지가 1이면 치천(治天), 2이면 치지(治地), 0이면 치인(治人)으로 구분하여 해당 시기의 작용 층위를 해석합니다.",
+    "classicalRef": "太乙金鏡式經 卷三",
+    "relatedIds": ["bureau_72", "palace_9"]
+  },
+  {
+    "id": "palace_9",
+    "termKr": "태을 구궁",
+    "termHanja": "太乙九宮",
+    "category": "기본·체계",
+    "shortDesc": "기문둔갑의 낙서 구궁과 다른 태을수 고유의 방위·궁수 배치(乾1·離2·艮3·震4·中5·兌6·坤7·坎8·巽9)",
+    "detailDesc": "태을은 중궁(5궁)에 들어가지 않고 8궁을 3단위씩 총 24주기로 순행합니다. 단, 주장·객장 등 장수는 5궁에 머무를 수 있습니다.",
+    "classicalRef": "太乙金鏡式經 卷一",
+    "relatedIds": ["sixteen_spirits", "yang_yin_dun"]
+  },
+  {
+    "id": "sixteen_spirits",
+    "termKr": "십육신",
+    "termHanja": "十六神",
+    "category": "십육신·신장",
+    "shortDesc": "구궁 외곽에 배치되는 12지지 + 4간방(艮·巽·坤·乾)의 16방위 신명 체계",
+    "detailDesc": "子(地主)부터 亥(大義)까지 16개 신명으로 구성되며, 8개 정궁(子·艮·卯·巽·午·坤·酉·乾)과 8개 간신(丑·寅·辰·巳·未·申·戌·亥)으로 나뉘어 삼산 계산의 핵심 기준이 됩니다.",
+    "classicalRef": "太乙金鏡式經 卷二",
+    "relatedIds": ["palace_9", "main_intercardinal", "wenchang", "shiji"]
+  },
+  {
+    "id": "main_intercardinal",
+    "termKr": "정궁·간신",
+    "termHanja": "正宮·間神",
+    "category": "십육신·신장",
+    "shortDesc": "십육신 중 고유 궁수를 갖는 8정궁과 출발점 1로 계산되는 8간신의 구분",
+    "detailDesc": "주산·객산 계산 시 출발점이 간신(丑·寅·辰·巳·未·申·戌·亥)이면 1을 부여하고, 진행 중 만나는 간신은 제외하며 정궁(子8·艮3·卯4·巽9·午2·坤7·酉6·乾1)의 숫자만 합산합니다.",
+    "classicalRef": "太乙金鏡式經 卷二",
+    "relatedIds": ["sixteen_spirits", "host_count", "guest_count"]
+  },
+  {
+    "id": "wenchang",
+    "termKr": "문창(천목)",
+    "termHanja": "文昌(天目)",
+    "category": "십육신·신장",
+    "shortDesc": "주체(主) 측의 관찰과 판단 기준이 되는 주목(主目)",
+    "detailDesc": "16신 중 2곳(양둔 陰德·大武, 음둔 大炅·和德)에 중복 체류하여 총 18주기로 순행하며, 문창에서 태을까지 합산한 값이 주산(主算)이 됩니다.",
+    "classicalRef": "太乙金鏡式經 卷一 · 推天目所在法",
+    "relatedIds": ["shiji", "host_count", "jishen"]
+  },
+  {
+    "id": "jishen",
+    "termKr": "계신",
+    "termHanja": "計神",
+    "category": "십육신·신장",
+    "shortDesc": "시격과 정목을 산출하기 위해 12지지를 역행하는 기준 신장",
+    "detailDesc": "양둔은 寅에서, 음둔은 申에서 시작하여 국수에 따라 12지지를 역행하며, 계신을 화덕(艮)에 가하여 시격의 위치를 구합니다.",
+    "classicalRef": "太乙金鏡式經 卷一 · 求計神法",
+    "relatedIds": ["wenchang", "shiji"]
+  },
+  {
+    "id": "shiji",
+    "termKr": "시격",
+    "termHanja": "始擊",
+    "category": "십육신·신장",
+    "shortDesc": "상대방(客)과 외부 변수를 대표하는 객목(客目)",
+    "detailDesc": "계신과 문창의 상대적 거리를 화덕(艮)에 적용해 산출하며, 시격에서 태을까지 합산한 값이 객산(客算)이 됩니다.",
+    "classicalRef": "太乙金鏡式經 卷二 · 求始擊法",
+    "relatedIds": ["wenchang", "jishen", "guest_count"]
+  },
+  {
+    "id": "dingmu",
+    "termKr": "정목",
+    "termHanja": "定目",
+    "category": "십육신·신장",
+    "shortDesc": "태세와 계신·문창의 관계를 반영하여 정산(定算)을 구하는 기준 신장",
+    "detailDesc": "주산·객산과 더불어 고정 기준점의 수리적 균형을 살피는 정산(定算) 산출의 출발점입니다.",
+    "classicalRef": "太乙統宗寶鑑",
+    "relatedIds": ["fixed_count", "jishen"]
+  },
+  {
+    "id": "wufu",
+    "termKr": "오복태을",
+    "termHanja": "五福太乙",
+    "category": "십육신·신장",
+    "shortDesc": "225년 소주기(궁별 45년)로 乾→艮→巽→坤→中을 순행하는 대길신",
+    "detailDesc": "공식 N = (적년 + 115) mod 225, P = floor(N / 45)로 산출되며, 태을과 합세하면 장기적인 복록과 길조를 더합니다.",
+    "classicalRef": "太乙統宗寶鑑 卷七",
+    "relatedIds": ["sishen", "taiyi"]
+  },
+  {
+    "id": "sishen",
+    "termKr": "사신·직부",
+    "termHanja": "四神·直符",
+    "category": "십육신·신장",
+    "shortDesc": "360년 대주기·3년 체류로 순환하며 추가 길흉과 당직 작용을 살피는 보조 신장",
+    "detailDesc": "사신은 36년 소주기(3년 체류), 직부는 5궁에서 출발해 3년씩 순행하며 천을·지을과 함께 보조 길흉을 판단합니다.",
+    "classicalRef": "太乙統宗寶鑑 卷七",
+    "relatedIds": ["wufu"]
+  },
+  {
+    "id": "host_guest",
+    "termKr": "주객 관계",
+    "termHanja": "主客關係",
+    "category": "삼산·장수·팔문",
+    "shortDesc": "사건의 주체(主: 나·내부·기존 질서)와 상대(客: 경쟁자·외부·신규 변수)의 세력 균형",
+    "detailDesc": "태을수 판단의 핵심으로, 누가 먼저 움직이고 누가 지키는 위치인지에 따라 주산과 객산의 유불리를 해석합니다.",
+    "classicalRef": "太乙金鑰匙",
+    "relatedIds": ["host_count", "guest_count", "generals"]
+  },
+  {
+    "id": "host_count",
+    "termKr": "주산",
+    "termHanja": "主算",
+    "category": "삼산·장수·팔문",
+    "shortDesc": "문창(천목)에서 태을까지 시계방향 정궁 수를 합산한 주체 측 세력 수치",
+    "detailDesc": "단순히 숫자가 크다고 유리한 것이 아니라 삼재수(천·지·인)의 화(和)·불화(不和) 여부와 격국을 함께 살핍니다.",
+    "classicalRef": "太乙金鏡式經 卷二",
+    "relatedIds": ["guest_count", "three_talents", "generals"]
+  },
+  {
+    "id": "guest_count",
+    "termKr": "객산",
+    "termHanja": "客算",
+    "category": "삼산·장수·팔문",
+    "shortDesc": "시격(객목)에서 태을까지 시계방향 정궁 수를 합산한 상대 측 세력 수치",
+    "detailDesc": "객산이 화(和)를 이루고 주산이 불화(不和)이면 외부·상대 측의 공세나 변수가 강하게 작용함을 뜻합니다.",
+    "classicalRef": "太乙金鏡式經 卷二",
+    "relatedIds": ["host_count", "three_talents", "generals"]
+  },
+  {
+    "id": "fixed_count",
+    "termKr": "정산",
+    "termHanja": "定算",
+    "category": "삼산·장수·팔문",
+    "shortDesc": "정목에서 태을까지 합산하여 주객 외의 고정 기준 조건을 살피는 수치",
+    "detailDesc": "주산·객산과 함께 삼산(三算)을 이루며, 정장·정참장을 배치하는 근거가 됩니다.",
+    "classicalRef": "太乙統宗寶鑑",
+    "relatedIds": ["dingmu", "host_count", "guest_count"]
+  },
+  {
+    "id": "generals",
+    "termKr": "주장·객장·참장",
+    "termHanja": "主將·客將·參將",
+    "category": "삼산·장수·팔문",
+    "shortDesc": "삼산의 일의 자리로 정해지는 대장(大將)과 대장×3의 일의 자리로 정해지는 참장(參將)",
+    "detailDesc": "대장은 주력 세력을, 참장은 보조·선봉 세력을 상징합니다. 태을과 달리 장수는 중궁(5궁)에도 배치될 수 있습니다.",
+    "classicalRef": "太乙金鏡式經 卷三 · 三門五將立成法",
+    "relatedIds": ["host_count", "guest_count", "pattern_guan"]
+  },
+  {
+    "id": "three_talents",
+    "termKr": "삼재수 · 화불화",
+    "termHanja": "三才數 · 和不和",
+    "category": "삼산·장수·팔문",
+    "shortDesc": "산수에 천(天)·지(地)·인(人) 삼재가 모두 갖추어졌는지(和) 결여되었는지(不和) 살피는 기준",
+    "detailDesc": "10 미만은 무천(無天·단수), 일의 자리 0·5는 무인(無人) 등으로 보며, 양둔 1국의 주산 7은 단양불화(單陽不和), 객산 13은 불화로 해석됩니다.",
+    "classicalRef": "太乙金鏡式經 卷二",
+    "relatedIds": ["host_count", "guest_count"]
+  },
+  {
+    "id": "eight_gates",
+    "termKr": "팔문·직문",
+    "termHanja": "八門·直門",
+    "category": "삼산·장수·팔문",
+    "shortDesc": "개·휴·생·상·두·경(景)·사·경(驚) 8개의 문과 해당 국에서 당직을 맡은 직문",
+    "detailDesc": "명칭은 기문둔갑과 같으나 태을수 고유의 순환 법칙을 따릅니다. 생문·개문·휴문은 길문, 상문·사문·경문(驚)은 흉문으로 봅니다.",
+    "classicalRef": "太乙金鏡式經 · 太乙統宗寶鑑 卷一",
+    "relatedIds": ["taiyi", "bureau_72"]
+  },
+  {
+    "id": "pattern_yan",
+    "termKr": "엄(掩)",
+    "termHanja": "掩",
+    "category": "격국",
+    "shortDesc": "시격(객목)이 태을궁에 직접 임하여 중심 세력을 덮어 가리는 흉격",
+    "detailDesc": "주체의 시야와 기세가 외부 변수에 의해 가려지므로 무리한 단독 추진을 피하고 상황을 투명하게 점검해야 합니다.",
+    "classicalRef": "太乙金鏡式經 卷三",
+    "relatedIds": ["shiji", "pattern_qiu", "pattern_po"]
+  },
+  {
+    "id": "pattern_po",
+    "termKr": "박(迫)",
+    "termHanja": "迫",
+    "category": "격국",
+    "shortDesc": "문창·시격·장수가 태을의 인접 궁에 바짝 다가서서 압박하는 격국",
+    "detailDesc": "내외의 시간적·공간적 압박이 심해지는 형상이므로 여유 자원과 예비 대안을 확보해야 합니다.",
+    "classicalRef": "太乙金鏡式經 卷三",
+    "relatedIds": ["pattern_yan", "pattern_ji"]
+  },
+  {
+    "id": "pattern_ge",
+    "termKr": "격(格) · 대(對)",
+    "termHanja": "格 · 對",
+    "category": "격국",
+    "shortDesc": "태을의 정반대 충궁(1↔9, 2↔8, 3↔7, 4↔6)에 객목/객장(格) 또는 문창(對)이 놓이는 대립 격국",
+    "detailDesc": "정면으로 막히고 저지되는 형상으로, 정공법보다 우회 협상이나 단계적 조율이 필요합니다.",
+    "classicalRef": "太乙金鏡式經 卷三",
+    "relatedIds": ["palace_9", "pattern_guan"]
+  },
+  {
+    "id": "pattern_ji",
+    "termKr": "격(擊)",
+    "termHanja": "擊",
+    "category": "격국",
+    "shortDesc": "시격이나 객장이 태을 인접 위 또는 주장을 직접 타격·충돌하는 격국",
+    "detailDesc": "경쟁자와 정면 충돌이나 돌발 분쟁이 발생하기 쉬우므로 계약·법무 리스크를 사전에 차단해야 합니다.",
+    "classicalRef": "太乙金鏡式經 卷三",
+    "relatedIds": ["pattern_po", "pattern_guan"]
+  },
+  {
+    "id": "pattern_qiu",
+    "termKr": "수(囚)",
+    "termHanja": "囚",
+    "category": "격국",
+    "shortDesc": "문창 또는 주객 대장·참장이 태을과 동궁하여 활동이 구속되는 격국",
+    "detailDesc": "운신의 폭이 좁아지고 제 역할을 펴기 어려운 상태이므로, 확장보다는 내부 정비와 보류가 유리합니다.",
+    "classicalRef": "太乙金鏡式經 卷三",
+    "relatedIds": ["pattern_yan", "pattern_siguoguo"]
+  },
+  {
+    "id": "pattern_guan",
+    "termKr": "관(關)",
+    "termHanja": "關",
+    "category": "격국",
+    "shortDesc": "주대장과 객대장이 동일 궁에 놓여 서로 길을 막고 대치하는 격국",
+    "detailDesc": "양측의 핵심 세력이 한곳에서 맞물려 교착 상태에 빠지기 쉬움을 뜻합니다.",
+    "classicalRef": "太乙金鏡式經 卷三",
+    "relatedIds": ["generals", "pattern_siguoguo"]
+  },
+  {
+    "id": "pattern_siguoguo",
+    "termKr": "사곽고 · 사곽두",
+    "termHanja": "四郭固 · 四郭杜",
+    "category": "격국",
+    "shortDesc": "관(關)·수(囚)·참장 동궁 등이 복합되어 판세가 고착(固)되거나 차단(杜)되는 복합 격국",
+    "detailDesc": "단일 격국보다 구속력과 교착 강도가 크므로 성급한 결단보다 장기적 국면 전환을 기다리는 편이 안전합니다.",
+    "classicalRef": "太乙金鏡式經 卷三",
+    "relatedIds": ["pattern_guan", "pattern_qiu"]
+  },
+  {
+    "id": "pattern_jufa",
+    "termKr": "고(固) · 구발(具發)",
+    "termHanja": "固 · 具發",
+    "category": "격국",
+    "shortDesc": "수성이 견고하거나(固) 주산·객산이 모두 화(和)를 이루어 일이 순조롭게 발현되는(具發) 길격",
+    "detailDesc": "흉격이 적고 삼재수가 조화를 이룰 때 성립하며, 기반 수호와 계획 실행에 유리합니다.",
+    "classicalRef": "太乙金鏡式經 · 太乙金鑰匙",
+    "relatedIds": ["three_talents", "host_count"]
+  },
+  {
+    "id": "destiny_method",
+    "termKr": "태을인도명법",
+    "termHanja": "太乙人道命法",
+    "category": "인도명법·연구",
+    "shortDesc": "출생일시와 천지인 삼수·오자원·명궁·신궁·한운을 통해 개인 명운을 해석하는 독립 체계",
+    "detailDesc": "고금도서집성 제697~702권에 수록되어 있으며, 사주명리의 10년 대운이 아닌 720 천수·72 지수·12 인수 및 대유한·양구한·백륙한을 사용합니다.",
+    "classicalRef": "古今圖書集成 第697~702卷",
+    "relatedIds": ["five_yuan", "tas_index"]
+  },
+  {
+    "id": "five_yuan",
+    "termKr": "오자원",
+    "termHanja": "五子元",
+    "category": "인도명법·연구",
+    "shortDesc": "360주기를 72국씩 5등분한 甲子元·丙子元·戊子元·庚子元·壬子元 체계",
+    "detailDesc": "갑자원(1~72), 병자원(73~144), 무자원(145~216), 경자원(217~288), 임자원(289~360)으로 나뉘며 인도명법 720수 연구의 핵심 축입니다.",
+    "classicalRef": "古今圖書集成 第697卷",
+    "relatedIds": ["destiny_method", "bureau_72"]
+  },
+  {
+    "id": "tas_index",
+    "termKr": "TAS 연구지수",
+    "termHanja": "Taiyi Analysis Score",
+    "category": "인도명법·연구",
+    "shortDesc": "태을 명반의 5개 영역(TPI·HGI·SRI·GSI·PCI)을 가중 합산한 현대적 정량 연구모형",
+    "detailDesc": "원전 공식이 아닌 실험적 연구 지표(TAS = 0.20*TPI + 0.30*HGI + 0.20*SRI + 0.10*GSI + 0.20*PCI)로, 확률이 아닌 참고용 비교 점수입니다.",
+    "classicalRef": "M-TAS 현대 연구모형",
+    "relatedIds": ["taiyi", "host_guest"]
+  }
+]

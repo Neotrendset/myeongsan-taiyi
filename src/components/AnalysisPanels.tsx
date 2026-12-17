@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { ArrowLeftRight, BookOpen, CheckCircle2, Copy, Download, FileText, Layers, Printer, ShieldAlert } from 'lucide-react';
 import { analyzeFourLayers } from '../engine';
 import type { RuleTrace, TaiyiChartResult, TaiyiInput } from '../types/taiyi';
+import { findGlossaryIdForPattern, TermLink } from './GlossaryView';
 
 interface RightComparisonPanelProps {
   chart: TaiyiChartResult;
   onToggleSwap: () => void;
   onUpdateLabels: (hostLabel: string, guestLabel: string) => void;
   onSelectTrace: (trace: RuleTrace) => void;
+  onOpenTerm: (termId: string) => void;
 }
 
 export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
@@ -15,6 +17,7 @@ export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
   onToggleSwap,
   onUpdateLabels,
   onSelectTrace,
+  onOpenTerm,
 }) => {
   const { counts, patterns, gates, tasIndex, input } = chart;
   const maxCount = Math.max(counts.hostCount, counts.guestCount, counts.fixedCount, 1);
@@ -59,7 +62,7 @@ export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '3px' }}>
               <span>
-                <strong>주산(主算)</strong> · {hostName}
+                <TermLink termId="host_count" label="주산(主算)" onOpenTerm={onOpenTerm} /> · {hostName}
               </span>
               <span>
                 <strong>{counts.hostCount}</strong>{' '}
@@ -82,7 +85,7 @@ export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '3px' }}>
               <span>
-                <strong>객산(客算)</strong> · {guestName}
+                <TermLink termId="guest_count" label="객산(客算)" onOpenTerm={onOpenTerm} /> · {guestName}
               </span>
               <span>
                 <strong>{counts.guestCount}</strong>{' '}
@@ -105,7 +108,7 @@ export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '3px' }}>
               <span>
-                <strong>정산(定算)</strong> · 기준점
+                <TermLink termId="fixed_count" label="정산(定算)" onOpenTerm={onOpenTerm} /> · 기준점
               </span>
               <span>
                 <strong>{counts.fixedCount}</strong>
@@ -135,10 +138,10 @@ export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
             gap: '6px',
           }}
         >
-          <div>주장: {counts.hostGeneral}궁 / 주참: {counts.hostViceGeneral}궁</div>
+          <div><TermLink termId="generals" label="주장" onOpenTerm={onOpenTerm} />: {counts.hostGeneral}궁 / 주참: {counts.hostViceGeneral}궁</div>
           <div>객장: {counts.guestGeneral}궁 / 객참: {counts.guestViceGeneral}궁</div>
-          <div>삼재: {counts.threeTalents.heaven}</div>
-          <div>직문: {gates.directGateName}({gates.directGateNature})</div>
+          <div><TermLink termId="three_talents" label="삼재" onOpenTerm={onOpenTerm} />: {counts.threeTalents.heaven}</div>
+          <div><TermLink termId="eight_gates" label="직문" onOpenTerm={onOpenTerm} />: {gates.directGateName}({gates.directGateNature})</div>
         </div>
 
         <button
@@ -174,7 +177,9 @@ export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3px' }}>
-                  <strong style={{ fontSize: '0.84rem' }}>{p.nameKr}</strong>
+                  <strong style={{ fontSize: '0.84rem' }}>
+                    <TermLink termId={findGlossaryIdForPattern(p.id)} label={p.nameKr} onOpenTerm={onOpenTerm} />
+                  </strong>
                   <span
                     className={`badge ${
                       p.polarity === '吉' ? 'badge-good' : p.polarity === '凶' ? 'badge-bad' : 'badge-warn'
@@ -193,7 +198,9 @@ export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
       {/* 연구용 TAS 지수 */}
       <div className="card">
         <div className="card-title">
-          <span>태을 길흉 연구지수 (TAS)</span>
+          <span>
+            <TermLink termId="tas_index" label="태을 길흉 연구지수 (TAS)" onOpenTerm={onOpenTerm} />
+          </span>
           <span
             className={`badge ${
               tasIndex.grade.includes('吉') ? 'badge-good' : tasIndex.grade === '平' ? 'badge-neutral' : 'badge-bad'

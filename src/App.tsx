@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, Info, RotateCcw, Sparkles } from 'lucide-react';
 import { BottomAnalysisTabs, RightComparisonPanel } from './components/AnalysisPanels';
+import { GlossaryDrawer, GlossaryView, TermLink } from './components/GlossaryView';
 import { Bureau144ExplorerView, PeriodAnalysisView, SchoolComparisonView } from './components/PeriodAndSchoolViews';
 import { TaiyiChartSvg } from './components/TaiyiChartSvg';
 import { calculateTaiyiChart } from './engine';
@@ -17,7 +18,7 @@ import type {
   YearBoundary,
 } from './types/taiyi';
 
-type ActiveView = TaiyiMode | 'period' | 'schools' | 'bureau144';
+type ActiveView = TaiyiMode | 'period' | 'schools' | 'bureau144' | 'glossary';
 
 const REGION_PRESETS: Record<string, { lon: number; lat: number; tz: number }> = {
   '대한민국 (서울)': { lon: 126.978, lat: 37.5665, tz: 9 },
@@ -60,12 +61,14 @@ export function App() {
   const [input, setInput] = useState<TaiyiInput>(INITIAL_INPUT);
   const [selectedTrace, setSelectedTrace] = useState<RuleTrace | null>(null);
   const [mobileSettingsOpen, setMobileSettingsOpen] = useState<boolean>(false);
+  const [drawerTermId, setDrawerTermId] = useState<string | null>(null);
+  const [highlightedGlossaryId, setHighlightedGlossaryId] = useState<string | null>(null);
 
   const chart = useMemo(() => calculateTaiyiChart(input), [input]);
 
   const handleModeSwitch = (view: ActiveView) => {
     setActiveView(view);
-    if (view !== 'period' && view !== 'schools' && view !== 'bureau144') {
+    if (view !== 'period' && view !== 'schools' && view !== 'bureau144' && view !== 'glossary') {
       setInput((prev) => ({ ...prev, mode: view }));
     }
   };
@@ -96,7 +99,7 @@ export function App() {
     }));
   };
 
-  const isChartView = activeView !== 'period' && activeView !== 'schools' && activeView !== 'bureau144';
+  const isChartView = activeView !== 'period' && activeView !== 'schools' && activeView !== 'bureau144' && activeView !== 'glossary';
 
   return (
     <div className="app-shell">
@@ -109,14 +112,47 @@ export function App() {
             </span>
             <span>太乙神數 종합 분석</span>
             <span className="brand-badge">M-TAS</span>
-          </div>
+            {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
           <div style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'flex', gap: '12px', alignItems: 'center' }}>
             <span className="header-subtitle">원전 기반 포국 · 산출 근거 추적 · 4대 유파 비교</span>
             <button type="button" className="btn-secondary" onClick={handleSetNow} style={{ padding: '5px 10px' }}>
               <RotateCcw size={12} /> 현재 시각
             </button>
-          </div>
-        </div>
+            {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
+          {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
       </header>
 
       {/* Mode Tabs */}
@@ -131,6 +167,7 @@ export function App() {
             { id: 'period', label: '기간·역검색' },
             { id: 'schools', label: '4대 유파 비교' },
             { id: 'bureau144', label: '144국 조견표' },
+            { id: 'glossary', label: '용어사전' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -141,7 +178,18 @@ export function App() {
               {tab.label}
             </button>
           ))}
-        </div>
+          {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
       </nav>
 
       {/* Main Content */}
@@ -152,6 +200,8 @@ export function App() {
           <PeriodAnalysisView input={input} />
         ) : activeView === 'bureau144' ? (
           <Bureau144ExplorerView />
+        ) : activeView === 'glossary' ? (
+          <GlossaryView highlightedTermId={highlightedGlossaryId} />
         ) : (
           <>
             <div className="workspace-grid">
@@ -160,7 +210,18 @@ export function App() {
                 <div className="mobile-toggle-bar">
                   <div style={{ fontSize: '0.82rem', fontWeight: 700 }}>
                     {input.year}.{String(input.month).padStart(2, '0')}.{String(input.day).padStart(2, '0')} {String(input.hour).padStart(2, '0')}:{String(input.minute).padStart(2, '0')} · {chart.schoolName}
-                  </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                   <button
                     type="button"
                     className="btn-secondary"
@@ -169,13 +230,35 @@ export function App() {
                     {mobileSettingsOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                     {mobileSettingsOpen ? '설정 접기' : '입력·산법 설정'}
                   </button>
-                </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
 
                 <div className={`sidebar-body ${mobileSettingsOpen ? '' : 'mobile-collapsed'}`}>
                 <div className="card-title">
                   <span>기본 정보 및 산법 설정</span>
                   <span style={{ fontSize: '0.75rem', color: '#9e2a2b' }}>{chart.schoolName}</span>
-                </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
 
                 {/* Date & Time */}
                 <div className="form-row">
@@ -189,7 +272,18 @@ export function App() {
                       <option value="solar">양력</option>
                       <option value="lunar">음력</option>
                     </select>
-                  </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                   <div className="form-group">
                     <label className="form-label">윤달 여부</label>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', paddingTop: '7px' }}>
@@ -201,8 +295,30 @@ export function App() {
                       />
                       윤달 적용
                     </label>
-                  </div>
-                </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
 
                 <div className="form-row-3">
                   <div className="form-group">
@@ -213,7 +329,18 @@ export function App() {
                       value={input.year}
                       onChange={(e) => setInput((p) => ({ ...p, year: Number(e.target.value) || 2026 }))}
                     />
-                  </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                   <div className="form-group">
                     <label className="form-label">월</label>
                     <input
@@ -224,7 +351,18 @@ export function App() {
                       value={input.month}
                       onChange={(e) => setInput((p) => ({ ...p, month: Math.min(12, Math.max(1, Number(e.target.value) || 1)) }))}
                     />
-                  </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                   <div className="form-group">
                     <label className="form-label">일</label>
                     <input
@@ -235,8 +373,30 @@ export function App() {
                       value={input.day}
                       onChange={(e) => setInput((p) => ({ ...p, day: Math.min(31, Math.max(1, Number(e.target.value) || 1)) }))}
                     />
-                  </div>
-                </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
 
                 <div className="form-row">
                   <div className="form-group">
@@ -249,7 +409,18 @@ export function App() {
                       value={input.hour}
                       onChange={(e) => setInput((p) => ({ ...p, hour: Math.min(23, Math.max(0, Number(e.target.value) || 0)) }))}
                     />
-                  </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                   <div className="form-group">
                     <label className="form-label">분 (0~59)</label>
                     <input
@@ -260,8 +431,30 @@ export function App() {
                       value={input.minute}
                       onChange={(e) => setInput((p) => ({ ...p, minute: Math.min(59, Math.max(0, Number(e.target.value) || 0)) }))}
                     />
-                  </div>
-                </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
 
                 {input.mode === 'destiny' && (
                   <div className="form-group">
@@ -274,7 +467,18 @@ export function App() {
                       <option value="male">남성 (乾命)</option>
                       <option value="female">여성 (坤命)</option>
                     </select>
-                  </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                 )}
 
                 <div className="form-row">
@@ -289,7 +493,18 @@ export function App() {
                         <option key={r} value={r}>{r}</option>
                       ))}
                     </select>
-                  </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                   <div className="form-group">
                     <label className="form-label">진태양시 보정</label>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', paddingTop: '7px' }}>
@@ -300,8 +515,30 @@ export function App() {
                       />
                       적용 ({chart.calendar.adjustedTime.correctionMinutes}분)
                     </label>
-                  </div>
-                </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
 
                 <hr style={{ border: 'none', borderTop: '1px solid var(--border-color)', margin: '10px 0' }} />
 
@@ -318,7 +555,18 @@ export function App() {
                     <option value="taojinge">태을도금가 (太乙淘金歌)</option>
                     <option value="taiyiju">태을국 (太乙局)</option>
                   </select>
-                </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
 
                 <div className="form-row">
                   <div className="form-group">
@@ -333,7 +581,18 @@ export function App() {
                       <option value="dongzhi">동지 기준</option>
                       <option value="solar">양력 1월 1일</option>
                     </select>
-                  </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                   <div className="form-group">
                     <label className="form-label">일진 변경(자시)</label>
                     <select
@@ -345,8 +604,30 @@ export function App() {
                       <option value="23:30">23:30 (진전력 비교)</option>
                       <option value="00:00">00:00 (정자시)</option>
                     </select>
-                  </div>
-                </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
 
                 <div className="form-row">
                   <div className="form-group">
@@ -360,7 +641,18 @@ export function App() {
                       <option value="yang">양둔 고정(비교)</option>
                       <option value="yin">음둔 고정(비교)</option>
                     </select>
-                  </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                   <div className="form-group">
                     <label className="form-label">명반 방향</label>
                     <select
@@ -371,8 +663,30 @@ export function App() {
                       <option value="southTop">남상북하 (전통)</option>
                       <option value="northTop">북상남하 (현대)</option>
                     </select>
-                  </div>
-                </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
 
                 <div className="form-row">
                   <div className="form-group">
@@ -386,7 +700,18 @@ export function App() {
                       <option value="kr">한글 전용</option>
                       <option value="hanja">한자 전용</option>
                     </select>
-                  </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                   <div className="form-group">
                     <label className="form-label">해석 수준</label>
                     <select
@@ -398,8 +723,30 @@ export function App() {
                       <option value="expert">전문가</option>
                       <option value="researcher">연구자</option>
                     </select>
-                  </div>
-                </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
 
                 <div className="form-group">
                   <label className="form-label">문점 내용 (선택)</label>
@@ -410,7 +757,18 @@ export function App() {
                     onChange={(e) => setInput((p) => ({ ...p, question: e.target.value }))}
                     placeholder="예: 2027년 신규 사업 런칭 및 경쟁 구도 분석"
                   />
-                </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
 
                 <button
                   type="button"
@@ -422,7 +780,18 @@ export function App() {
                 >
                   <Sparkles size={16} /> 실시간 포국 갱신 완료
                 </button>
-                </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
               </aside>
 
               {/* Center Panel: SVG Chart */}
@@ -432,13 +801,36 @@ export function App() {
                     태을신수 명반 ({chart.calendar.yearPillar.hanja}年 {chart.calendar.monthPillar.hanja}月 {chart.calendar.dayPillar.hanja}日 {chart.calendar.hourPillar.hanja}時)
                   </span>
                   <span className="badge badge-warn">
-                    {chart.dun === 'yang' ? '양둔' : '음둔'} {chart.bureau}국 · {chart.governingOrder} · {chart.calendar.solarTerm}
+                    {chart.dun === 'yang' ? '양둔' : '음둔'} {chart.bureau}국 ·{' '}
+                    <TermLink termId="governing_order" label={chart.governingOrder} onOpenTerm={setDrawerTermId} /> · {chart.calendar.solarTerm}
                   </span>
-                </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                 {chart.classicalSampleMatch && (
                   <div style={{ fontSize: '0.76rem', color: '#15803d', background: '#f0fdf4', padding: '5px 10px', borderRadius: '6px', marginBottom: '8px', border: '1px solid #bbf7d0' }}>
                     ✓ {chart.classicalSampleMatch}
-                  </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                 )}
 
                 <TaiyiChartSvg chart={chart} onSelectTrace={setSelectedTrace} />
@@ -461,12 +853,45 @@ export function App() {
                         {selectedTrace.title}: {selectedTrace.value}
                       </strong>
                       <span style={{ color: '#9e2a2b', fontWeight: 600 }}>{selectedTrace.source}</span>
-                    </div>
+                      {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.77rem', color: '#334155', marginBottom: '3px' }}>
                       {selectedTrace.formula}
-                    </div>
+                      {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                     <div style={{ color: '#475569' }}>{selectedTrace.detail}</div>
-                  </div>
+                    {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                 )}
               </section>
 
@@ -476,8 +901,20 @@ export function App() {
                 onToggleSwap={() => setInput((p) => ({ ...p, swapHostGuest: !p.swapHostGuest }))}
                 onUpdateLabels={(hostLabel, guestLabel) => setInput((p) => ({ ...p, hostLabel, guestLabel }))}
                 onSelectTrace={setSelectedTrace}
+                onOpenTerm={setDrawerTermId}
               />
-            </div>
+              {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
 
             {/* Summary Strip */}
             {isChartView && (
@@ -487,13 +924,46 @@ export function App() {
                   <span className="summary-pill">적월 {chart.accumulatedBreakdown.month.toLocaleString()}</span>
                   <span className="summary-pill">적일 {chart.accumulatedBreakdown.day.toLocaleString()}</span>
                   <span className="summary-pill">적시 {chart.accumulatedBreakdown.hour.toLocaleString()}</span>
-                </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center', fontSize: '0.82rem' }}>
                   <span>360주기: <strong>{chart.cycle360}</strong></span>
                   <span>24주기: <strong>{chart.taiyiCycle24}</strong></span>
                   <span>{chart.calendar.lunarText}</span>
-                </div>
-              </div>
+                  {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
+                {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
             )}
 
             {/* Bottom Tabs */}
@@ -517,17 +987,94 @@ export function App() {
             <div>
               <div style={{ fontWeight: 700, color: '#f8f5ee' }}>
                 © 2026 명산컨설팅 (Myeongsan Consulting). All rights reserved.
-              </div>
+                {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
               <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '2px' }}>
                 명산컨설팅 태을신수 종합 분석 시스템 (M-TAS) · 본 시스템의 포국 엔진, 데이터베이스 구조 및 UI/UX의 저작권은 명산컨설팅에 귀속됩니다.
-              </div>
-            </div>
-          </div>
+                {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
+              {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
+            {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
           <div style={{ fontSize: '0.73rem', color: '#94a3b8', maxWidth: '440px', lineHeight: 1.45 }}>
             원전(《태을금경식경》·《태을통종보감》·《고금도서집성》) 기반 연구 및 상담 보조 플랫폼으로, 실제 의사결정의 최종 판단과 책임은 사용자에게 있습니다.
-          </div>
-        </div>
+            {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
+          {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
+    </div>
       </footer>
+      {/* Glossary Slide-over Drawer */}
+      <GlossaryDrawer
+        termId={drawerTermId}
+        onClose={() => setDrawerTermId(null)}
+        onSelectTerm={(id) => setDrawerTermId(id)}
+        onGoToGlossaryTab={(id) => {
+          setHighlightedGlossaryId(id);
+          setDrawerTermId(null);
+          setActiveView('glossary');
+        }}
+      />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import bureau144 from '../data/taiyi_bureau_144.json';
 import calcRules from '../data/taiyi_calculation_rules.json';
 import destiny720 from '../data/taiyi_destiny_720.json';
+import glossaryData from '../data/glossary.json';
 import patternRulesDb from '../data/taiyi_pattern_rules.json';
 import { calculateTaiyiChart } from '../src/engine';
 import type { TaiyiInput } from '../src/types/taiyi';
@@ -50,6 +51,17 @@ describe('4대 핵심 데이터베이스 무결성 검증', () => {
     expect(patternRulesDb.patterns.length).toBeGreaterThanOrEqual(12);
     expect(destiny720.fiveYuan).toHaveLength(5);
     expect(destiny720.twelvePalaces).toHaveLength(12);
+  });
+
+  it('glossary.json의 모든 용어 ID가 고유하고 연관 용어(relatedIds)가 유효해야 한다', () => {
+    const ids = new Set(glossaryData.map((g) => g.id));
+    expect(ids.size).toBe(glossaryData.length);
+    expect(glossaryData.length).toBeGreaterThanOrEqual(30);
+    for (const entry of glossaryData) {
+      for (const rel of entry.relatedIds) {
+        expect(ids.has(rel)).toBe(true);
+      }
+    }
   });
 });
 
