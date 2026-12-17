@@ -13,6 +13,13 @@ function formatLabel(kr: string, hanja: string, mode: HanjaDisplay): string {
   return `${kr}(${hanja})`;
 }
 
+const GENERAL_HANJA: Record<string, string> = {
+  주장: '主將',
+  주참: '主參',
+  객장: '客將',
+  객참: '客參',
+};
+
 export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTrace }) => {
   const { input, taiyiPalace, spirits, counts, gates } = chart;
   const orientation = input.orientation;
@@ -20,16 +27,15 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
 
   const gridPalaces = orientation === 'southTop' ? GRID_ORDER.southTop : GRID_ORDER.northTop;
 
-  // SVG coordinate system: 680 x 680
-  const size = 680;
+  // Enlarged SVG coordinate system: 720 x 720 for crisp, readable typography
+  const size = 720;
   const cx = size / 2;
   const cy = size / 2;
-  const outerR = 318;
-  const midR = 232;
-  const gridHalf = 148;
+  const outerR = 342;
+  const midR = 238;
+  const gridHalf = 158;
   const cellSize = (gridHalf * 2) / 3;
 
-  // Group spirits placed on each of the 16 ring positions
   const spiritsByOrder: Record<number, typeof spirits> = {};
   for (const sp of spirits) {
     if (!spiritsByOrder[sp.spiritOrder]) spiritsByOrder[sp.spiritOrder] = [];
@@ -40,18 +46,15 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
     <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <svg
         viewBox={`0 0 ${size} ${size}`}
-        style={{ width: '100%', maxWidth: '620px', height: 'auto', userSelect: 'none' }}
+        style={{ width: '100%', maxWidth: '680px', height: 'auto', userSelect: 'none' }}
         role="img"
         aria-label="태을신수 구궁 및 십육신 명반"
       >
-        {/* Background parchment circle */}
         <circle cx={cx} cy={cy} r={outerR} fill="#fcfaf5" stroke="#8c7a5b" strokeWidth="2.5" />
         <circle cx={cx} cy={cy} r={midR} fill="#f7f2e7" stroke="#b8a88a" strokeWidth="1.5" />
 
         {/* 16-Spirit Outer Ring Sectors */}
         {SIXTEEN_SPIRITS.map((sp, idx) => {
-          // In southTop: 午(order 9) is at top (angle 0 -> -90 deg in SVG)
-          // In northTop: 子(order 1) is at top
           const baseAngleDeg = orientation === 'southTop' ? sp.angleDeg - 90 : sp.angleDeg + 90;
           const stepDeg = 22.5;
           const a1 = ((baseAngleDeg - stepDeg / 2) * Math.PI) / 180;
@@ -63,18 +66,17 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
           const x2 = cx + midR * Math.cos(a1);
           const y2 = cy + midR * Math.sin(a1);
 
-          const textR = (outerR + midR) / 2 + 12;
+          const textR = (outerR + midR) / 2 + 16;
           const tx = cx + textR * Math.cos(aMid);
           const ty = cy + textR * Math.sin(aMid);
 
-          const badgeR = (outerR + midR) / 2 - 18;
+          const badgeR = (outerR + midR) / 2 - 22;
           const bx = cx + badgeR * Math.cos(aMid);
           const by = cy + badgeR * Math.sin(aMid);
 
           const placed = spiritsByOrder[sp.order] ?? [];
           const hasMajor = placed.some((p) => p.id === 'wenchang' || p.id === 'shiji' || p.id === 'dingmu');
 
-          // Sector wedge path for subtle highlight when major spirit is present
           const x1b = cx + outerR * Math.cos(a2);
           const y1b = cy + outerR * Math.sin(a2);
           const x2b = cx + midR * Math.cos(a2);
@@ -89,6 +91,15 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
             'Z',
           ].join(' ');
 
+          const posLabel =
+            hanjaMode === 'kr'
+              ? sp.positionKr
+              : hanjaMode === 'hanja'
+                ? sp.position
+                : `${sp.positionKr}(${sp.position})`;
+          const spiritNameLabel =
+            hanjaMode === 'kr' ? sp.nameKr : hanjaMode === 'hanja' ? sp.name : sp.nameKr;
+
           return (
             <g
               key={sp.order}
@@ -99,28 +110,39 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
             >
               <path
                 d={sectorPath}
-                fill={hasMajor ? 'rgba(180, 83, 9, 0.10)' : idx % 2 === 0 ? 'rgba(255,255,255,0.4)' : 'rgba(239,234,224,0.45)'}
+                fill={hasMajor ? 'rgba(180, 83, 9, 0.12)' : idx % 2 === 0 ? 'rgba(255,255,255,0.45)' : 'rgba(239,234,224,0.5)'}
                 stroke="#c7baa2"
                 strokeWidth="1"
               />
               <text
                 x={tx}
-                y={ty - 5}
+                y={ty - 8}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fontSize="11.5"
+                fontSize="13.5"
                 fontWeight="700"
-                fill={sp.isIntercardinal ? '#9e2a2b' : '#2d3748'}
+                fill={sp.isIntercardinal ? '#9e2a2b' : '#1e293b'}
               >
-                {hanjaMode === 'kr' ? sp.positionKr : sp.position} · {hanjaMode === 'kr' ? sp.nameKr : sp.name}
+                {posLabel}
+              </text>
+              <text
+                x={tx}
+                y={ty + 8}
+                textAnchor="middle"
+                dominantBaseline="central"
+                fontSize="12.5"
+                fontWeight="600"
+                fill="#475569"
+              >
+                {spiritNameLabel}
               </text>
               {placed.length > 0 && (
                 <text
                   x={bx}
-                  y={by + 4}
+                  y={by + 2}
                   textAnchor="middle"
                   dominantBaseline="central"
-                  fontSize="9.5"
+                  fontSize="11.5"
                   fontWeight="700"
                   fill="#1d4ed8"
                 >
@@ -147,13 +169,21 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
             const isCenter = palaceId === 5;
             const gate = gates.palaceGates[palaceId];
 
-            const palaceSpirits = spirits.filter((s) => s.palace === palaceId && ['wenchang', 'shiji', 'dingmu', 'wufu'].includes(s.id));
+            const palaceSpirits = spirits.filter(
+              (s) => s.palace === palaceId && ['wenchang', 'shiji', 'dingmu', 'wufu'].includes(s.id)
+            );
 
             const generalsHere: string[] = [];
-            if (counts.hostGeneral === palaceId) generalsHere.push('주장');
-            if (counts.hostViceGeneral === palaceId) generalsHere.push('주참');
-            if (counts.guestGeneral === palaceId) generalsHere.push('객장');
-            if (counts.guestViceGeneral === palaceId) generalsHere.push('객참');
+            if (counts.hostGeneral === palaceId) generalsHere.push(hanjaMode === 'hanja' ? GENERAL_HANJA['주장'] : '주장');
+            if (counts.hostViceGeneral === palaceId) generalsHere.push(hanjaMode === 'hanja' ? GENERAL_HANJA['주참'] : '주참');
+            if (counts.guestGeneral === palaceId) generalsHere.push(hanjaMode === 'hanja' ? GENERAL_HANJA['객장'] : '객장');
+            if (counts.guestViceGeneral === palaceId) generalsHere.push(hanjaMode === 'hanja' ? GENERAL_HANJA['객참'] : '객참');
+
+            const taiyiBadgeLabel = hanjaMode === 'kr' ? '태을' : '太乙';
+            const centerDunLabel =
+              hanjaMode === 'hanja'
+                ? `${chart.dun === 'yang' ? '陽遁' : '陰遁'} ${chart.bureau}局`
+                : `${chart.dun === 'yang' ? '양둔' : '음둔'} ${chart.bureau}국`;
 
             return (
               <g
@@ -177,66 +207,80 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                   height={cellSize}
                   fill={isTaiyi ? '#fff1f0' : isCenter ? '#f3efe6' : '#ffffff'}
                   stroke="#6b5e4c"
-                  strokeWidth={isTaiyi ? '2.2' : '1.2'}
+                  strokeWidth={isTaiyi ? '2.4' : '1.3'}
                 />
 
                 {/* Top row: Palace number + Trigram */}
-                <text x={px + 7} y={py + 16} fontSize="11" fontWeight="700" fill="#64748b">
-                  {palaceId}궁
+                <text x={px + 7} y={py + 18} fontSize="13" fontWeight="700" fill="#475569">
+                  {hanjaMode === 'hanja' ? `${palaceId}宮` : `${palaceId}궁`}
                 </text>
-                <text x={px + cellSize - 7} y={py + 16} textAnchor="end" fontSize="11" fontWeight="700" fill="#475569">
-                  {formatLabel(pInfo.trigramKr, pInfo.trigram, hanjaMode)} · {pInfo.direction}
+                <text x={px + cellSize - 7} y={py + 18} textAnchor="end" fontSize="12" fontWeight="700" fill="#475569">
+                  {formatLabel(pInfo.trigramKr, pInfo.trigram, hanjaMode)}
                 </text>
 
                 {/* Taiyi Badge */}
                 {isTaiyi && (
                   <g>
                     <rect
-                      x={px + cellSize / 2 - 26}
-                      y={py + 25}
-                      width="52"
-                      height="22"
-                      rx="5"
+                      x={px + cellSize / 2 - 28}
+                      y={py + 26}
+                      width="56"
+                      height="24"
+                      rx="6"
                       fill="#9e2a2b"
                     />
                     <text
                       x={px + cellSize / 2}
-                      y={py + 39}
+                      y={py + 42}
                       textAnchor="middle"
-                      fontSize="12"
+                      fontSize="14"
                       fontWeight="700"
                       fill="#ffffff"
                     >
-                      太乙
+                      {taiyiBadgeLabel}
                     </text>
                   </g>
                 )}
 
                 {/* Center Palace Info */}
                 {isCenter && (
-                  <text
-                    x={px + cellSize / 2}
-                    y={py + cellSize / 2 + 4}
-                    textAnchor="middle"
-                    fontSize="12"
-                    fontWeight="700"
-                    fill="#786b59"
-                  >
-                    {chart.dun === 'yang' ? '양둔' : '음둔'} {chart.bureau}국
-                  </text>
+                  <g>
+                    <text
+                      x={px + cellSize / 2}
+                      y={py + cellSize / 2 - 2}
+                      textAnchor="middle"
+                      fontSize="15"
+                      fontWeight="700"
+                      fill="#1e293b"
+                    >
+                      {centerDunLabel}
+                    </text>
+                    <text
+                      x={px + cellSize / 2}
+                      y={py + cellSize / 2 + 18}
+                      textAnchor="middle"
+                      fontSize="12"
+                      fontWeight="600"
+                      fill="#9e2a2b"
+                    >
+                      {chart.governingOrder}
+                    </text>
+                  </g>
                 )}
 
                 {/* Major Spirits in Palace */}
                 {!isCenter && palaceSpirits.length > 0 && (
                   <text
                     x={px + cellSize / 2}
-                    y={py + (isTaiyi ? 61 : 46)}
+                    y={py + (isTaiyi ? 64 : 49)}
                     textAnchor="middle"
-                    fontSize="10.5"
+                    fontSize="12.5"
                     fontWeight="700"
                     fill="#b45309"
                   >
-                    {palaceSpirits.map((s) => s.nameKr).join(' · ')}
+                    {palaceSpirits
+                      .map((s) => (hanjaMode === 'hanja' ? s.hanja.slice(0, 2) : s.nameKr))
+                      .join('·')}
                   </text>
                 )}
 
@@ -244,10 +288,10 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                 {generalsHere.length > 0 && (
                   <text
                     x={px + cellSize / 2}
-                    y={py + 76}
+                    y={py + 80}
                     textAnchor="middle"
-                    fontSize="9.5"
-                    fontWeight="600"
+                    fontSize="11.5"
+                    fontWeight="700"
                     fill="#1d4ed8"
                   >
                     {generalsHere.join(' ')}
@@ -258,13 +302,17 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                 {gate && !isCenter && (
                   <text
                     x={px + cellSize / 2}
-                    y={py + cellSize - 8}
+                    y={py + cellSize - 9}
                     textAnchor="middle"
-                    fontSize="10"
-                    fontWeight="600"
-                    fill={gate.nature.includes('吉') ? '#15803d' : gate.nature.includes('凶') ? '#991b1b' : '#475569'}
+                    fontSize="13"
+                    fontWeight="700"
+                    fill={gate.nature.includes('吉') ? '#15803d' : gate.nature.includes('凶') ? '#991b1b' : '#334155'}
                   >
-                    {hanjaMode === 'hanja' ? gate.nameHanja : gate.nameKr}
+                    {hanjaMode === 'hanja'
+                      ? gate.nameHanja
+                      : hanjaMode === 'both'
+                        ? `${gate.nameKr}(${gate.nameHanja.charAt(0)})`
+                        : gate.nameKr}
                   </text>
                 )}
               </g>
@@ -273,14 +321,14 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
         </g>
 
         {/* Compass Direction Indicator */}
-        <text x={cx} y={14} textAnchor="middle" fontSize="11" fontWeight="700" fill="#9e2a2b">
+        <text x={cx} y={14} textAnchor="middle" fontSize="13" fontWeight="700" fill="#9e2a2b">
           {orientation === 'southTop' ? '▲ 南 (남상북하)' : '▲ 北 (북상남하)'}
         </text>
-        <text x={cx} y={size - 6} textAnchor="middle" fontSize="11" fontWeight="600" fill="#64748b">
+        <text x={cx} y={size - 5} textAnchor="middle" fontSize="12" fontWeight="600" fill="#64748b">
           {orientation === 'southTop' ? '▼ 北' : '▼ 南'}
         </text>
       </svg>
-      <p style={{ margin: '6px 0 0', fontSize: '0.76rem', color: '#64748b' }}>
+      <p style={{ margin: '6px 0 0', fontSize: '0.8rem', color: '#64748b', textAlign: 'center' }}>
         * 명반의 각 궁 또는 외곽 십육신을 클릭하면 원전 산출 근거를 즉시 확인할 수 있습니다.
       </p>
     </div>
