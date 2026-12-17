@@ -438,7 +438,7 @@ export const BottomAnalysisTabs: React.FC<BottomAnalysisTabsProps> = ({
       )}
 
       {activeTab === 'traces' && (
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '14px' }}>
+        <div className="traces-grid">
           <div style={{ maxHeight: '320px', overflowY: 'auto', border: '1px solid var(--border-color)', borderRadius: '8px' }}>
             {chart.traces.map((t) => (
               <div

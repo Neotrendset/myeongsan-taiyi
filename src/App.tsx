@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Compass, Info, RotateCcw, Sparkles } from 'lucide-react';
+import { ChevronDown, ChevronUp, Info, RotateCcw, Sparkles } from 'lucide-react';
 import { BottomAnalysisTabs, RightComparisonPanel } from './components/AnalysisPanels';
 import { Bureau144ExplorerView, PeriodAnalysisView, SchoolComparisonView } from './components/PeriodAndSchoolViews';
 import { TaiyiChartSvg } from './components/TaiyiChartSvg';
@@ -59,6 +59,7 @@ export function App() {
   const [activeView, setActiveView] = useState<ActiveView>('year');
   const [input, setInput] = useState<TaiyiInput>(INITIAL_INPUT);
   const [selectedTrace, setSelectedTrace] = useState<RuleTrace | null>(null);
+  const [mobileSettingsOpen, setMobileSettingsOpen] = useState<boolean>(false);
 
   const chart = useMemo(() => calculateTaiyiChart(input), [input]);
 
@@ -103,13 +104,15 @@ export function App() {
       <header className="top-header no-print">
         <div className="header-inner">
           <div className="brand-title">
-            <Compass size={22} color="#fcd34d" />
-            <span>명산컨설팅 太乙神數 종합 분석 시스템</span>
-            <span className="brand-badge">M-TAS v1.0</span>
+            <span className="logo-pill">
+              <img src="/images/myeongsan-logo.png" alt="명산컨설팅" className="logo-img" />
+            </span>
+            <span>太乙神數 종합 분석</span>
+            <span className="brand-badge">M-TAS</span>
           </div>
-          <div style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'flex', gap: '14px', alignItems: 'center' }}>
-            <span>원전 기반 포국 · 산출 근거 추적 · 4대 유파 비교</span>
-            <button type="button" className="btn-secondary" onClick={handleSetNow} style={{ padding: '4px 10px' }}>
+          <div style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <span className="header-subtitle">원전 기반 포국 · 산출 근거 추적 · 4대 유파 비교</span>
+            <button type="button" className="btn-secondary" onClick={handleSetNow} style={{ padding: '5px 10px' }}>
               <RotateCcw size={12} /> 현재 시각
             </button>
           </div>
@@ -154,6 +157,21 @@ export function App() {
             <div className="workspace-grid">
               {/* Left Panel: Inputs & Settings */}
               <aside className="card no-print">
+                <div className="mobile-toggle-bar">
+                  <div style={{ fontSize: '0.82rem', fontWeight: 700 }}>
+                    {input.year}.{String(input.month).padStart(2, '0')}.{String(input.day).padStart(2, '0')} {String(input.hour).padStart(2, '0')}:{String(input.minute).padStart(2, '0')} · {chart.schoolName}
+                  </div>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => setMobileSettingsOpen((v) => !v)}
+                  >
+                    {mobileSettingsOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                    {mobileSettingsOpen ? '설정 접기' : '입력·산법 설정'}
+                  </button>
+                </div>
+
+                <div className={`sidebar-body ${mobileSettingsOpen ? '' : 'mobile-collapsed'}`}>
                 <div className="card-title">
                   <span>기본 정보 및 산법 설정</span>
                   <span style={{ fontSize: '0.75rem', color: '#9e2a2b' }}>{chart.schoolName}</span>
@@ -397,14 +415,18 @@ export function App() {
                 <button
                   type="button"
                   className="btn-primary"
-                  onClick={() => setSelectedTrace(chart.traces[0] ?? null)}
+                  onClick={() => {
+                    setSelectedTrace(chart.traces[0] ?? null);
+                    setMobileSettingsOpen(false);
+                  }}
                 >
                   <Sparkles size={16} /> 실시간 포국 갱신 완료
                 </button>
+                </div>
               </aside>
 
               {/* Center Panel: SVG Chart */}
-              <section className="card">
+              <section className="card chart-panel">
                 <div className="card-title">
                   <span>
                     태을신수 명반 ({chart.calendar.yearPillar.hanja}年 {chart.calendar.monthPillar.hanja}月 {chart.calendar.dayPillar.hanja}日 {chart.calendar.hourPillar.hanja}時)
@@ -484,6 +506,28 @@ export function App() {
           </>
         )}
       </main>
+
+      {/* Footer with Logo & Copyright */}
+      <footer className="app-footer no-print">
+        <div className="footer-inner">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <span className="logo-pill">
+              <img src="/images/myeongsan-logo.png" alt="명산컨설팅" style={{ height: '22px', width: 'auto', display: 'block' }} />
+            </span>
+            <div>
+              <div style={{ fontWeight: 700, color: '#f8f5ee' }}>
+                © 2026 명산컨설팅 (Myeongsan Consulting). All rights reserved.
+              </div>
+              <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '2px' }}>
+                명산컨설팅 태을신수 종합 분석 시스템 (M-TAS) · 본 시스템의 포국 엔진, 데이터베이스 구조 및 UI/UX의 저작권은 명산컨설팅에 귀속됩니다.
+              </div>
+            </div>
+          </div>
+          <div style={{ fontSize: '0.73rem', color: '#94a3b8', maxWidth: '440px', lineHeight: 1.45 }}>
+            원전(《태을금경식경》·《태을통종보감》·《고금도서집성》) 기반 연구 및 상담 보조 플랫폼으로, 실제 의사결정의 최종 판단과 책임은 사용자에게 있습니다.
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
