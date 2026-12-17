@@ -49,3 +49,15 @@ export function deleteConsultation(id: string): SavedConsultation[] {
   }
   return next;
 }
+
+export function importConsultationsJson(jsonText: string): SavedConsultation[] {
+  const parsed = JSON.parse(jsonText) as SavedConsultation[];
+  if (!Array.isArray(parsed)) throw new Error('올바른 상담 기록 JSON 배열이 아닙니다.');
+  const current = loadConsultations();
+  const existingIds = new Set(current.map((c) => c.id));
+  const merged = [...parsed.filter((p) => p && p.id && p.input && !existingIds.has(p.id)), ...current].slice(0, 50);
+  if (typeof localStorage !== 'undefined') {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+  }
+  return merged;
+}

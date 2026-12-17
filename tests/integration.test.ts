@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { analyzePeriodFlow, calculateTaiyiChart } from '../src/engine';
-import { deleteConsultation, loadConsultations, saveConsultation } from '../src/storage/consultationHistory';
+import { deleteConsultation, importConsultationsJson, loadConsultations, saveConsultation } from '../src/storage/consultationHistory';
 import type { SchoolId, TaiyiInput, TaiyiMode } from '../src/types/taiyi';
 
 const BASE: TaiyiInput = {
@@ -67,5 +67,9 @@ describe('전 모드(5) × 전 유파(4) 통합 포국 검증', () => {
     expect(saved.length).toBeGreaterThanOrEqual(1);
     const afterDel = deleteConsultation(saved[0].id);
     expect(Array.isArray(afterDel)).toBe(true);
+
+    const imported = importConsultationsJson(JSON.stringify([{ id: 'imp-1', title: '복원 사례', savedAt: '2026-12-17 20:50', summary: '요약', input: BASE }]));
+    expect(imported.some((c) => c.id === 'imp-1')).toBe(true);
+    expect(() => importConsultationsJson('{"not":"array"}')).toThrow();
   });
 });

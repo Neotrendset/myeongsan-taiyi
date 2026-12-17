@@ -71,9 +71,28 @@ export const HistoricalCasesView: React.FC<{ input: TaiyiInput }> = ({ input }) 
       );
       return { count: list.length, avgTas, avgBad, hostAdvPct };
     };
+    const ev = evaluated.filter((e) => e.item.type === 'event');
+    const ct = evaluated.filter((e) => e.item.type === 'control');
+
+    // 격국별 사건군 vs 대조군 출현 빈도 집계
+    const patternCounts: Record<string, { name: string; eventCount: number; controlCount: number }> = {};
+    for (const r of ev) {
+      for (const p of r.chart.patterns) {
+        if (!patternCounts[p.id]) patternCounts[p.id] = { name: p.nameKr, eventCount: 0, controlCount: 0 };
+        patternCounts[p.id].eventCount += 1;
+      }
+    }
+    for (const r of ct) {
+      for (const p of r.chart.patterns) {
+        if (!patternCounts[p.id]) patternCounts[p.id] = { name: p.nameKr, eventCount: 0, controlCount: 0 };
+        patternCounts[p.id].controlCount += 1;
+      }
+    }
+
     return {
-      events: summarize(evaluated.filter((e) => e.item.type === 'event')),
-      controls: summarize(evaluated.filter((e) => e.item.type === 'control')),
+      events: summarize(ev),
+      controls: summarize(ct),
+      patternFreq: Object.values(patternCounts).sort((a, b) => b.eventCount - a.eventCount),
     };
   }, [evaluated]);
 
@@ -152,6 +171,17 @@ export const HistoricalCasesView: React.FC<{ input: TaiyiInput }> = ({ input }) 
             </div>
           </div>
         </div>
+
+        {groupStats.patternFreq.length > 0 && (
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '12px', fontSize: '0.76rem' }}>
+            <span style={{ fontWeight: 700, color: '#64748b', alignSelf: 'center' }}>격국 출현 비교:</span>
+            {groupStats.patternFreq.map((pf) => (
+              <span key={pf.name} className="badge badge-neutral">
+                {pf.name}: 사건 {pf.eventCount} / 대조 {pf.controlCount}
+              </span>
+            ))}
+          </div>
+        )}
 
         <div style={{ overflowX: 'auto' }}>
           <table className="data-table">

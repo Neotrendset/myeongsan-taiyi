@@ -4,7 +4,7 @@ import { BottomAnalysisTabs, RightComparisonPanel } from './components/AnalysisP
 import { GlossaryDrawer, TermLink } from './components/GlossaryShared';
 import { TaiyiChartSvg, type LocationInspection } from './components/TaiyiChartSvg';
 import { calculateTaiyiChart } from './engine';
-import { deleteConsultation, loadConsultations, saveConsultation, type SavedConsultation } from './storage/consultationHistory';
+import { deleteConsultation, importConsultationsJson, loadConsultations, saveConsultation, type SavedConsultation } from './storage/consultationHistory';
 import type {
   CalendarMode,
   ChartOrientation,
@@ -484,7 +484,49 @@ export function App() {
 
                   {/* Saved Consultations */}
                   <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--border-color)' }}>
-                    <div className="form-label" style={{ marginBottom: '6px' }}>상담 명반 저장 · 불러오기 ({savedConsultations.length})</div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                      <span className="form-label" style={{ margin: 0 }}>상담 명반 저장 · 불러오기 ({savedConsultations.length})</span>
+                      <div style={{ display: 'flex', gap: '4px' }}>
+                        {savedConsultations.length > 0 && (
+                          <button
+                            type="button"
+                            className="btn-secondary"
+                            style={{ padding: '2px 6px', fontSize: '0.7rem' }}
+                            onClick={() => {
+                              const blob = new Blob([JSON.stringify(savedConsultations, null, 2)], { type: 'application/json' });
+                              const url = URL.createObjectURL(blob);
+                              const a = document.createElement('a');
+                              a.href = url;
+                              a.download = `mtas-consultations-${new Date().toISOString().slice(0, 10)}.json`;
+                              a.click();
+                              URL.revokeObjectURL(url);
+                            }}
+                          >
+                            백업
+                          </button>
+                        )}
+                        <label className="btn-secondary" style={{ padding: '2px 6px', fontSize: '0.7rem', cursor: 'pointer' }}>
+                          복원
+                          <input
+                            type="file"
+                            accept="application/json"
+                            style={{ display: 'none' }}
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              file.text().then((txt) => {
+                                try {
+                                  setSavedConsultations(importConsultationsJson(txt));
+                                } catch {
+                                  // ignore invalid JSON
+                                }
+                              });
+                              e.target.value = '';
+                            }}
+                          />
+                        </label>
+                      </div>
+                    </div>
                     <div style={{ display: 'flex', gap: '6px', marginBottom: '8px' }}>
                       <input
                         className="form-input"
