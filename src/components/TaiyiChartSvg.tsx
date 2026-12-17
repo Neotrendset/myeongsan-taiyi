@@ -116,10 +116,10 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
               />
               <text
                 x={tx}
-                y={ty - 12}
+                y={ty - 10}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fontSize="22"
+                fontSize="17.5"
                 fontWeight="700"
                 fill={sp.isIntercardinal ? '#9e2a2b' : '#1e293b'}
               >
@@ -127,10 +127,10 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
               </text>
               <text
                 x={tx}
-                y={ty + 13}
+                y={ty + 11}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fontSize="20"
+                fontSize="16"
                 fontWeight="700"
                 fill="#475569"
               >
@@ -142,7 +142,7 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                   y={by + 2}
                   textAnchor="middle"
                   dominantBaseline="central"
-                  fontSize="17"
+                  fontSize="13.5"
                   fontWeight="700"
                   fill="#1d4ed8"
                 >
@@ -211,10 +211,10 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                 />
 
                 {/* Top row: Palace number + Trigram */}
-                <text x={px + 6} y={py + 21} fontSize="20" fontWeight="700" fill="#475569">
+                <text x={px + 6} y={py + 20} fontSize="16" fontWeight="700" fill="#475569">
                   {hanjaMode === 'hanja' ? `${palaceId}宮` : `${palaceId}궁`}
                 </text>
-                <text x={px + cellSize - 6} y={py + 21} textAnchor="end" fontSize="18" fontWeight="700" fill="#475569">
+                <text x={px + cellSize - 6} y={py + 20} textAnchor="end" fontSize="14.5" fontWeight="700" fill="#475569">
                   {formatLabel(pInfo.trigramKr, pInfo.trigram, hanjaMode)}
                 </text>
 
@@ -222,18 +222,18 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                 {isTaiyi && (
                   <g>
                     <rect
-                      x={px + cellSize / 2 - 34}
+                      x={px + cellSize / 2 - 30}
                       y={py + 28}
-                      width="68"
-                      height="29"
+                      width="60"
+                      height="25"
                       rx="6"
                       fill="#9e2a2b"
                     />
                     <text
                       x={px + cellSize / 2}
-                      y={py + 49}
+                      y={py + 46}
                       textAnchor="middle"
-                      fontSize="22"
+                      fontSize="17.5"
                       fontWeight="700"
                       fill="#ffffff"
                     >
@@ -249,7 +249,7 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                       x={px + cellSize / 2}
                       y={py + cellSize / 2 - 3}
                       textAnchor="middle"
-                      fontSize="22"
+                      fontSize="17.5"
                       fontWeight="700"
                       fill="#1e293b"
                     >
@@ -257,9 +257,9 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                     </text>
                     <text
                       x={px + cellSize / 2}
-                      y={py + cellSize / 2 + 23}
+                      y={py + cellSize / 2 + 20}
                       textAnchor="middle"
-                      fontSize="16"
+                      fontSize="13"
                       fontWeight="700"
                       fill="#9e2a2b"
                     >
@@ -272,9 +272,9 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                 {!isCenter && palaceSpirits.length > 0 && (
                   <text
                     x={px + cellSize / 2}
-                    y={py + (isTaiyi ? 73 : 56)}
+                    y={py + (isTaiyi ? 71 : 54)}
                     textAnchor="middle"
-                    fontSize="19"
+                    fontSize="15"
                     fontWeight="700"
                     fill="#b45309"
                   >
@@ -289,9 +289,9 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                 {generalsHere.length > 0 && (
                   <text
                     x={px + cellSize / 2}
-                    y={py + (isTaiyi || palaceSpirits.length > 0 ? 84 : 68)}
+                    y={py + (isTaiyi || palaceSpirits.length > 0 ? 83 : 66)}
                     textAnchor="middle"
-                    fontSize="17"
+                    fontSize="13.5"
                     fontWeight="700"
                     fill="#1d4ed8"
                   >
@@ -303,9 +303,9 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                 {gate && !isCenter && (
                   <text
                     x={px + cellSize / 2}
-                    y={py + cellSize - 7}
+                    y={py + cellSize - 8}
                     textAnchor="middle"
-                    fontSize="21"
+                    fontSize="17"
                     fontWeight="700"
                     fill={gate.nature.includes('吉') ? '#15803d' : gate.nature.includes('凶') ? '#991b1b' : '#334155'}
                   >
@@ -322,10 +322,10 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
         </g>
 
         {/* Compass Direction Indicator */}
-        <text x={cx} y={19} textAnchor="middle" fontSize="19" fontWeight="700" fill="#9e2a2b">
+        <text x={cx} y={18} textAnchor="middle" fontSize="15" fontWeight="700" fill="#9e2a2b">
           {orientation === 'southTop' ? '▲ 南 (남상북하)' : '▲ 北 (북상남하)'}
         </text>
-        <text x={cx} y={size - 8} textAnchor="middle" fontSize="18" fontWeight="700" fill="#64748b">
+        <text x={cx} y={size - 8} textAnchor="middle" fontSize="14.5" fontWeight="700" fill="#64748b">
           {orientation === 'southTop' ? '▼ 北' : '▼ 南'}
         </text>
       </svg>
