@@ -1,7 +1,7 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, Info, RotateCcw, Sparkles } from 'lucide-react';
 import { BottomAnalysisTabs, RightComparisonPanel } from './components/AnalysisPanels';
-import { GlossaryDrawer, TermLink } from './components/GlossaryView';
+import { GlossaryDrawer, TermLink } from './components/GlossaryShared';
 import { TaiyiChartSvg, type LocationInspection } from './components/TaiyiChartSvg';
 import { calculateTaiyiChart } from './engine';
 import type {

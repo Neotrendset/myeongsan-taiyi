@@ -51,6 +51,7 @@ export function calculateTaiyiChart(input: TaiyiInput): TaiyiChartResult {
     spirits,
     taiyiPalace: taiyi.taiyiPalace,
     dun: bur.dun,
+    bureau: bur.bureau,
     swapHostGuest: input.swapHostGuest,
   });
   const gates = calculateEightGates({

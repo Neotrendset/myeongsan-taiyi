@@ -59,6 +59,24 @@ export const HistoricalCasesView: React.FC<{ input: TaiyiInput }> = ({ input }) 
     });
   }, [allCases, input, calcMode]);
 
+  const groupStats = useMemo(() => {
+    const summarize = (list: typeof evaluated) => {
+      if (list.length === 0) return { count: 0, avgTas: 0, avgBad: 0, hostAdvPct: 0 };
+      const avgTas = Math.round(list.reduce((s, r) => s + r.chart.tasIndex.total, 0) / list.length);
+      const avgBad = Number(
+        (list.reduce((s, r) => s + r.chart.patterns.filter((p) => p.polarity === '凶').length, 0) / list.length).toFixed(1)
+      );
+      const hostAdvPct = Math.round(
+        (list.filter((r) => r.chart.counts.advantage === 'host').length / list.length) * 100
+      );
+      return { count: list.length, avgTas, avgBad, hostAdvPct };
+    };
+    return {
+      events: summarize(evaluated.filter((e) => e.item.type === 'event')),
+      controls: summarize(evaluated.filter((e) => e.item.type === 'control')),
+    };
+  }, [evaluated]);
+
   const handleAddCase = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle.trim() || !newDate) return;
@@ -118,6 +136,22 @@ export const HistoricalCasesView: React.FC<{ input: TaiyiInput }> = ({ input }) 
         <p style={{ margin: '0 0 12px', fontSize: '0.82rem', color: '#475569' }}>
           선택 편향(Selection Bias)을 방지하기 위해 역사적 사건일과 사건이 발생하지 않은 비교 대조 시점의 태을 명반을 나란히 검증합니다.
         </p>
+
+        {/* Event vs Control Group Statistical Summary */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginBottom: '14px' }}>
+          <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px', padding: '10px 12px', fontSize: '0.82rem' }}>
+            <strong style={{ color: '#991b1b' }}>사건군 ({groupStats.events.count}건)</strong>
+            <div style={{ marginTop: '4px', color: '#334155' }}>
+              평균 TAS: <strong>{groupStats.events.avgTas}점</strong> · 평균 흉격: <strong>{groupStats.events.avgBad}개</strong> · 주산우세: <strong>{groupStats.events.hostAdvPct}%</strong>
+            </div>
+          </div>
+          <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '10px 12px', fontSize: '0.82rem' }}>
+            <strong style={{ color: '#334155' }}>비교 대조군 ({groupStats.controls.count}건)</strong>
+            <div style={{ marginTop: '4px', color: '#334155' }}>
+              평균 TAS: <strong>{groupStats.controls.avgTas}점</strong> · 평균 흉격: <strong>{groupStats.controls.avgBad}개</strong> · 주산우세: <strong>{groupStats.controls.hostAdvPct}%</strong>
+            </div>
+          </div>
+        </div>
 
         <div style={{ overflowX: 'auto' }}>
           <table className="data-table">

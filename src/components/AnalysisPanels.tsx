@@ -3,7 +3,7 @@ import { ArrowLeftRight, BookOpen, CheckCircle2, Copy, Download, FileText, Layer
 import { analyzeFourLayers } from '../engine';
 import { computeWeightedFourLayerScore, FOUR_LAYER_WEIGHTS, type FourLayerPurpose } from '../engine/research';
 import type { RuleTrace, TaiyiChartResult, TaiyiInput } from '../types/taiyi';
-import { findGlossaryIdForPattern, TermLink } from './GlossaryView';
+import { findGlossaryIdForPattern, TermLink } from './GlossaryShared';
 
 interface RightComparisonPanelProps {
   chart: TaiyiChartResult;

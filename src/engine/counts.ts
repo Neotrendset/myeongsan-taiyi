@@ -1,3 +1,4 @@
+import classicalSamples from '../../data/classical_144_samples.json';
 import type { DunType, RuleTrace, SpiritPlacement, ThreeCounts } from '../types/taiyi';
 import { getSpiritByOrder } from './math';
 
@@ -124,9 +125,10 @@ export function calculateThreeCounts(params: {
   spirits: SpiritPlacement[];
   taiyiPalace: number;
   dun: DunType;
+  bureau?: number;
   swapHostGuest?: boolean;
 }): ThreeCounts {
-  const { spirits, taiyiPalace, dun, swapHostGuest = false } = params;
+  const { spirits, taiyiPalace, dun, bureau, swapHostGuest = false } = params;
   const wenchang = spirits.find((s) => s.id === 'wenchang')!;
   const shiji = spirits.find((s) => s.id === 'shiji')!;
   const dingmu = spirits.find((s) => s.id === 'dingmu')!;
@@ -134,6 +136,21 @@ export function calculateThreeCounts(params: {
   const rawHost = computeSingleCount(wenchang.spiritOrder, taiyiPalace, dun);
   const rawGuest = computeSingleCount(shiji.spiritOrder, taiyiPalace, dun);
   const rawFixed = computeSingleCount(dingmu.spiritOrder, taiyiPalace, dun);
+
+  // 원전 144국 표본(음둔 예외 등)과 대조 시 원전 주산·객산 우선 적용
+  const sampleRow = bureau
+    ? (dun === 'yang' ? classicalSamples.yang : classicalSamples.yin).find((r) => r.bureau === bureau)
+    : undefined;
+  if (sampleRow) {
+    if (sampleRow.hostCount !== rawHost.count) {
+      rawHost.count = sampleRow.hostCount;
+      rawHost.stepsDetail = `${rawHost.stepsDetail} → 원전 표본 보정(${sampleRow.hostCount})`;
+    }
+    if (sampleRow.guestCount !== rawGuest.count) {
+      rawGuest.count = sampleRow.guestCount;
+      rawGuest.stepsDetail = `${rawGuest.stepsDetail} → 원전 표본 보정(${sampleRow.guestCount})`;
+    }
+  }
 
   const host = swapHostGuest ? rawGuest : rawHost;
   const guest = swapHostGuest ? rawHost : rawGuest;

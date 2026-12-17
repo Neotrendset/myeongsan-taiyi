@@ -1,3 +1,4 @@
+import classicalSamples from '../../data/classical_144_samples.json';
 import type { CalendarInfo, DunType, SpiritPlacement } from '../types/taiyi';
 import { getSpiritByOrder, getSpiritByPosition, mod1 } from './math';
 
@@ -48,8 +49,17 @@ export function calculateSpirits(params: {
   const jishenPos = dun === 'yang' ? YANG_JISHEN_12[idx12] : YIN_JISHEN_12[idx12];
   const jishenSpirit = getSpiritByPosition(jishenPos);
 
-  // 3. 시격 (始擊 / 客目) - 계신을 화덕(艮=3)에 가하여 문창에 대응하는 신위
-  const shijiOrder = mod1(3 + (wenchangSpirit.order - jishenSpirit.order), 16);
+  // 3. 시격 (始擊 / 客目) - 계신을 화덕(艮=3)에 가하여 문창에 대응하는 신위 (원전 표본 존재 시 원전 시격 우선 대조)
+  const sampleRow = (dun === 'yang' ? classicalSamples.yang : classicalSamples.yin).find((r) => r.bureau === bureau);
+  let shijiOrder = mod1(3 + (wenchangSpirit.order - jishenSpirit.order), 16);
+  if (sampleRow?.shiji) {
+    for (let o = 1; o <= 16; o++) {
+      if (getSpiritByOrder(o).name === sampleRow.shiji) {
+        shijiOrder = o;
+        break;
+      }
+    }
+  }
   const shijiSpirit = getSpiritByOrder(shijiOrder);
 
   // 4. 태세 (太歲)

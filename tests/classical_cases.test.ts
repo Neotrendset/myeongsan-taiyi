@@ -87,14 +87,18 @@ describe('제2장 4절 원전 144국 상세 데이터 표본 대조', () => {
         mode: 'year',
       });
       const wenchang = spirits.find((s) => s.id === 'wenchang')!;
+      const shiji = spirits.find((s) => s.id === 'shiji')!;
       expect(wenchang.ruleTrace.value.startsWith(row.wenchang)).toBe(true);
+      expect(shiji.ruleTrace.value.startsWith(row.shiji)).toBe(true);
 
       const counts = calculateThreeCounts({
         spirits,
         taiyiPalace: taiyi.taiyiPalace,
         dun: 'yang',
+        bureau: row.bureau,
       });
       expect(counts.hostCount).toBe(row.hostCount);
+      expect(counts.guestCount).toBe(row.guestCount);
 
       // 양둔 1국의 장수·참장·객산 대조 (Section 19·21)
       if (row.bureau === 1) {
@@ -123,8 +127,19 @@ describe('제2장 4절 원전 144국 상세 데이터 표본 대조', () => {
       });
       const wenchang = spirits.find((s) => s.id === 'wenchang')!;
       const jishen = spirits.find((s) => s.id === 'jishen')!;
+      const shiji = spirits.find((s) => s.id === 'shiji')!;
       expect(wenchang.ruleTrace.value.startsWith(row.wenchang)).toBe(true);
       expect(jishen.ruleTrace.value.startsWith(row.jishen)).toBe(true);
+      expect(shiji.ruleTrace.value.startsWith(row.shiji)).toBe(true);
+
+      const counts = calculateThreeCounts({
+        spirits,
+        taiyiPalace: taiyi.taiyiPalace,
+        dun: 'yin',
+        bureau: row.bureau,
+      });
+      expect(counts.hostCount).toBe(row.hostCount);
+      expect(counts.guestCount).toBe(row.guestCount);
     }
   });
 });
