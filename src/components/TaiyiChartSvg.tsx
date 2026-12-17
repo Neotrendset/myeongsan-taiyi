@@ -27,13 +27,13 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
 
   const gridPalaces = orientation === 'southTop' ? GRID_ORDER.southTop : GRID_ORDER.northTop;
 
-  // Enlarged SVG coordinate system: 720 x 720 for crisp, readable typography
-  const size = 720;
+  // 740x740 viewBox with ~2x larger typography for high legibility on desktop and mobile
+  const size = 740;
   const cx = size / 2;
   const cy = size / 2;
-  const outerR = 342;
-  const midR = 238;
-  const gridHalf = 158;
+  const outerR = 336;
+  const midR = 230;
+  const gridHalf = 160;
   const cellSize = (gridHalf * 2) / 3;
 
   const spiritsByOrder: Record<number, typeof spirits> = {};
@@ -46,7 +46,7 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
     <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <svg
         viewBox={`0 0 ${size} ${size}`}
-        style={{ width: '100%', maxWidth: '680px', height: 'auto', userSelect: 'none' }}
+        style={{ width: '100%', maxWidth: '700px', height: 'auto', userSelect: 'none' }}
         role="img"
         aria-label="태을신수 구궁 및 십육신 명반"
       >
@@ -66,11 +66,11 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
           const x2 = cx + midR * Math.cos(a1);
           const y2 = cy + midR * Math.sin(a1);
 
-          const textR = (outerR + midR) / 2 + 16;
+          const textR = (outerR + midR) / 2 + 17;
           const tx = cx + textR * Math.cos(aMid);
           const ty = cy + textR * Math.sin(aMid);
 
-          const badgeR = (outerR + midR) / 2 - 22;
+          const badgeR = (outerR + midR) / 2 - 26;
           const bx = cx + badgeR * Math.cos(aMid);
           const by = cy + badgeR * Math.sin(aMid);
 
@@ -116,10 +116,10 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
               />
               <text
                 x={tx}
-                y={ty - 8}
+                y={ty - 12}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fontSize="13.5"
+                fontSize="22"
                 fontWeight="700"
                 fill={sp.isIntercardinal ? '#9e2a2b' : '#1e293b'}
               >
@@ -127,11 +127,11 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
               </text>
               <text
                 x={tx}
-                y={ty + 8}
+                y={ty + 13}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fontSize="12.5"
-                fontWeight="600"
+                fontSize="20"
+                fontWeight="700"
                 fill="#475569"
               >
                 {spiritNameLabel}
@@ -142,7 +142,7 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                   y={by + 2}
                   textAnchor="middle"
                   dominantBaseline="central"
-                  fontSize="11.5"
+                  fontSize="17"
                   fontWeight="700"
                   fill="#1d4ed8"
                 >
@@ -207,14 +207,14 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                   height={cellSize}
                   fill={isTaiyi ? '#fff1f0' : isCenter ? '#f3efe6' : '#ffffff'}
                   stroke="#6b5e4c"
-                  strokeWidth={isTaiyi ? '2.4' : '1.3'}
+                  strokeWidth={isTaiyi ? '2.6' : '1.4'}
                 />
 
                 {/* Top row: Palace number + Trigram */}
-                <text x={px + 7} y={py + 18} fontSize="13" fontWeight="700" fill="#475569">
+                <text x={px + 6} y={py + 21} fontSize="20" fontWeight="700" fill="#475569">
                   {hanjaMode === 'hanja' ? `${palaceId}宮` : `${palaceId}궁`}
                 </text>
-                <text x={px + cellSize - 7} y={py + 18} textAnchor="end" fontSize="12" fontWeight="700" fill="#475569">
+                <text x={px + cellSize - 6} y={py + 21} textAnchor="end" fontSize="18" fontWeight="700" fill="#475569">
                   {formatLabel(pInfo.trigramKr, pInfo.trigram, hanjaMode)}
                 </text>
 
@@ -222,18 +222,18 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                 {isTaiyi && (
                   <g>
                     <rect
-                      x={px + cellSize / 2 - 28}
-                      y={py + 26}
-                      width="56"
-                      height="24"
+                      x={px + cellSize / 2 - 34}
+                      y={py + 28}
+                      width="68"
+                      height="29"
                       rx="6"
                       fill="#9e2a2b"
                     />
                     <text
                       x={px + cellSize / 2}
-                      y={py + 42}
+                      y={py + 49}
                       textAnchor="middle"
-                      fontSize="14"
+                      fontSize="22"
                       fontWeight="700"
                       fill="#ffffff"
                     >
@@ -247,9 +247,9 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                   <g>
                     <text
                       x={px + cellSize / 2}
-                      y={py + cellSize / 2 - 2}
+                      y={py + cellSize / 2 - 3}
                       textAnchor="middle"
-                      fontSize="15"
+                      fontSize="22"
                       fontWeight="700"
                       fill="#1e293b"
                     >
@@ -257,10 +257,10 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                     </text>
                     <text
                       x={px + cellSize / 2}
-                      y={py + cellSize / 2 + 18}
+                      y={py + cellSize / 2 + 23}
                       textAnchor="middle"
-                      fontSize="12"
-                      fontWeight="600"
+                      fontSize="16"
+                      fontWeight="700"
                       fill="#9e2a2b"
                     >
                       {chart.governingOrder}
@@ -272,13 +272,14 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                 {!isCenter && palaceSpirits.length > 0 && (
                   <text
                     x={px + cellSize / 2}
-                    y={py + (isTaiyi ? 64 : 49)}
+                    y={py + (isTaiyi ? 73 : 56)}
                     textAnchor="middle"
-                    fontSize="12.5"
+                    fontSize="19"
                     fontWeight="700"
                     fill="#b45309"
                   >
                     {palaceSpirits
+                      .slice(0, 2)
                       .map((s) => (hanjaMode === 'hanja' ? s.hanja.slice(0, 2) : s.nameKr))
                       .join('·')}
                   </text>
@@ -288,13 +289,13 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                 {generalsHere.length > 0 && (
                   <text
                     x={px + cellSize / 2}
-                    y={py + 80}
+                    y={py + (isTaiyi || palaceSpirits.length > 0 ? 84 : 68)}
                     textAnchor="middle"
-                    fontSize="11.5"
+                    fontSize="17"
                     fontWeight="700"
                     fill="#1d4ed8"
                   >
-                    {generalsHere.join(' ')}
+                    {generalsHere.slice(0, 2).join(' ')}
                   </text>
                 )}
 
@@ -302,9 +303,9 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
                 {gate && !isCenter && (
                   <text
                     x={px + cellSize / 2}
-                    y={py + cellSize - 9}
+                    y={py + cellSize - 7}
                     textAnchor="middle"
-                    fontSize="13"
+                    fontSize="21"
                     fontWeight="700"
                     fill={gate.nature.includes('吉') ? '#15803d' : gate.nature.includes('凶') ? '#991b1b' : '#334155'}
                   >
@@ -321,14 +322,14 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
         </g>
 
         {/* Compass Direction Indicator */}
-        <text x={cx} y={14} textAnchor="middle" fontSize="13" fontWeight="700" fill="#9e2a2b">
+        <text x={cx} y={19} textAnchor="middle" fontSize="19" fontWeight="700" fill="#9e2a2b">
           {orientation === 'southTop' ? '▲ 南 (남상북하)' : '▲ 北 (북상남하)'}
         </text>
-        <text x={cx} y={size - 5} textAnchor="middle" fontSize="12" fontWeight="600" fill="#64748b">
+        <text x={cx} y={size - 8} textAnchor="middle" fontSize="18" fontWeight="700" fill="#64748b">
           {orientation === 'southTop' ? '▼ 北' : '▼ 南'}
         </text>
       </svg>
-      <p style={{ margin: '6px 0 0', fontSize: '0.8rem', color: '#64748b', textAlign: 'center' }}>
+      <p style={{ margin: '6px 0 0', fontSize: '0.84rem', color: '#64748b', textAlign: 'center' }}>
         * 명반의 각 궁 또는 외곽 십육신을 클릭하면 원전 산출 근거를 즉시 확인할 수 있습니다.
       </p>
     </div>
