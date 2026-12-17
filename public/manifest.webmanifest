@@ -1,0 +1,18 @@
+{
+  "name": "명산컨설팅 태을신수 종합 분석 시스템 (M-TAS)",
+  "short_name": "태을신수 M-TAS",
+  "description": "원전 기반 태을수 포국 자동화 및 연구 플랫폼",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#1b2128",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/images/myeongsan-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Info, RotateCcw, Sparkles } from 'lucide-react';
+import { BookmarkPlus, ChevronDown, ChevronUp, Info, RotateCcw, Sparkles, Trash2 } from 'lucide-react';
 import { BottomAnalysisTabs, RightComparisonPanel } from './components/AnalysisPanels';
 import { GlossaryDrawer, TermLink } from './components/GlossaryShared';
 import { TaiyiChartSvg, type LocationInspection } from './components/TaiyiChartSvg';
 import { calculateTaiyiChart } from './engine';
+import { deleteConsultation, loadConsultations, saveConsultation, type SavedConsultation } from './storage/consultationHistory';
 import type {
   CalendarMode,
   ChartOrientation,
@@ -82,6 +83,8 @@ export function App() {
   const [mobileSettingsOpen, setMobileSettingsOpen] = useState<boolean>(false);
   const [drawerTermId, setDrawerTermId] = useState<string | null>(null);
   const [highlightedGlossaryId, setHighlightedGlossaryId] = useState<string | null>(null);
+  const [savedConsultations, setSavedConsultations] = useState<SavedConsultation[]>(() => loadConsultations());
+  const [saveTitle, setSaveTitle] = useState('');
 
   const chart = useMemo(() => calculateTaiyiChart(input), [input]);
 
@@ -478,6 +481,81 @@ export function App() {
                   >
                     <Sparkles size={16} /> 실시간 포국 갱신 완료
                   </button>
+
+                  {/* Saved Consultations */}
+                  <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--border-color)' }}>
+                    <div className="form-label" style={{ marginBottom: '6px' }}>상담 명반 저장 · 불러오기 ({savedConsultations.length})</div>
+                    <div style={{ display: 'flex', gap: '6px', marginBottom: '8px' }}>
+                      <input
+                        className="form-input"
+                        value={saveTitle}
+                        onChange={(e) => setSaveTitle(e.target.value)}
+                        placeholder="예: 홍길동 2027 사업운"
+                      />
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        style={{ flexShrink: 0 }}
+                        onClick={() => {
+                          const title =
+                            saveTitle.trim() ||
+                            input.question.trim() ||
+                            `${input.year}.${input.month}.${input.day} (${chart.dun === 'yang' ? '양' : '음'}${chart.bureau}국)`;
+                          const next = saveConsultation({
+                            title,
+                            summary: `${chart.schoolName} · ${chart.dun === 'yang' ? '양' : '음'}${chart.bureau}국 · 태을 ${chart.taiyiPalace}궁`,
+                            input,
+                          });
+                          setSavedConsultations(next);
+                          setSaveTitle('');
+                        }}
+                      >
+                        <BookmarkPlus size={14} /> 저장
+                      </button>
+                    </div>
+                    {savedConsultations.length > 0 && (
+                      <div style={{ maxHeight: '150px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                        {savedConsultations.map((sc) => (
+                          <div
+                            key={sc.id}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              gap: '6px',
+                              padding: '5px 8px',
+                              background: '#faf7f0',
+                              borderRadius: '6px',
+                              border: '1px solid #dfd8ca',
+                              fontSize: '0.76rem',
+                            }}
+                          >
+                            <button
+                              type="button"
+                              style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer', flex: 1, color: '#1e293b' }}
+                              onClick={() => {
+                                setInput(sc.input);
+                                setActiveView(sc.input.mode);
+                                setMobileSettingsOpen(false);
+                              }}
+                            >
+                              <div style={{ fontWeight: 700 }}>{sc.title}</div>
+                              <div style={{ color: '#64748b', fontSize: '0.71rem' }}>{sc.summary}</div>
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-secondary"
+                              style={{ padding: '3px 5px' }}
+                              onClick={() => setSavedConsultations(deleteConsultation(sc.id))}
+                              aria-label="삭제"
+                            >
+                              <Trash2 size={12} />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </aside>
 
