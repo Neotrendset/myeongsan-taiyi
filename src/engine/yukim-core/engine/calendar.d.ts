@@ -25,3 +25,10 @@ export function getFullPillars(
   day: number,
   hour?: number
 ): YukimPillarsResult;
+
+export function getSolarLongitude(dateUtc: Date): number;
+export function getWoljangBySolarLongitude(lon: number): {
+  woljang: string;
+  name?: string;
+  solarTerm?: string;
+};

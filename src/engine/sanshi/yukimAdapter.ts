@@ -1,4 +1,5 @@
-import { getFullPillars } from '../yukim-core/engine/calendar.js';
+import { getCalendarInfo } from '../../calendar';
+import { getFullPillars, getSolarLongitude, getWoljangBySolarLongitude } from '../yukim-core/engine/calendar.js';
 import { plotYukim } from '../yukim-core/engine/yukim.js';
 import type { ArtVerdict, NormalizedArtAssessment, SanshiInput, YukimAdapterOutput } from './types';
 
@@ -10,7 +11,27 @@ function mapScoreToVerdict(score: number): ArtVerdict {
 
 export function runYukimAdapter(sanshiInput: SanshiInput): YukimAdapterOutput {
   const dt = sanshiInput.consultationTime;
-  const pillars = getFullPillars(dt.year, dt.month, dt.day, dt.hour);
+  const cal = getCalendarInfo({
+    ...sanshiInput.taiyiBase,
+    year: dt.year,
+    month: dt.month,
+    day: dt.day,
+    hour: dt.hour,
+    minute: dt.minute,
+  });
+
+  // 진태양시·지역 경도 보정된 시각으로 태양 황경 및 월장 산출
+  const utc = new Date(
+    Date.UTC(
+      cal.solarDate.year,
+      cal.solarDate.month - 1,
+      cal.solarDate.day,
+      cal.adjustedTime.hour - sanshiInput.taiyiBase.timezoneOffset,
+      cal.adjustedTime.minute,
+      0
+    )
+  );
+  const woljangInfo = getWoljangBySolarLongitude(getSolarLongitude(utc));
 
   // 출생일시가 지정된 경우 생년 지지(년명)를 산출해 변체문에 전달
   const nyeonmyeong = sanshiInput.subjectBirth
@@ -23,12 +44,12 @@ export function runYukimAdapter(sanshiInput: SanshiInput): YukimAdapterOutput {
     : null;
 
   const plotResult = plotYukim({
-    yearGanzhi: pillars.year.hanja,
-    monthGanzhi: pillars.month.hanja,
-    dayGanzhi: pillars.day.hanja,
-    hourGanzhi: pillars.hour.hanja,
-    woljang: pillars.woljangInfo.woljang,
-    jeomsi: pillars.hour.branch.hanja,
+    yearGanzhi: cal.yearPillar.hanja,
+    monthGanzhi: cal.monthPillar.hanja,
+    dayGanzhi: cal.dayPillar.hanja,
+    hourGanzhi: cal.hourPillar.hanja,
+    woljang: woljangInfo.woljang,
+    jeomsi: cal.hourPillar.branch,
     dayNightMode: 'auto',
     nyeonmyeong,
   });
@@ -78,19 +99,19 @@ export function runYukimAdapter(sanshiInput: SanshiInput): YukimAdapterOutput {
     status: 'ready',
     verdict,
     score,
-    summary: `${pillars.day.hanja}일 · 월장 ${pillars.woljangInfo.woljang} · ${plotResult.classInfo.key} · 삼전 ${sanChuan.join('→')}`,
+    summary: `${cal.dayPillar.hanja}일 · 월장 ${woljangInfo.woljang} · ${plotResult.classInfo.key} · 삼전 ${sanChuan.join('→')}`,
     highlights,
     riskFlags,
     calendarMeta: {
-      ganzhiSummary: `${pillars.year.hanja}年 ${pillars.month.hanja}月 ${pillars.day.hanja}日 ${pillars.hour.hanja}時`,
-      calendarBasis: `육임 만세력(${pillars.termName}) · 월장 ${pillars.woljangInfo.woljang} · 점시 ${pillars.hour.branch.hanja}`,
+      ganzhiSummary: `${cal.yearPillar.hanja}年 ${cal.monthPillar.hanja}月 ${cal.dayPillar.hanja}日 ${cal.hourPillar.hanja}時`,
+      calendarBasis: `${sanshiInput.taiyiBase.calendarMode === 'classical' ? '고전역' : '현대역'} · 자시경계 ${sanshiInput.taiyiBase.dayBoundary} · 월장 ${woljangInfo.woljang}`,
     },
   };
 
   return {
     status: 'ready',
-    dayGanzhi: pillars.day.hanja,
-    monthGeneral: pillars.woljangInfo.woljang,
+    dayGanzhi: cal.dayPillar.hanja,
+    monthGeneral: woljangInfo.woljang,
     sanChuan,
     lessonName: plotResult.classInfo.key,
     subType: plotResult.classInfo.subType,

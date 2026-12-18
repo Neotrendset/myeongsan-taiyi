@@ -1,16 +1,20 @@
 import React from 'react';
 import { Printer, X } from 'lucide-react';
+import { formatGanzhi } from '../../engine/sanshi/displayFormat';
 import type { SanshiIntegratedAnalysis } from '../../engine/sanshi/types';
+import type { HanjaDisplay } from '../../types/taiyi';
 
 interface SanshiReportModalProps {
   analysis: SanshiIntegratedAnalysis;
   question: string;
+  hanjaMode?: HanjaDisplay;
   onClose: () => void;
 }
 
 export const SanshiReportModal: React.FC<SanshiReportModalProps> = ({
   analysis,
   question,
+  hanjaMode = 'both',
   onClose,
 }) => {
   const taiyiCal = analysis.taiyi.chart.calendar;
@@ -77,7 +81,7 @@ export const SanshiReportModal: React.FC<SanshiReportModalProps> = ({
         <div style={{ background: '#f8fafc', padding: '12px 14px', borderRadius: '8px', marginBottom: '16px', fontSize: '0.86rem' }}>
           <div><strong>상담 분야:</strong> {analysis.weights.label} (태을 {Math.round(analysis.weights.taiyi * 100)}% · 기문 {Math.round(analysis.weights.qimen * 100)}% · 육임 {Math.round(analysis.weights.yukim * 100)}%)</div>
           <div><strong>상담 질문:</strong> {question.trim() || '종합 운세 및 의사결정 검토'}</div>
-          <div><strong>기준 간지:</strong> {taiyiCal.yearPillar.hanja}年 {taiyiCal.monthPillar.hanja}月 {taiyiCal.dayPillar.hanja}日 {taiyiCal.hourPillar.hanja}時</div>
+          <div><strong>기준 간지:</strong> {formatGanzhi(taiyiCal.yearPillar.hanja, hanjaMode)}年 {formatGanzhi(taiyiCal.monthPillar.hanja, hanjaMode)}月 {formatGanzhi(taiyiCal.dayPillar.hanja, hanjaMode)}日 {formatGanzhi(taiyiCal.hourPillar.hanja, hanjaMode)}時</div>
           {analysis.subjectDestinySummary && (
             <div><strong>선천 인도명법:</strong> {analysis.subjectDestinySummary}</div>
           )}

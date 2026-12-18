@@ -155,10 +155,17 @@ export const YukimLessonAndTransmissions: React.FC<{
   };
 
   // 천반 지지 H에 배정된 천장 찾기
-  const generalOfHeaven = (heavenBranch: string): string => {
+  const generalOfHeaven = (heavenBranch: string): { label: string; order: number | null } => {
     const e = earthUnderHeaven(heavenBranch);
     const gen = plot.palaces[e]?.general;
-    return gen ? formatGeneralShort(gen.name, hanjaMode) : '';
+    return gen ? { label: formatGeneralShort(gen.name, hanjaMode), order: gen.order } : { label: '', order: null };
+  };
+
+  const renderGenLink = (label: string, order: number | null) => {
+    if (onOpenTerm && order !== null && label) {
+      return <TermLink termId={`yukim_gen_${order}`} label={label} onOpenTerm={onOpenTerm} />;
+    }
+    return label;
   };
 
   const dunganOfHeaven = (heavenBranch: string): string => {
@@ -223,7 +230,9 @@ export const YukimLessonAndTransmissions: React.FC<{
                   </span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <span style={{ color: '#1d4ed8', fontWeight: 700, minWidth: '28px', textAlign: 'right' }}>{lowerGen}</span>
+                  <span style={{ color: '#1d4ed8', fontWeight: 700, minWidth: '28px', textAlign: 'right' }}>
+                    {renderGenLink(lowerGen.label, lowerGen.order)}
+                  </span>
                   <span style={{ color: '#334155', fontWeight: 700, fontSize: '1.02rem', minWidth: '28px', textAlign: 'center' }}>
                     {formatChar(lowerBranch, hanjaMode)}
                   </span>
@@ -275,13 +284,17 @@ export const YukimLessonAndTransmissions: React.FC<{
               >
                 <div style={{ color: '#6d28d9', fontWeight: 700, fontSize: '0.92rem' }}>{dunganLabel}</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span style={{ color: '#1d4ed8', fontWeight: 700 }}>{upperGen}</span>
+                  <span style={{ color: '#1d4ed8', fontWeight: 700 }}>
+                    {renderGenLink(upperGen, l.general.order)}
+                  </span>
                   <span style={{ color: '#0f172a', fontWeight: 800, fontSize: '1.05rem' }}>
                     {formatChar(l.upper, hanjaMode)}
                   </span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ color: '#1d4ed8', fontWeight: 700 }}>{lowerGen}</span>
+                  <span style={{ color: '#1d4ed8', fontWeight: 700 }}>
+                    {renderGenLink(lowerGen.label, lowerGen.order)}
+                  </span>
                   {l.id === 1 && (
                     <span
                       style={{

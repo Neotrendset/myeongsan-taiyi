@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, BookmarkPlus, CalendarClock, Compass, Download, Eye, FileText, History, PlusCircle, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
 import historicalCasesData from '../../data/historical_cases.json';
 import { calculateTaiyiChart } from '../engine';
@@ -298,6 +298,9 @@ export const SanshiIntegrationView: React.FC<{
   const [qimenCalendarMode, setQimenCalendarMode] = useState<QimenCalendarMode>('civil');
   const [qimenBoardType, setQimenBoardType] = useState<BoardType>('iphyang');
   const [hanjaMode, setHanjaMode] = useState<HanjaDisplay>(input.hanjaDisplay);
+  useEffect(() => {
+    setHanjaMode(input.hanjaDisplay);
+  }, [input.hanjaDisplay]);
   const [useSubjectBirth, setUseSubjectBirth] = useState(false);
   const [birthDate, setBirthDate] = useState('1972-04-04');
   const [birthHour, setBirthHour] = useState(18);
@@ -415,7 +418,7 @@ export const SanshiIntegrationView: React.FC<{
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <div className="card">
+      <div className={showReportModal ? 'card no-print' : 'card'}>
         <div className="card-title">
           <span>
             <Compass size={17} style={{ verticalAlign: '-3px', marginRight: '6px' }} />
@@ -855,6 +858,7 @@ export const SanshiIntegrationView: React.FC<{
         <SanshiReportModal
           analysis={result}
           question={input.question}
+          hanjaMode={hanjaMode}
           onClose={() => setShowReportModal(false)}
         />
       )}
