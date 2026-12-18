@@ -106,11 +106,30 @@ export const QimenNinePalaceGrid: React.FC<{
               {dir && <span style={{ color: dir.colorHex }}>{dir.grade} {dir.score}</span>}
             </div>
             <div>
-              {onOpenTerm ? <TermLink termId="qimen_eight_spirits" label="팔신" onOpenTerm={onOpenTerm} /> : '팔신'}: <strong>{formatQimenToken(p.spirit, hanjaMode)}</strong> ·{' '}
-              {onOpenTerm ? <TermLink termId="qimen_nine_stars" label="구성" onOpenTerm={onOpenTerm} /> : '구성'}: {formatQimenToken(p.star, hanjaMode)}
+              {onOpenTerm ? <TermLink termId="qimen_eight_spirits" label="팔신" onOpenTerm={onOpenTerm} /> : '팔신'}:{' '}
+              <strong>
+                {onOpenTerm && p.spirit ? (
+                  <TermLink termId={`qimen_spirit_${p.spirit}`} label={formatQimenToken(p.spirit, hanjaMode)} onOpenTerm={onOpenTerm} />
+                ) : (
+                  formatQimenToken(p.spirit, hanjaMode)
+                )}
+              </strong>{' '}
+              · {onOpenTerm ? <TermLink termId="qimen_nine_stars" label="구성" onOpenTerm={onOpenTerm} /> : '구성'}:{' '}
+              {onOpenTerm ? (
+                <TermLink termId={`qimen_star_${p.star}`} label={formatQimenToken(p.star, hanjaMode)} onOpenTerm={onOpenTerm} />
+              ) : (
+                formatQimenToken(p.star, hanjaMode)
+              )}
             </div>
             <div>
-              {onOpenTerm ? <TermLink termId="qimen_eight_gates" label="팔문" onOpenTerm={onOpenTerm} /> : '팔문'}: <strong>{formatQimenToken(p.gate, hanjaMode)}</strong>
+              {onOpenTerm ? <TermLink termId="qimen_eight_gates" label="팔문" onOpenTerm={onOpenTerm} /> : '팔문'}:{' '}
+              <strong>
+                {onOpenTerm && p.gate ? (
+                  <TermLink termId={`qimen_gate_${p.gate}`} label={formatQimenToken(p.gate, hanjaMode)} onOpenTerm={onOpenTerm} />
+                ) : (
+                  formatQimenToken(p.gate, hanjaMode)
+                )}
+              </strong>
             </div>
             <div>
               {onOpenTerm ? (
@@ -232,7 +251,11 @@ export const YukimLessonAndTransmissions: React.FC<{
                   borderBottom: '1.5px solid #ef4444',
                 }}
               >
-                {formatPair(hdr.kr, hdr.hanja, hanjaMode, true)}
+                {onOpenTerm ? (
+                  <TermLink termId={`yukim_trans_${idx}`} label={formatPair(hdr.kr, hdr.hanja, hanjaMode, true)} onOpenTerm={onOpenTerm} />
+                ) : (
+                  formatPair(hdr.kr, hdr.hanja, hanjaMode, true)
+                )}
               </div>
               <div
                 style={{
@@ -298,7 +321,11 @@ export const YukimLessonAndTransmissions: React.FC<{
                   borderBottom: '1.5px solid #3b82f6',
                 }}
               >
-                {formatPair(hdr.kr, hdr.hanja, hanjaMode, true)}
+                {onOpenTerm ? (
+                  <TermLink termId={`yukim_lesson_${l.id}`} label={formatPair(hdr.kr, hdr.hanja, hanjaMode, true)} onOpenTerm={onOpenTerm} />
+                ) : (
+                  formatPair(hdr.kr, hdr.hanja, hanjaMode, true)
+                )}
               </div>
               <div
                 style={{
@@ -346,7 +373,15 @@ export const YukimLessonAndTransmissions: React.FC<{
                   </span>
                 </div>
                 <div style={{ fontSize: '0.72rem', color: l.isHajeoksang || l.isSanggeukha ? '#dc2626' : '#64748b' }}>
-                  {l.relationLabel}
+                  {onOpenTerm ? (
+                    <TermLink
+                      termId={l.isHajeoksang ? 'yukim_rel_hajeok' : l.isSanggeukha ? 'yukim_rel_sanggeuk' : 'yukim_rel_bihwa'}
+                      label={l.relationLabel}
+                      onOpenTerm={onOpenTerm}
+                    />
+                  ) : (
+                    l.relationLabel
+                  )}
                 </div>
               </div>
             </div>
@@ -372,7 +407,8 @@ export const YukimLessonAndTransmissions: React.FC<{
           return (
             <div key={`${t.step}-${i}`} style={{ background: '#ffffff', border: '1px solid #dcfce7', borderRadius: '6px', padding: '7px 9px' }}>
               <div style={{ fontWeight: 700 }}>
-                {t.step} · {stageRole}: {formatChar(t.branch, hanjaMode)} ({t.general.name} · {t.general.auspicious ? '길장' : '흉장'})
+                {onOpenTerm ? <TermLink termId={`yukim_trans_${i}`} label={t.step} onOpenTerm={onOpenTerm} /> : t.step} · {stageRole}: {formatChar(t.branch, hanjaMode)} (
+                {onOpenTerm ? <TermLink termId={`yukim_gen_${t.general.order}`} label={t.general.name} onOpenTerm={onOpenTerm} /> : t.general.name} · {t.general.auspicious ? '길장' : '흉장'})
               </div>
               <div style={{ fontSize: '0.76rem', color: '#475569' }}>
                 키워드: {t.general.keywords.join(' · ')}
