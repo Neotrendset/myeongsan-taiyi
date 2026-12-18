@@ -156,7 +156,19 @@ function buildDomainMatrix(
 }
 
 export function analyzeSanshiV2(input: SanshiInput): SanshiIntegratedAnalysis {
-  const weights = SANSHI_CATEGORY_WEIGHTS[input.category];
+  const baseWeights = SANSHI_CATEGORY_WEIGHTS[input.category];
+  let weights = baseWeights;
+  if (input.customWeights) {
+    const sum = input.customWeights.taiyi + input.customWeights.qimen + input.customWeights.yukim;
+    if (sum > 0) {
+      weights = {
+        label: `${baseWeights.label} (사용자 가중치)`,
+        taiyi: Number((input.customWeights.taiyi / sum).toFixed(2)),
+        qimen: Number((input.customWeights.qimen / sum).toFixed(2)),
+        yukim: Number((input.customWeights.yukim / sum).toFixed(2)),
+      };
+    }
+  }
   const taiyi = runTaiyiAdapter(input);
   const qimen = runQimenAdapter(input);
   const yukim = runYukimAdapter(input);

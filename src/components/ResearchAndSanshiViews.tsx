@@ -13,6 +13,7 @@ import type { HanjaDisplay, TaiyiInput } from '../types/taiyi';
 import {
   DomainComparisonMatrix,
   QimenNinePalaceGrid,
+  SanshiCompassSvg,
   SanshiDirectionTable,
   SanshiTimingScannerTable,
   YukimLessonAndTransmissions,
@@ -306,10 +307,29 @@ export const SanshiIntegrationView: React.FC<{
   const [targetHour, setTargetHour] = useState(input.hour);
   const [showDetailCharts, setShowDetailCharts] = useState(true);
   const [showTimingScan, setShowTimingScan] = useState(false);
+  const [showWeightLab, setShowWeightLab] = useState(false);
+  const [useCustomWeights, setUseCustomWeights] = useState(false);
+  const [customW, setCustomW] = useState({ taiyi: 35, qimen: 35, yukim: 30 });
   const [showReportModal, setShowReportModal] = useState(false);
   const [showAiPromptModal, setShowAiPromptModal] = useState(false);
   const [savedList, setSavedList] = useState(() => loadConsultations().filter((c) => Boolean(c.sanshi)));
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
+
+  const outcomeStats = useMemo(() => {
+    const total = savedList.length;
+    const recorded = savedList.filter((c) => Boolean(c.sanshi?.actualOutcome));
+    const successCount = recorded.filter((c) => c.sanshi?.actualOutcome === '성사·유리').length;
+    const avgScore =
+      total > 0
+        ? Math.round(savedList.reduce((sum, c) => sum + (c.sanshi?.compositeScore ?? 0), 0) / total)
+        : 0;
+    return {
+      total,
+      recordedCount: recorded.length,
+      successRate: recorded.length > 0 ? Math.round((successCount / recorded.length) * 100) : null,
+      avgScore,
+    };
+  }, [savedList]);
 
   const classification = useMemo(
     () => classifyConsultationQuestion(input.question ?? ''),
@@ -342,8 +362,9 @@ export const SanshiIntegrationView: React.FC<{
         calendarMode: qimenCalendarMode,
         boardType: qimenBoardType,
       },
+      customWeights: useCustomWeights ? customW : undefined,
     };
-  }, [input, category, qimenCalendarMode, qimenBoardType, useSubjectBirth, birthDate, birthHour, useSeparateTarget, targetDate, targetHour]);
+  }, [input, category, qimenCalendarMode, qimenBoardType, useSubjectBirth, birthDate, birthHour, useSeparateTarget, targetDate, targetHour, useCustomWeights, customW]);
 
   const result = useMemo(() => analyzeSanshiV2(sanshiRequest), [sanshiRequest]);
   const directionRows = useMemo(() => buildSanshiDirectionComparison(result), [result]);
@@ -631,6 +652,9 @@ export const SanshiIntegrationView: React.FC<{
             {saveNotice && <span style={{ fontSize: '0.8rem', color: '#15803d', fontWeight: 600 }}>{saveNotice}</span>}
           </div>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <button type="button" className="btn-secondary" onClick={() => setShowWeightLab((prev) => !prev)}>
+              {showWeightLab ? '가중치·연구 패널 닫기' : '가중치·연구 통계'}
+            </button>
             <button type="button" className="btn-secondary" onClick={() => setShowTimingScan((prev) => !prev)}>
               <CalendarClock size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
               {showTimingScan ? '7일 응기 스캔 닫기' : '향후 7일 응기·택일 스캔'}
@@ -642,6 +666,36 @@ export const SanshiIntegrationView: React.FC<{
           </div>
         </div>
 
+        {showWeightLab && (
+          <div style={{ marginBottom: '16px', padding: '12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+              <strong>AHP 가중치 실험 · 사후 검증 통계</strong>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+                <input type="checkbox" checked={useCustomWeights} onChange={(e) => setUseCustomWeights(e.target.checked)} />
+                <span>사용자 가중치 적용</span>
+              </label>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '10px', marginBottom: '8px' }}>
+              <div>
+                <label className="form-label">태을 비중 ({customW.taiyi})</label>
+                <input type="range" min={0} max={100} value={customW.taiyi} disabled={!useCustomWeights} onChange={(e) => setCustomW((p) => ({ ...p, taiyi: Number(e.target.value) }))} style={{ width: '100%' }} />
+              </div>
+              <div>
+                <label className="form-label">기문 비중 ({customW.qimen})</label>
+                <input type="range" min={0} max={100} value={customW.qimen} disabled={!useCustomWeights} onChange={(e) => setCustomW((p) => ({ ...p, qimen: Number(e.target.value) }))} style={{ width: '100%' }} />
+              </div>
+              <div>
+                <label className="form-label">육임 비중 ({customW.yukim})</label>
+                <input type="range" min={0} max={100} value={customW.yukim} disabled={!useCustomWeights} onChange={(e) => setCustomW((p) => ({ ...p, yukim: Number(e.target.value) }))} style={{ width: '100%' }} />
+              </div>
+            </div>
+            <div style={{ color: '#475569' }}>
+              누적 삼식 사례: <strong>{outcomeStats.total}건</strong> · 평균 통합지수 <strong>{outcomeStats.avgScore}점</strong> · 실제 결과 기록 <strong>{outcomeStats.recordedCount}건</strong>
+              {outcomeStats.successRate !== null && <> · 성사·유리 비율 <strong>{outcomeStats.successRate}%</strong></>}
+            </div>
+          </div>
+        )}
+
         {showTimingScan && (
           <div style={{ marginBottom: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
             <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>향후 7일 삼식(三式) 응기·택일 비교</div>
@@ -652,8 +706,11 @@ export const SanshiIntegrationView: React.FC<{
         {showDetailCharts && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>삼식 통합 8방위 비교 (기문 · 육임 · 태을)</div>
-              <SanshiDirectionTable rows={directionRows} />
+              <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>삼식 통합 8방위 나침반 · 비교표 (기문 · 육임 · 태을)</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '16px', alignItems: 'center' }}>
+                <SanshiCompassSvg rows={directionRows} />
+                <SanshiDirectionTable rows={directionRows} />
+              </div>
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>기문명리 9궁 명반 (항목 클릭 시 용어사전·백격 이동)</div>

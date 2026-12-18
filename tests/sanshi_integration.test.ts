@@ -225,5 +225,15 @@ describe('삼식 통합 엔진 (기문명리 실엔진 연동) 검증', () => {
     expect(clientPrompt).toContain('제3층 · 인사(人事) · 육임신과');
     expect(clientPrompt).toContain('일반 상담자');
     expect(expertPrompt).toContain('전문가 및 연구자');
+
+    const customRes = analyzeSanshiV2({
+      taiyiBase: SAMPLE_INPUT,
+      category: 'business_start',
+      consultationTime: { year: 2026, month: 12, day: 18, hour: 9, minute: 30 },
+      customWeights: { taiyi: 80, qimen: 10, yukim: 10 },
+    });
+    expect(customRes.weights.taiyi).toBe(0.8);
+    expect(customRes.weights.qimen).toBe(0.1);
+    expect(customRes.weights.yukim).toBe(0.1);
   });
 });

@@ -59,6 +59,8 @@ export interface SanshiInput {
   targetTime?: SanshiDateTime;
   /** 기문둔갑 엔진 옵션 */
   qimenOptions?: Partial<SanshiQimenOptions>;
+  /** 연구·AHP 검증용 사용자 정의 가중치 (미지정 시 분야 기본 가중치 적용) */
+  customWeights?: { taiyi: number; qimen: number; yukim: number };
 }
 
 export interface NormalizedArtAssessment {

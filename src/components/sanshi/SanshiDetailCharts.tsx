@@ -316,6 +316,88 @@ export const YukimLessonAndTransmissions: React.FC<{
   );
 };
 
+const PALACE_COMPASS_ANGLE: Record<number, number> = {
+  1: 0,    // 북
+  8: 45,   // 북동
+  3: 90,   // 동
+  4: 135,  // 남동
+  9: 180,  // 남
+  2: 225,  // 남서
+  7: 270,  // 서
+  6: 315,  // 북서
+};
+
+function wedgePath(cx: number, cy: number, rInner: number, rOuter: number, centerDeg: number): string {
+  const startRad = ((centerDeg - 22.5 - 90) * Math.PI) / 180;
+  const endRad = ((centerDeg + 22.5 - 90) * Math.PI) / 180;
+  const x1 = cx + rOuter * Math.cos(startRad);
+  const y1 = cy + rOuter * Math.sin(startRad);
+  const x2 = cx + rOuter * Math.cos(endRad);
+  const y2 = cy + rOuter * Math.sin(endRad);
+  const x3 = cx + rInner * Math.cos(endRad);
+  const y3 = cy + rInner * Math.sin(endRad);
+  const x4 = cx + rInner * Math.cos(startRad);
+  const y4 = cy + rInner * Math.sin(startRad);
+  return `M ${x1} ${y1} A ${rOuter} ${rOuter} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${rInner} ${rInner} 0 0 0 ${x4} ${y4} Z`;
+}
+
+export const SanshiCompassSvg: React.FC<{ rows: SanshiDirectionRow[] }> = ({ rows }) => {
+  const cx = 140;
+  const cy = 140;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
+      <svg width={280} height={280} viewBox="0 0 280 280" role="img" aria-label="삼식 통합 8방위 나침반">
+        {rows.map((r) => {
+          const deg = PALACE_COMPASS_ANGLE[r.palace] ?? 0;
+          const fill =
+            r.consensus === '공통 길방'
+              ? '#dcfce7'
+              : r.consensus === '주의·회피'
+                ? '#fee2e2'
+                : '#fef3c7';
+          const stroke =
+            r.consensus === '공통 길방'
+              ? '#16a34a'
+              : r.consensus === '주의·회피'
+                ? '#dc2626'
+                : '#d97706';
+          const labelRad = ((deg - 90) * Math.PI) / 180;
+          const lx = cx + 88 * Math.cos(labelRad);
+          const ly = cy + 88 * Math.sin(labelRad);
+          return (
+            <g key={r.palace}>
+              <path d={wedgePath(cx, cy, 42, 128, deg)} fill={fill} stroke={stroke} strokeWidth={1.2} />
+              <text x={lx} y={ly - 5} textAnchor="middle" fontSize="11" fontWeight="700" fill="#0f172a">
+                {r.directionKo}
+              </text>
+              <text x={lx} y={ly + 9} textAnchor="middle" fontSize="10" fontWeight="700" fill={stroke}>
+                {r.combinedScore}점
+              </text>
+              {r.taiyiMarkers.length > 0 && (
+                <text x={lx} y={ly + 20} textAnchor="middle" fontSize="8.5" fill="#9e2a2b">
+                  {r.taiyiMarkers[0]}
+                </text>
+              )}
+            </g>
+          );
+        })}
+        <circle cx={cx} cy={cy} r={40} fill="#ffffff" stroke="#94a3b8" strokeWidth={1.2} />
+        <text x={cx} y={cy - 4} textAnchor="middle" fontSize="11" fontWeight="800" fill="#0f172a">
+          삼식 방위
+        </text>
+        <text x={cx} y={cy + 11} textAnchor="middle" fontSize="9.5" fill="#64748b">
+          N(북) ↑
+        </text>
+      </svg>
+      <div style={{ display: 'flex', gap: '12px', fontSize: '0.75rem', color: '#475569' }}>
+        <span><strong style={{ color: '#16a34a' }}>●</strong> 공통 길방</span>
+        <span><strong style={{ color: '#d97706' }}>●</strong> 조건부 길방</span>
+        <span><strong style={{ color: '#dc2626' }}>●</strong> 주의·회피</span>
+      </div>
+    </div>
+  );
+};
+
 export const SanshiDirectionTable: React.FC<{ rows: SanshiDirectionRow[] }> = ({ rows }) => (
   <div style={{ overflowX: 'auto' }}>
     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
