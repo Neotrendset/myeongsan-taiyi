@@ -39,6 +39,7 @@ export const NumericField: React.FC<NumericFieldProps> = ({
       style={style}
       aria-label={ariaLabel}
       value={draft}
+      onFocus={(e) => e.currentTarget.select()}
       onChange={(e) => {
         const cleaned = e.target.value.replace(/[^0-9]/g, '');
         setDraft(cleaned);

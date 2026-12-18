@@ -413,7 +413,7 @@ export const SanshiCompassSvg: React.FC<{ rows: SanshiDirectionRow[] }> = ({ row
 
 export const SanshiDirectionTable: React.FC<{ rows: SanshiDirectionRow[] }> = ({ rows }) => (
   <div style={{ overflowX: 'auto' }}>
-    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
+    <table style={{ width: '100%', minWidth: '480px', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
       <thead>
         <tr style={{ background: '#f1f5f9', borderBottom: '2px solid #cbd5e1', textAlign: 'left' }}>
           <th style={{ padding: '7px 8px' }}>방위 (궁)</th>
@@ -440,7 +440,7 @@ export const SanshiDirectionTable: React.FC<{ rows: SanshiDirectionRow[] }> = ({
               <td style={{ padding: '7px 8px', color: '#475569' }}>{r.taiyiMarkers.join(', ') || '-'}</td>
               <td style={{ padding: '7px 8px', textAlign: 'center', fontWeight: 800 }}>{r.combinedScore}</td>
               <td style={{ padding: '7px 8px', textAlign: 'center' }}>
-                <span style={{ background: badgeStyle.bg, color: badgeStyle.fg, padding: '2px 8px', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 700 }}>
+                <span style={{ background: badgeStyle.bg, color: badgeStyle.fg, padding: '2px 8px', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 700, whiteSpace: 'nowrap', display: 'inline-block' }}>
                   {r.consensus}
                 </span>
               </td>

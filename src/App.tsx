@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { BookmarkPlus, ChevronDown, ChevronUp, Info, RotateCcw, Sparkles, Trash2 } from 'lucide-react';
-import { BottomAnalysisTabs, RightComparisonPanel } from './components/AnalysisPanels';
+import { BottomAnalysisTabs, DestinySummaryCard, RightComparisonPanel } from './components/AnalysisPanels';
 import { GlossaryDrawer, TermLink } from './components/GlossaryShared';
 import { NumericField } from './components/NumericField';
 import { TaiyiChartSvg, type LocationInspection } from './components/TaiyiChartSvg';
@@ -240,6 +240,9 @@ export function App() {
         </Suspense>
         {isChartView && (
           <>
+            {input.mode === 'destiny' && chart.destiny && (
+              <DestinySummaryCard destiny={chart.destiny} onOpenTerm={openGlossaryTerm} />
+            )}
             <div className="workspace-grid">
               {/* Left Panel: Inputs & Settings */}
               <aside className="card no-print">
@@ -293,7 +296,7 @@ export function App() {
 
                   <div className="form-row-3">
                     <div className="form-group">
-                      <label className="form-label">{input.mode === 'destiny' ? '출생 연도 (예: 1972, 2005)' : '연도'}</label>
+                      <label className="form-label">{input.mode === 'destiny' ? '출생 연도' : '연도'}</label>
                       <NumericField
                         value={input.year}
                         min={1}

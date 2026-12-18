@@ -621,7 +621,7 @@ export const SanshiIntegrationView: React.FC<{
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4px' }}>
               <div style={{ fontSize: '0.75rem', color: '#64748b' }}>표기 방식 (한글·한자·병기)</div>
-              <div style={{ display: 'flex', gap: '4px' }}>
+              <div style={{ display: 'flex', gap: '4px', flexWrap: 'nowrap' }}>
                 {([
                   { id: 'kr', label: '한글' },
                   { id: 'hanja', label: '한자' },
@@ -631,7 +631,7 @@ export const SanshiIntegrationView: React.FC<{
                     key={opt.id}
                     type="button"
                     className={hanjaMode === opt.id ? 'btn-primary' : 'btn-secondary'}
-                    style={{ padding: '4px 10px', fontSize: '0.78rem' }}
+                    style={{ padding: '5px 11px', fontSize: '0.78rem', width: 'auto', whiteSpace: 'nowrap', flex: '0 0 auto' }}
                     onClick={() => setHanjaMode(opt.id)}
                   >
                     {opt.label}

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeftRight, BookOpen, CheckCircle2, Copy, Download, FileText, Layers, Printer, ShieldAlert, Sparkles } from 'lucide-react';
 import { analyzeFourLayers } from '../engine';
 import { computeWeightedFourLayerScore, FOUR_LAYER_WEIGHTS, type FourLayerPurpose } from '../engine/research';
-import type { RuleTrace, TaiyiChartResult, TaiyiInput } from '../types/taiyi';
+import type { DestinyAnalysis, RuleTrace, TaiyiChartResult, TaiyiInput } from '../types/taiyi';
 import { findGlossaryIdForPattern, TermLink } from './GlossaryShared';
 
 interface RightComparisonPanelProps {
@@ -12,6 +12,123 @@ interface RightComparisonPanelProps {
   onSelectTrace: (trace: RuleTrace) => void;
   onOpenTerm: (termId: string) => void;
 }
+
+export const DestinySummaryCard: React.FC<{
+  destiny: DestinyAnalysis;
+  onOpenTerm: (termId: string) => void;
+}> = ({ destiny, onOpenTerm }) => (
+  <div className="card" style={{ background: '#f0f9ff', border: '1.5px solid #7dd3fc', marginBottom: '16px' }}>
+    <div className="card-title" style={{ color: '#0369a1' }}>
+      <span>
+        <TermLink termId="destiny_method" label="태을인도명법(太乙人道命法)" onOpenTerm={onOpenTerm} /> 개인 명운
+      </span>
+      <span className="badge badge-neutral">
+        <TermLink termId="five_yuan" label={destiny.elementOrigin} onOpenTerm={onOpenTerm} /> ·{' '}
+        <TermLink termId="destiny_personal_bureau" label={`당생 ${destiny.personalBureau}국`} onOpenTerm={onOpenTerm} /> ({destiny.lifeDirection})
+      </span>
+    </div>
+    <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '8px' }}>
+      <span className="badge badge-neutral">
+        <TermLink termId="destiny_three_numbers" label={`720 천수: ${destiny.threeNumbers.heaven720}`} onOpenTerm={onOpenTerm} />
+      </span>
+      <span className="badge badge-neutral">
+        <TermLink termId="destiny_three_numbers" label={`72 지수: ${destiny.threeNumbers.earth72}`} onOpenTerm={onOpenTerm} />
+      </span>
+      <span className="badge badge-neutral">
+        <TermLink termId="destiny_three_numbers" label={`12 인수: ${destiny.threeNumbers.human12}`} onOpenTerm={onOpenTerm} />
+      </span>
+      <span className="badge badge-good">
+        <TermLink termId="destiny_life_body_palace" label={`명궁: ${destiny.lifePalace}`} onOpenTerm={onOpenTerm} />
+      </span>
+      <span className="badge badge-good">
+        <TermLink termId="destiny_life_body_palace" label={`신궁: ${destiny.bodyPalace}`} onOpenTerm={onOpenTerm} />
+      </span>
+    </div>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '6px', marginBottom: '10px', fontSize: '0.76rem' }}>
+      <div style={{ background: '#ffffff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
+        <strong><TermLink termId="destiny_five_blessings_bases" label="오복(천수)" onOpenTerm={onOpenTerm} />:</strong> {destiny.fiveBlessingsAndThreeBases.fiveBlessings}
+      </div>
+      <div style={{ background: '#ffffff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
+        <strong><TermLink termId="destiny_five_blessings_bases" label="군기(천수)" onOpenTerm={onOpenTerm} />:</strong> {destiny.fiveBlessingsAndThreeBases.kingBase}
+      </div>
+      <div style={{ background: '#ffffff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
+        <strong><TermLink termId="destiny_five_blessings_bases" label="신기(지수)" onOpenTerm={onOpenTerm} />:</strong> {destiny.fiveBlessingsAndThreeBases.ministerBase}
+      </div>
+      <div style={{ background: '#ffffff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
+        <strong><TermLink termId="destiny_five_blessings_bases" label="민기(인수)" onOpenTerm={onOpenTerm} />:</strong> {destiny.fiveBlessingsAndThreeBases.peopleBase}
+      </div>
+    </div>
+
+    <p style={{ margin: '0 0 6px', fontSize: '0.84rem', lineHeight: 1.55 }}>{destiny.innateTemperament}</p>
+    <p style={{ margin: '0 0 4px', fontSize: '0.81rem' }}><strong>직업:</strong> {destiny.career}</p>
+    <p style={{ margin: '0 0 4px', fontSize: '0.81rem' }}><strong>재물:</strong> {destiny.wealth}</p>
+    <p style={{ margin: '0 0 10px', fontSize: '0.81rem' }}><strong>인간관계:</strong> {destiny.relationships}</p>
+
+    <div style={{ fontWeight: 700, fontSize: '0.82rem', color: '#0369a1', marginBottom: '6px' }}>5대 다중 운한 병렬 비교</div>
+    <div style={{ overflowX: 'auto', marginBottom: '10px' }}>
+      <table style={{ width: '100%', minWidth: '520px', borderCollapse: 'collapse', fontSize: '0.76rem', background: '#ffffff' }}>
+        <thead>
+          <tr style={{ background: '#e0f2fe', borderBottom: '1px solid #bae6fd', textAlign: 'left' }}>
+            <th style={{ padding: '5px 6px' }}>운한</th>
+            <th style={{ padding: '5px 6px' }}>현재 궁 · 사항궁</th>
+            <th style={{ padding: '5px 6px' }}>적용 연령</th>
+            <th style={{ padding: '5px 6px' }}>산출 기준</th>
+          </tr>
+        </thead>
+        <tbody>
+          {destiny.parallelLimits.map((pl) => {
+            const limitTermId = pl.name.includes('대유진한')
+              ? 'destiny_dayou_limit'
+              : pl.name.includes('일반 대운')
+                ? 'destiny_major_limit'
+                : pl.name.includes('한례태을')
+                  ? 'destiny_hanrye_limit'
+                  : pl.name.includes('양구한')
+                    ? 'destiny_yanggu_limit'
+                    : 'destiny_baekyuk_limit';
+            return (
+              <tr key={pl.name} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                <td style={{ padding: '5px 6px', fontWeight: 700 }}>
+                  <TermLink termId={limitTermId} label={pl.name} onOpenTerm={onOpenTerm} />
+                </td>
+                <td style={{ padding: '5px 6px' }}>{pl.currentBranch}궁 · {pl.currentPalaceName}</td>
+                <td style={{ padding: '5px 6px', fontWeight: 600 }}>{pl.ageSpan}</td>
+                <td style={{ padding: '5px 6px', color: '#475569' }}>{pl.ruleNote}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <details style={{ marginBottom: '10px' }}>
+      <summary style={{ cursor: 'pointer', fontSize: '0.8rem', fontWeight: 700, color: '#0369a1' }}>
+        <TermLink termId="destiny_twelve_palaces" label="천반·지반 12사항궁" onOpenTerm={onOpenTerm} /> 배치표 보기
+      </summary>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '6px', marginTop: '8px' }}>
+        {destiny.twelvePalaces.map((cell) => (
+          <div key={cell.earthBranch} style={{ background: '#ffffff', border: '1px solid #bae6fd', borderRadius: '6px', padding: '6px 8px', fontSize: '0.74rem' }}>
+            <div style={{ fontWeight: 700 }}>
+              지반 {cell.earthBranch} / 천반 {cell.heavenBranch} · {cell.palaceName}({cell.palaceHanja})
+            </div>
+            <div style={{ color: '#475569' }}>{cell.modernMeaning}</div>
+            {cell.spirits.length > 0 && (
+              <div style={{ color: '#9e2a2b', fontWeight: 700, marginTop: '2px' }}>{cell.spirits.join(' · ')}</div>
+            )}
+          </div>
+        ))}
+      </div>
+    </details>
+
+    <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+      {destiny.yearlyFlow.map((yf) => (
+        <span key={yf.year} className="badge badge-neutral">
+          {yf.year}({yf.age}세): {yf.palace}궁
+        </span>
+      ))}
+    </div>
+  </div>
+);
 
 export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
   chart,
@@ -28,120 +145,6 @@ export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
 
   return (
     <div className="right-panel" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-      {chart.destiny && (
-        <div className="card" style={{ background: '#f0f9ff', border: '1.5px solid #7dd3fc' }}>
-          <div className="card-title" style={{ color: '#0369a1' }}>
-            <span>
-              <TermLink termId="destiny_method" label="태을인도명법(太乙人道命法)" onOpenTerm={onOpenTerm} /> 개인 명운
-            </span>
-            <span className="badge badge-neutral">
-              <TermLink termId="five_yuan" label={chart.destiny.elementOrigin} onOpenTerm={onOpenTerm} /> ·{' '}
-              <TermLink termId="destiny_personal_bureau" label={`당생 ${chart.destiny.personalBureau}국`} onOpenTerm={onOpenTerm} /> ({chart.destiny.lifeDirection})
-            </span>
-          </div>
-          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '8px' }}>
-            <span className="badge badge-neutral">
-              <TermLink termId="destiny_three_numbers" label={`720 천수: ${chart.destiny.threeNumbers.heaven720}`} onOpenTerm={onOpenTerm} />
-            </span>
-            <span className="badge badge-neutral">
-              <TermLink termId="destiny_three_numbers" label={`72 지수: ${chart.destiny.threeNumbers.earth72}`} onOpenTerm={onOpenTerm} />
-            </span>
-            <span className="badge badge-neutral">
-              <TermLink termId="destiny_three_numbers" label={`12 인수: ${chart.destiny.threeNumbers.human12}`} onOpenTerm={onOpenTerm} />
-            </span>
-            <span className="badge badge-good">
-              <TermLink termId="destiny_life_body_palace" label={`명궁: ${chart.destiny.lifePalace}`} onOpenTerm={onOpenTerm} />
-            </span>
-            <span className="badge badge-good">
-              <TermLink termId="destiny_life_body_palace" label={`신궁: ${chart.destiny.bodyPalace}`} onOpenTerm={onOpenTerm} />
-            </span>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '6px', marginBottom: '10px', fontSize: '0.76rem' }}>
-            <div style={{ background: '#ffffff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
-              <strong><TermLink termId="destiny_five_blessings_bases" label="오복(천수)" onOpenTerm={onOpenTerm} />:</strong> {chart.destiny.fiveBlessingsAndThreeBases.fiveBlessings}
-            </div>
-            <div style={{ background: '#ffffff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
-              <strong><TermLink termId="destiny_five_blessings_bases" label="군기(천수)" onOpenTerm={onOpenTerm} />:</strong> {chart.destiny.fiveBlessingsAndThreeBases.kingBase}
-            </div>
-            <div style={{ background: '#ffffff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
-              <strong><TermLink termId="destiny_five_blessings_bases" label="신기(지수)" onOpenTerm={onOpenTerm} />:</strong> {chart.destiny.fiveBlessingsAndThreeBases.ministerBase}
-            </div>
-            <div style={{ background: '#ffffff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
-              <strong><TermLink termId="destiny_five_blessings_bases" label="민기(인수)" onOpenTerm={onOpenTerm} />:</strong> {chart.destiny.fiveBlessingsAndThreeBases.peopleBase}
-            </div>
-          </div>
-
-          <p style={{ margin: '0 0 6px', fontSize: '0.84rem', lineHeight: 1.55 }}>{chart.destiny.innateTemperament}</p>
-          <p style={{ margin: '0 0 4px', fontSize: '0.81rem' }}><strong>직업:</strong> {chart.destiny.career}</p>
-          <p style={{ margin: '0 0 4px', fontSize: '0.81rem' }}><strong>재물:</strong> {chart.destiny.wealth}</p>
-          <p style={{ margin: '0 0 10px', fontSize: '0.81rem' }}><strong>인간관계:</strong> {chart.destiny.relationships}</p>
-
-          <div style={{ fontWeight: 700, fontSize: '0.82rem', color: '#0369a1', marginBottom: '6px' }}>5대 다중 운한 병렬 비교</div>
-          <div style={{ overflowX: 'auto', marginBottom: '10px' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', background: '#ffffff' }}>
-              <thead>
-                <tr style={{ background: '#e0f2fe', borderBottom: '1px solid #bae6fd', textAlign: 'left' }}>
-                  <th style={{ padding: '5px 6px' }}>운한</th>
-                  <th style={{ padding: '5px 6px' }}>현재 궁 · 사항궁</th>
-                  <th style={{ padding: '5px 6px' }}>적용 연령</th>
-                  <th style={{ padding: '5px 6px' }}>산출 기준</th>
-                </tr>
-              </thead>
-              <tbody>
-                {chart.destiny.parallelLimits.map((pl) => {
-                  const limitTermId = pl.name.includes('대유진한')
-                    ? 'destiny_dayou_limit'
-                    : pl.name.includes('일반 대운')
-                      ? 'destiny_major_limit'
-                      : pl.name.includes('한례태을')
-                        ? 'destiny_hanrye_limit'
-                        : pl.name.includes('양구한')
-                          ? 'destiny_yanggu_limit'
-                          : 'destiny_baekyuk_limit';
-                  return (
-                    <tr key={pl.name} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                      <td style={{ padding: '5px 6px', fontWeight: 700 }}>
-                        <TermLink termId={limitTermId} label={pl.name} onOpenTerm={onOpenTerm} />
-                      </td>
-                      <td style={{ padding: '5px 6px' }}>{pl.currentBranch}궁 · {pl.currentPalaceName}</td>
-                      <td style={{ padding: '5px 6px', fontWeight: 600 }}>{pl.ageSpan}</td>
-                      <td style={{ padding: '5px 6px', color: '#475569' }}>{pl.ruleNote}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          <details style={{ marginBottom: '10px' }}>
-            <summary style={{ cursor: 'pointer', fontSize: '0.8rem', fontWeight: 700, color: '#0369a1' }}>
-              <TermLink termId="destiny_twelve_palaces" label="천반·지반 12사항궁" onOpenTerm={onOpenTerm} /> 배치표 보기
-            </summary>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '6px', marginTop: '8px' }}>
-              {chart.destiny.twelvePalaces.map((cell) => (
-                <div key={cell.earthBranch} style={{ background: '#ffffff', border: '1px solid #bae6fd', borderRadius: '6px', padding: '6px 8px', fontSize: '0.74rem' }}>
-                  <div style={{ fontWeight: 700 }}>
-                    지반 {cell.earthBranch} / 천반 {cell.heavenBranch} · {cell.palaceName}({cell.palaceHanja})
-                  </div>
-                  <div style={{ color: '#475569' }}>{cell.modernMeaning}</div>
-                  {cell.spirits.length > 0 && (
-                    <div style={{ color: '#9e2a2b', fontWeight: 700, marginTop: '2px' }}>{cell.spirits.join(' · ')}</div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </details>
-
-          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-            {chart.destiny.yearlyFlow.map((yf) => (
-              <span key={yf.year} className="badge badge-neutral">
-                {yf.year}({yf.age}세): {yf.palace}궁
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* 주객 비교 카드 */}
       <div className="card">
         <div className="card-title">
