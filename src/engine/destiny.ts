@@ -107,6 +107,27 @@ const PALACE_DESTINY_THEMES: Record<number, { temperament: string; career: strin
   },
 };
 
+// 일간별 화요: 천원녹주(天元祿主) · 기성(忌星) (『태을인도명법』 제2편 일간화요기례가)
+const DAY_STEM_HUAYAO: Record<string, { luHost: string; jiStar: string; element: string }> = {
+  甲: { luHost: '군기(君基)', jiStar: '소유(小游)', element: '土' },
+  己: { luHost: '군기(君基)', jiStar: '소유(小游)', element: '土' },
+  乙: { luHost: '주대장(主大將)', jiStar: '시격(始擊)', element: '金' },
+  庚: { luHost: '주대장(主大將)', jiStar: '시격(始擊)', element: '金' },
+  丙: { luHost: '객대장(客大將)', jiStar: '지을(地乙)', element: '水' },
+  辛: { luHost: '객대장(客大將)', jiStar: '지을(地乙)', element: '水' },
+  丁: { luHost: '소유(小游)', jiStar: '천을(天乙)', element: '木' },
+  壬: { luHost: '소유(小游)', jiStar: '천을(天乙)', element: '木' },
+  戊: { luHost: '시격(始擊)', jiStar: '사신(四神)', element: '火' },
+  癸: { luHost: '시격(始擊)', jiStar: '사신(四神)', element: '火' },
+};
+
+function getSpiritWangXian(branch: string): string {
+  if (['辰', '戌', '丑', '未'].includes(branch)) return '왕지(旺)';
+  if (['申', '亥'].includes(branch)) return '복지(福)';
+  if (['寅', '卯'].includes(branch)) return '함지(陷)';
+  return '평지(平)';
+}
+
 function mod12(n: number): number {
   return ((n % 12) + 12) % 12;
 }
@@ -288,6 +309,9 @@ export function calculateDestinyAnalysis(params: {
   }));
 
   const theme = PALACE_DESTINY_THEMES[taiyiPalace] ?? PALACE_DESTINY_THEMES[1];
+  const huayao = DAY_STEM_HUAYAO[calendar.dayPillar.stem] ?? DAY_STEM_HUAYAO['甲'];
+  const fbWang = getSpiritWangXian(fiveBlessingsBranch);
+  const kingWang = getSpiritWangXian(kingBaseBranch);
   const ring = TAIYI_PALACE_ORDER[dun];
   const startIdx = ring.indexOf(taiyiPalace);
 
@@ -328,10 +352,17 @@ export function calculateDestinyAnalysis(params: {
     twelvePalaces,
     parallelLimits,
     limits,
-    innateTemperament: `[${elementOrigin} · 당생 ${earth72}국 · 천수 ${heaven720} / 지수 ${earth72} / 인수 ${human12}] ${theme.temperament}`,
-    career: theme.career,
-    wealth: theme.wealth,
-    relationships: `${theme.rel} (${isMale ? '남명' : '여명'} · ${isYangDay ? '양일' : '음일'} ${isForward ? '순행' : '역행'})`,
+    innateTemperament:
+      `[${elementOrigin} · 당생 ${earth72}국 · 천수 ${heaven720} / 지수 ${earth72} / 인수 ${human12}] ` +
+      `${theme.temperament} 선천 명궁은 ${lifeBranch}궁, 현실 발현을 주관하는 신궁은 ${bodyBranch}궁(${palaceNameForBranch(bodyBranch)})에 놓이며 ` +
+      `${calendar.dayPillar.stem}일간 화요는 천원녹주 ${huayao.luHost} · 기성 ${huayao.jiStar}입니다.`,
+    career:
+      `${theme.career} 군기(${kingBaseBranch}·${kingWang})는 ${palaceNameForBranch(kingBaseBranch)}, ` +
+      `신기(${ministerBaseBranch})는 ${palaceNameForBranch(ministerBaseBranch)}에서 사회적 권한과 조직 역할을 조율합니다.`,
+    wealth:
+      `${theme.wealth} 오복(${fiveBlessingsBranch}·${fbWang})은 ${palaceNameForBranch(fiveBlessingsBranch)}, ` +
+      `민기(${peopleBaseBranch})는 ${palaceNameForBranch(peopleBaseBranch)}에 임하여 자산·생활 기반을 형성합니다.`,
+    relationships: `${theme.rel} (${isMale ? '남명' : '여명'} · ${isYangDay ? '양일' : '음일'} ${isForward ? '순행' : '역행'} · 명궁↔신궁 조응 확인)`,
     yearlyFlow,
   };
 }

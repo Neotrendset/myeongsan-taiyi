@@ -36,8 +36,11 @@ const HistoricalCasesView = lazy(() =>
 const SanshiIntegrationView = lazy(() =>
   import('./components/ResearchAndSanshiViews').then((m) => ({ default: m.SanshiIntegrationView }))
 );
+const InterpretationGuideView = lazy(() =>
+  import('./components/InterpretationGuideView').then((m) => ({ default: m.InterpretationGuideView }))
+);
 
-type ActiveView = TaiyiMode | 'period' | 'schools' | 'bureau144' | 'history' | 'sanshi' | 'glossary';
+type ActiveView = TaiyiMode | 'period' | 'schools' | 'bureau144' | 'history' | 'sanshi' | 'guide' | 'glossary';
 
 const REGION_PRESETS: Record<string, { lon: number; lat: number; tz: number }> = {
   '대한민국 (서울)': { lon: 126.978, lat: 37.5665, tz: 9 },
@@ -97,6 +100,7 @@ export function App() {
     bureau144: '144국 탐색',
     history: '역사 검증',
     sanshi: '삼식 통합',
+    guide: '해석법',
     glossary: '용어사전',
   };
 
@@ -115,7 +119,7 @@ export function App() {
 
   const handleModeSwitch = (view: ActiveView) => {
     setActiveView(view);
-    if (view !== 'period' && view !== 'schools' && view !== 'bureau144' && view !== 'history' && view !== 'sanshi' && view !== 'glossary') {
+    if (view !== 'period' && view !== 'schools' && view !== 'bureau144' && view !== 'history' && view !== 'sanshi' && view !== 'guide' && view !== 'glossary') {
       setInput((prev) => ({ ...prev, mode: view }));
     }
   };
@@ -152,6 +156,7 @@ export function App() {
     activeView !== 'bureau144' &&
     activeView !== 'history' &&
     activeView !== 'sanshi' &&
+    activeView !== 'guide' &&
     activeView !== 'glossary';
 
   return (
@@ -189,6 +194,7 @@ export function App() {
             { id: 'bureau144', label: '144국 조견표' },
             { id: 'history', label: '역사 검증' },
             { id: 'sanshi', label: '삼식 통합' },
+            { id: 'guide', label: '해석법' },
             { id: 'glossary', label: '용어사전' },
           ].map((tab) => (
             <button
@@ -220,6 +226,8 @@ export function App() {
               onOpenTerm={openGlossaryTerm}
               onChangeInput={(patch) => setInput((prev) => ({ ...prev, ...patch }))}
             />
+          ) : activeView === 'guide' ? (
+            <InterpretationGuideView onNavigate={(view) => handleModeSwitch(view)} />
           ) : activeView === 'glossary' ? (
             <GlossaryView
               highlightedTermId={highlightedGlossaryId}
