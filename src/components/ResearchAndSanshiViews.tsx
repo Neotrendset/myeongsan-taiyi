@@ -8,13 +8,7 @@ import { buildSanshiDirectionComparison, scanSanshiTimingWindow } from '../engin
 import { analyzeSanshiV2, SANSHI_CATEGORY_WEIGHTS } from '../engine/sanshi/integration';
 import type { ConsultationCategory, SanshiDateTime } from '../engine/sanshi/types';
 import type { BoardType, CalendarMode as QimenCalendarMode } from '../engine/qimen-core/types';
-import { exportConsultationsCsv, loadConsultations, saveConsultation, updateConsultationOutcome } from '../storage/consultationHistory';
-import {
-  checkSanshiCloudHealth,
-  fetchCloudCases,
-  syncCaseToCloud,
-  syncOutcomeToCloud,
-} from '../storage/sanshiCloudApi';
+import { deleteConsultation, exportConsultationsCsv, loadConsultations, saveConsultation, updateConsultationOutcome } from '../storage/consultationHistory';
 import type { HanjaDisplay, TaiyiInput } from '../types/taiyi';
 import {
   DomainComparisonMatrix,
@@ -372,26 +366,7 @@ export const SanshiIntegrationView: React.FC<{
   const [showReportModal, setShowReportModal] = useState(false);
   const [showAiPromptModal, setShowAiPromptModal] = useState(false);
   const [savedList, setSavedList] = useState(() => loadConsultations().filter((c) => Boolean(c.sanshi)));
-  const [cloudReady, setCloudReady] = useState(false);
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    checkSanshiCloudHealth().then(async (health) => {
-      if (!active || !health?.hasD1) return;
-      setCloudReady(true);
-      const cloudCases = await fetchCloudCases();
-      if (!active || cloudCases.length === 0) return;
-      setSavedList((prev) => {
-        const seen = new Set(prev.map((p) => p.id));
-        const merged = [...prev, ...cloudCases.filter((c) => !seen.has(c.id))];
-        return merged.slice(0, 500);
-      });
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const outcomeStats = useMemo(() => {
     const total = savedList.length;
@@ -460,7 +435,7 @@ export const SanshiIntegrationView: React.FC<{
     [showTimingScan, sanshiRequest, timingDays]
   );
 
-  const handleSaveSanshi = async () => {
+  const handleSaveSanshi = () => {
     const next = saveConsultation({
       title: input.question?.trim() || `${result.weights.label} 삼식 통합 상담`,
       summary: result.synthesis,
@@ -475,17 +450,18 @@ export const SanshiIntegrationView: React.FC<{
       },
     });
     setSavedList(next.filter((c) => Boolean(c.sanshi)));
-    const synced = next[0] && cloudReady ? await syncCaseToCloud(next[0]) : false;
-    setSaveNotice(synced ? '로컬 및 Cloudflare D1 클라우드에 저장했습니다.' : '삼식 통합 상담 결과를 이력에 저장했습니다.');
+    setSaveNotice('삼식 통합 상담 이력을 현재 기기에 저장했습니다.');
     setTimeout(() => setSaveNotice(null), 3000);
   };
 
-  const handleOutcomeChange = async (id: string, outcome: string) => {
+  const handleOutcomeChange = (id: string, outcome: string) => {
     const next = updateConsultationOutcome(id, outcome);
     setSavedList(next.filter((c) => Boolean(c.sanshi)));
-    if (cloudReady) {
-      await syncOutcomeToCloud(id, outcome);
-    }
+  };
+
+  const handleDeleteSaved = (id: string) => {
+    const next = deleteConsultation(id);
+    setSavedList(next.filter((c) => Boolean(c.sanshi)));
   };
 
   const handleExportCsv = () => {
@@ -954,24 +930,36 @@ export const SanshiIntegrationView: React.FC<{
 
         {savedList.length > 0 && (
           <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
-            <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>저장된 삼식 상담 · 사후 실제 결과 기록</div>
+            <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>저장된 삼식 상담 · 사후 실제 결과 기록 (현재 기기 저장)</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {savedList.slice(0, 5).map((item) => (
+              {savedList.slice(0, 10).map((item) => (
                 <div key={item.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', padding: '8px 10px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '0.82rem' }}>
                   <div>
                     <strong>{item.title}</strong> ({item.savedAt}) · {item.sanshi?.compositeScore}점 ({item.sanshi?.overallVerdict})
                   </div>
-                  <select
-                    className="form-select"
-                    style={{ width: 'auto', fontSize: '0.8rem' }}
-                    value={item.sanshi?.actualOutcome ?? ''}
-                    onChange={(e) => handleOutcomeChange(item.id, e.target.value)}
-                  >
-                    <option value="">실제 결과 미기록</option>
-                    <option value="성사·유리">성사·유리</option>
-                    <option value="부분 성사·보류">부분 성사·보류</option>
-                    <option value="무산·불리">무산·불리</option>
-                  </select>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <select
+                      className="form-select"
+                      style={{ width: 'auto', fontSize: '0.8rem' }}
+                      value={item.sanshi?.actualOutcome ?? ''}
+                      onChange={(e) => handleOutcomeChange(item.id, e.target.value)}
+                    >
+                      <option value="">실제 결과 미기록</option>
+                      <option value="성사·유리">성사·유리</option>
+                      <option value="부분 성사·보류">부분 성사·보류</option>
+                      <option value="무산·불리">무산·불리</option>
+                    </select>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      style={{ padding: '4px 6px' }}
+                      onClick={() => handleDeleteSaved(item.id)}
+                      aria-label="상담 이력 삭제"
+                      title="현재 기기에서 삭제"
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
