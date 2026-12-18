@@ -53,20 +53,78 @@ export function runQimenAdapter(sanshiInput: SanshiInput): QimenAdapterOutput {
   const timeMode: TimeMode = base.calendarMode === 'classical' ? 'classical' : 'modern';
   const longitudeDeg = base.useTrueSolarTime ? base.longitude : 127.5;
 
-  const calendar =
-    optionsUsed.calendarMode === 'jinjeon'
-      ? calculateJinjeonCalendar(dt.year, dt.month, dt.day, dt.hour, dt.minute, 0, timeMode, longitudeDeg)
-      : calculateCivilCalendar(
-          dt.year,
-          dt.month,
-          dt.day,
-          dt.hour,
-          dt.minute,
-          0,
-          timeMode,
-          optionsUsed.civilGuksuMode,
-          longitudeDeg
-        );
+  let calendar;
+  try {
+    calendar =
+      optionsUsed.calendarMode === 'jinjeon'
+        ? calculateJinjeonCalendar(dt.year, dt.month, dt.day, dt.hour, dt.minute, 0, timeMode, longitudeDeg)
+        : calculateCivilCalendar(
+            dt.year,
+            dt.month,
+            dt.day,
+            dt.hour,
+            dt.minute,
+            0,
+            timeMode,
+            optionsUsed.civilGuksuMode,
+            longitudeDeg
+          );
+  } catch (err) {
+    const emptyDir: DirectionEval = {
+      palace: 1,
+      trigram: '坎',
+      directionKo: '북',
+      grade: '평',
+      score: 50,
+      colorHex: '#64748b',
+      bgHex: '#f8fafc',
+      stemPairName: null,
+      stemPairGrade: null,
+      hexagramName: null,
+      hexagramGrade: null,
+      humanAffairDesc: null,
+      favorableMatches: [],
+      adverseMatches: [],
+      tupaPatterns: [],
+      palaceStates: [],
+      purposeBonus: false,
+      summary: '기문 역법 지원 범위(1900~2100년) 외 날짜입니다.',
+    };
+    const fallbackBoard = plotQimenBoard({
+      unit: 'hour',
+      boardType: optionsUsed.boardType,
+      dun: '양둔',
+      guksu: 1,
+      ninePalaceCenter: 1,
+      targetGanzhi: '甲子',
+    });
+    const fallbackDirections: Record<number, DirectionEval> = {};
+    for (const p of OUTER_PALACES) fallbackDirections[p] = emptyDir;
+    const msg = err instanceof Error ? err.message : '기문 역법 계산 불가 날짜';
+    return {
+      calendar: calculateCivilCalendar(2026, 12, 18, 9, 30, 0, 'modern', 'ryu_tupa', 127.5),
+      board: fallbackBoard,
+      directions: fallbackDirections,
+      bestDirection: emptyDir,
+      worstDirection: emptyDir,
+      hourTiming: { isHwangdo: false, isObulwusi: false, isJeolro: false, badges: [] },
+      optionsUsed,
+      assessment: {
+        art: 'qimen',
+        label: '명징투파 기문명리 (奇門遁甲)',
+        status: 'error',
+        verdict: '평',
+        score: null,
+        summary: msg,
+        highlights: ['기문명리는 1900~2100년 범위 날짜를 지원합니다.'],
+        riskFlags: [msg],
+        calendarMeta: {
+          ganzhiSummary: '-',
+          calendarBasis: '지원 범위 외 날짜',
+        },
+      },
+    };
+  }
 
   const hourPillar = calendar.pillars.hour;
   const guksu =

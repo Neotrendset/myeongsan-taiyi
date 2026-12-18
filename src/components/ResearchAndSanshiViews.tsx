@@ -372,23 +372,24 @@ export const SanshiIntegrationView: React.FC<{
   const sanshiRequest = useMemo(() => {
     const [by, bm, bd] = birthDate.split('-').map(Number);
     const [ty, tm, td] = targetDate.split('-').map(Number);
+    const isValidBirth = Boolean(useSubjectBirth && by >= 1900 && by <= 2100 && bm >= 1 && bm <= 12 && bd >= 1 && bd <= 31);
+    const isValidTarget = Boolean(useSeparateTarget && ty >= 1900 && ty <= 2100 && tm >= 1 && tm <= 12 && td >= 1 && td <= 31);
     return {
       taiyiBase: input,
       category,
       question: input.question,
-      subjectBirth:
-        useSubjectBirth && by && bm && bd
-          ? {
-              year: by,
-              month: bm,
-              day: bd,
-              hour: birthHour,
-              minute: 0,
-              gender: input.gender,
-              calendarType: birthCalendar,
-              isLeapMonth: birthLeap,
-            }
-          : undefined,
+      subjectBirth: isValidBirth
+        ? {
+            year: by,
+            month: bm,
+            day: bd,
+            hour: birthHour,
+            minute: 0,
+            gender: input.gender,
+            calendarType: birthCalendar,
+            isLeapMonth: birthLeap,
+          }
+        : undefined,
       consultationTime: {
         year: input.year,
         month: input.month,
@@ -396,10 +397,9 @@ export const SanshiIntegrationView: React.FC<{
         hour: input.hour,
         minute: input.minute,
       },
-      targetTime:
-        useSeparateTarget && ty && tm && td
-          ? { year: ty, month: tm, day: td, hour: targetHour, minute: 0 }
-          : undefined,
+      targetTime: isValidTarget
+        ? { year: ty, month: tm, day: td, hour: targetHour, minute: 0 }
+        : undefined,
       qimenOptions: {
         calendarMode: qimenCalendarMode,
         boardType: qimenBoardType,

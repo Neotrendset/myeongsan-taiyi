@@ -272,5 +272,14 @@ describe('삼식 통합 엔진 (기문명리 실엔진 연동) 검증', () => {
       consultationTime: { year: 2026, month: 12, day: 18, hour: 23, minute: 15 },
     });
     expect(zi2300.taiyi.chart.calendar.dayPillar.hanja).toBe(zi2300.yukim.dayGanzhi);
+
+    // 날짜 타이핑 중 불완전 연도(예: year: 2)가 들어와도 예외로 튕기지 않고 안전 처리되어야 함
+    const outOfRange = analyzeSanshiV2({
+      taiyiBase: SAMPLE_INPUT,
+      category: 'business_start',
+      consultationTime: { year: 2026, month: 12, day: 18, hour: 9, minute: 30 },
+      targetTime: { year: 2, month: 6, day: 11, hour: 12, minute: 0 },
+    });
+    expect(outOfRange.qimen.assessment.status).toBe('error');
   });
 });
