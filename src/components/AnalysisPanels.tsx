@@ -32,7 +32,9 @@ export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
         <div className="card" style={{ background: '#f0f9ff', border: '1.5px solid #7dd3fc' }}>
           <div className="card-title" style={{ color: '#0369a1' }}>
             <span>태을인도명법(太乙人道命法) 개인 명운</span>
-            <span className="badge badge-neutral">{chart.destiny.elementOrigin}</span>
+            <span className="badge badge-neutral">
+              {chart.destiny.elementOrigin} · 당생 {chart.destiny.personalBureau}국 ({chart.destiny.lifeDirection})
+            </span>
           </div>
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '8px' }}>
             <span className="badge badge-neutral">720 천수: {chart.destiny.threeNumbers.heaven720}</span>
@@ -41,17 +43,69 @@ export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
             <span className="badge badge-good">명궁: {chart.destiny.lifePalace}</span>
             <span className="badge badge-good">신궁: {chart.destiny.bodyPalace}</span>
           </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '6px', marginBottom: '10px', fontSize: '0.76rem' }}>
+            <div style={{ background: '#ffffff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
+              <strong>오복(천수):</strong> {chart.destiny.fiveBlessingsAndThreeBases.fiveBlessings}
+            </div>
+            <div style={{ background: '#ffffff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
+              <strong>군기(천수):</strong> {chart.destiny.fiveBlessingsAndThreeBases.kingBase}
+            </div>
+            <div style={{ background: '#ffffff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
+              <strong>신기(지수):</strong> {chart.destiny.fiveBlessingsAndThreeBases.ministerBase}
+            </div>
+            <div style={{ background: '#ffffff', padding: '5px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
+              <strong>민기(인수):</strong> {chart.destiny.fiveBlessingsAndThreeBases.peopleBase}
+            </div>
+          </div>
+
           <p style={{ margin: '0 0 6px', fontSize: '0.84rem', lineHeight: 1.55 }}>{chart.destiny.innateTemperament}</p>
           <p style={{ margin: '0 0 4px', fontSize: '0.81rem' }}><strong>직업:</strong> {chart.destiny.career}</p>
           <p style={{ margin: '0 0 4px', fontSize: '0.81rem' }}><strong>재물:</strong> {chart.destiny.wealth}</p>
-          <p style={{ margin: '0 0 8px', fontSize: '0.81rem' }}><strong>인간관계:</strong> {chart.destiny.relationships}</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '6px', marginBottom: '8px' }}>
-            {chart.destiny.limits.map((lim) => (
-              <div key={lim.name} style={{ background: '#ffffff', padding: '6px 8px', borderRadius: '6px', border: '1px solid #bae6fd', fontSize: '0.76rem' }}>
-                <strong>{lim.name}</strong>: {lim.currentSpan}
-              </div>
-            ))}
+          <p style={{ margin: '0 0 10px', fontSize: '0.81rem' }}><strong>인간관계:</strong> {chart.destiny.relationships}</p>
+
+          <div style={{ fontWeight: 700, fontSize: '0.82rem', color: '#0369a1', marginBottom: '6px' }}>5대 다중 운한 병렬 비교</div>
+          <div style={{ overflowX: 'auto', marginBottom: '10px' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', background: '#ffffff' }}>
+              <thead>
+                <tr style={{ background: '#e0f2fe', borderBottom: '1px solid #bae6fd', textAlign: 'left' }}>
+                  <th style={{ padding: '5px 6px' }}>운한</th>
+                  <th style={{ padding: '5px 6px' }}>현재 궁 · 사항궁</th>
+                  <th style={{ padding: '5px 6px' }}>적용 연령</th>
+                  <th style={{ padding: '5px 6px' }}>산출 기준</th>
+                </tr>
+              </thead>
+              <tbody>
+                {chart.destiny.parallelLimits.map((pl) => (
+                  <tr key={pl.name} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <td style={{ padding: '5px 6px', fontWeight: 700 }}>{pl.name}</td>
+                    <td style={{ padding: '5px 6px' }}>{pl.currentBranch}궁 · {pl.currentPalaceName}</td>
+                    <td style={{ padding: '5px 6px', fontWeight: 600 }}>{pl.ageSpan}</td>
+                    <td style={{ padding: '5px 6px', color: '#475569' }}>{pl.ruleNote}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+
+          <details style={{ marginBottom: '10px' }}>
+            <summary style={{ cursor: 'pointer', fontSize: '0.8rem', fontWeight: 700, color: '#0369a1' }}>
+              천반·지반 12사항궁 배치표 보기
+            </summary>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '6px', marginTop: '8px' }}>
+              {chart.destiny.twelvePalaces.map((cell) => (
+                <div key={cell.earthBranch} style={{ background: '#ffffff', border: '1px solid #bae6fd', borderRadius: '6px', padding: '6px 8px', fontSize: '0.74rem' }}>
+                  <div style={{ fontWeight: 700 }}>
+                    지반 {cell.earthBranch} / 천반 {cell.heavenBranch} · {cell.palaceName}({cell.palaceHanja})
+                  </div>
+                  <div style={{ color: '#475569' }}>{cell.modernMeaning}</div>
+                  {cell.spirits.length > 0 && (
+                    <div style={{ color: '#9e2a2b', fontWeight: 700, marginTop: '2px' }}>{cell.spirits.join(' · ')}</div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </details>
+
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
             {chart.destiny.yearlyFlow.map((yf) => (
               <span key={yf.year} className="badge badge-neutral">

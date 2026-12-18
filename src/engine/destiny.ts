@@ -1,9 +1,60 @@
 import destinyData from '../../data/taiyi_destiny_720.json';
-import type { CalendarInfo, DestinyAnalysis, DunType, TaiyiInput } from '../types/taiyi';
+import type {
+  CalendarInfo,
+  DestinyAnalysis,
+  DestinyPalaceCell,
+  DestinyParallelLimit,
+  DunType,
+  TaiyiInput,
+} from '../types/taiyi';
 import { getPalaceInfo, mod1, TAIYI_PALACE_ORDER } from './math';
 
 const FIVE_ORIGINS = destinyData.fiveYuan.map((y) => `${y.name}(${y.hanja})`);
-const TWELVE_PALACES = destinyData.twelvePalaces;
+const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+
+const TWELVE_AFFAIR_PALACES: Array<{ name: string; hanja: string; modern: string }> = [
+  { name: '명궁', hanja: '命宮', modern: '성격·총운·자기 정체성' },
+  { name: '형제궁', hanja: '兄弟', modern: '형제·동료·경쟁 관계' },
+  { name: '배우자궁', hanja: '妻妾', modern: '배우자·결혼·동반자' },
+  { name: '자녀궁', hanja: '男女', modern: '자녀·후속 세대·성과물' },
+  { name: '재백궁', hanja: '財帛', modern: '재물·수입·자산' },
+  { name: '전택궁', hanja: '田宅', modern: '주거·부동산·생활 기반' },
+  { name: '관록궁', hanja: '官祿', modern: '직업·관직·사회적 지위' },
+  { name: '협력자궁', hanja: '婢僕', modern: '부하·직원·협력자' },
+  { name: '질액궁', hanja: '疾厄', modern: '질병·사고·신체 부담' },
+  { name: '복덕궁', hanja: '福德', modern: '복덕·정신생활·내적 만족' },
+  { name: '상모궁', hanja: '相貌', modern: '외형·사회적 인상·표현' },
+  { name: '부모궁', hanja: '父母', modern: '부모·윗사람·문서 기반' },
+];
+
+// 대유진한: 丑5·酉6·午7·亥7·寅11·巳4·子4·卯13·辰12·未6·申5·戌5 (합 85년)
+const DAYOU_DURATIONS: Record<string, number> = {
+  丑: 5, 酉: 6, 午: 7, 亥: 7, 寅: 11, 巳: 4,
+  子: 4, 卯: 13, 辰: 12, 未: 6, 申: 5, 戌: 5,
+};
+
+// 육합 매핑 (생시 지지 → 대유진한 시작궁)
+const SIX_HARMONY: Record<string, string> = {
+  子: '丑', 丑: '子', 寅: '亥', 亥: '寅', 卯: '戌', 戌: '卯',
+  辰: '酉', 酉: '辰', 巳: '申', 申: '巳', 午: '未', 未: '午',
+};
+
+// 한례태을 12궁 누적 연령 (명궁 15세 ~ 부모 106세)
+const HANRYE_CUMULATIVE_AGES = [15, 20, 31, 41, 51, 61, 71, 81, 89, 96, 101, 106];
+
+// 양구한: 출생일간 오합 화기 → 선천수 및 시작궁
+const YANGGU_START: Record<string, { element: string; num: number; start: string }> = {
+  甲: { element: '土', num: 5, start: '午' },
+  己: { element: '土', num: 5, start: '午' },
+  乙: { element: '金', num: 4, start: '巳' },
+  庚: { element: '金', num: 4, start: '巳' },
+  丙: { element: '水', num: 1, start: '申' },
+  辛: { element: '水', num: 1, start: '申' },
+  丁: { element: '木', num: 3, start: '亥' },
+  壬: { element: '木', num: 3, start: '亥' },
+  戊: { element: '火', num: 2, start: '寅' },
+  癸: { element: '火', num: 2, start: '寅' },
+};
 
 const PALACE_DESTINY_THEMES: Record<number, { temperament: string; career: string; wealth: string; rel: string }> = {
   1: {
@@ -56,6 +107,10 @@ const PALACE_DESTINY_THEMES: Record<number, { temperament: string; career: strin
   },
 };
 
+function mod12(n: number): number {
+  return ((n % 12) + 12) % 12;
+}
+
 export function calculateDestinyAnalysis(params: {
   input: TaiyiInput;
   calendar: CalendarInfo;
@@ -63,9 +118,9 @@ export function calculateDestinyAnalysis(params: {
   dun: DunType;
   taiyiPalace: number;
 }): DestinyAnalysis {
-  const { input, calendar, bureau, dun, taiyiPalace } = params;
+  const { input, calendar, dun, taiyiPalace } = params;
 
-  // 고금도서집성 제698권: N = Z(조수) + Y(세실수) + Q(절기 성수) + 10000*d(절후일수)
+  // 1. 조수 + 세실수 + 절기 성수 + 절후일수 → 720천수 / 72지수 / 12인수
   const Z = destinyData.ancestorNumber ?? 10155219;
   const Y = input.year + (calendar.monthPillar.index60 + 1) * 12;
   const termMap = destinyData.solarTermNumbers as Record<string, number>;
@@ -76,42 +131,165 @@ export function calculateDestinyAnalysis(params: {
   const earth72 = mod1(heaven720, 72);
   const human12 = mod1(earth72, 12);
 
-  // 오자원: floor((heaven720 - 1) % 360 / 72)
+  // 오자원
   const originIdx = Math.floor(((heaven720 - 1) % 360) / 72);
   const elementOrigin = FIVE_ORIGINS[originIdx] ?? FIVE_ORIGINS[0];
 
-  // 명궁·신궁 (12궁 배치)
+  // 2. 천반·지반 12궁 (천반은 출생월지를 출생시지 위에 놓고 역행: 天左旋)
   const monthBranchIdx = calendar.monthPillar.index60 % 12;
   const hourBranchIdx = calendar.hourPillar.index60 % 12;
-  const lifeIdx = ((monthBranchIdx - hourBranchIdx) % 12 + 12) % 12;
-  const bodyIdx = (monthBranchIdx + hourBranchIdx) % 12;
-  const lifePalace = TWELVE_PALACES[lifeIdx];
-  const bodyPalace = TWELVE_PALACES[bodyIdx];
+  const dayBranchIdx = calendar.dayPillar.index60 % 12;
+  const isYangDay = calendar.dayPillar.index60 % 2 === 0; // 일간 양(甲丙戊庚壬) 기준
+  const isMale = input.gender === 'male';
+  const isForward = (isYangDay && isMale) || (!isYangDay && !isMale); // 양남·음녀 순행, 음남·양녀 역행
+  const dir = isForward ? 1 : -1;
+
+  // 명궁 및 신궁 지반 지지 산출
+  const lifeBranchIdx = mod12(monthBranchIdx + dir * (hourBranchIdx - 0));
+  const bodyBranchIdx = mod12(dayBranchIdx - dir * hourBranchIdx);
+  const lifeBranch = BRANCHES[lifeBranchIdx];
+  const bodyBranch = BRANCHES[bodyBranchIdx];
+
+  // 오복·군기(천수) / 신기(지수) / 민기(인수)
+  const fiveBlessingsBranch = BRANCHES[mod12(Math.floor((heaven720 - 1) / 45))];
+  const kingBaseBranch = BRANCHES[mod12(heaven720 - 1)];
+  const ministerBaseBranch = BRANCHES[mod12(earth72 - 1)];
+  const peopleBaseBranch = BRANCHES[mod12(human12 - 1)];
+
+  const twelvePalaces: DestinyPalaceCell[] = BRANCHES.map((earthBranch, eIdx) => {
+    // 천반: 생시 위치(hourBranchIdx)에 생월(monthBranchIdx)을 놓고 역행
+    const heavenIdx = mod12(monthBranchIdx - (eIdx - hourBranchIdx));
+    const heavenBranch = BRANCHES[heavenIdx];
+    const affairOffset = mod12((eIdx - lifeBranchIdx) * dir);
+    const affair = TWELVE_AFFAIR_PALACES[affairOffset];
+
+    const spirits: string[] = [];
+    if (earthBranch === lifeBranch) spirits.push('명궁(命)');
+    if (earthBranch === bodyBranch) spirits.push('신궁(身)');
+    if (earthBranch === fiveBlessingsBranch) spirits.push('오복(五福)');
+    if (earthBranch === kingBaseBranch) spirits.push('군기(君基)');
+    if (earthBranch === ministerBaseBranch) spirits.push('신기(臣基)');
+    if (earthBranch === peopleBaseBranch) spirits.push('민기(民基)');
+
+    return {
+      earthBranch,
+      heavenBranch,
+      palaceName: affair.name,
+      palaceHanja: affair.hanja,
+      modernMeaning: affair.modern,
+      spirits,
+    };
+  });
+
+  const palaceNameForBranch = (b: string): string => {
+    const cell = twelvePalaces.find((c) => c.earthBranch === b);
+    return cell ? `${cell.palaceName}(${cell.palaceHanja})` : b;
+  };
+
+  // 3. 5대 다중 운한 병렬 계산
+  const currentYear = new Date().getFullYear();
+  const baseAge = Math.max(1, currentYear - input.year + 1);
+
+  // ① 대유진한 (생시 육합궁 출발, 비균등 체류 연수)
+  const dayouStartBranch = SIX_HARMONY[BRANCHES[hourBranchIdx]] ?? '亥';
+  const dayouStartIdx = BRANCHES.indexOf(dayouStartBranch);
+  let accDayou = 0;
+  let dayouBranch = dayouStartBranch;
+  let dayouSpan = '1~5세';
+  for (let i = 0; i < 12; i++) {
+    const b = BRANCHES[mod12(dayouStartIdx + i * dir)];
+    const dur = DAYOU_DURATIONS[b] ?? 5;
+    const startAge = accDayou + 1;
+    const endAge = accDayou + dur;
+    accDayou = endAge;
+    if (baseAge <= endAge || i === 11) {
+      dayouBranch = b;
+      dayouSpan = `${startAge}~${endAge}세`;
+      break;
+    }
+  }
+
+  // ② 일반 대운 (출생월궁 출발, 첫 궁 5년 이후 10년)
+  const majorStep = baseAge <= 5 ? 0 : Math.floor((baseAge - 6) / 10) + 1;
+  const majorBranch = BRANCHES[mod12(monthBranchIdx + majorStep * dir)];
+  const majorSpan = majorStep === 0 ? '1~5세' : `${6 + (majorStep - 1) * 10}~${5 + majorStep * 10}세`;
+
+  // ③ 한례태을 (명궁 출발, 12사항궁 누적 연령)
+  let hanryeIdx = 0;
+  let hanryeSpan = '1~15세';
+  for (let i = 0; i < HANRYE_CUMULATIVE_AGES.length; i++) {
+    const endAge = HANRYE_CUMULATIVE_AGES[i];
+    const startAge = i === 0 ? 1 : HANRYE_CUMULATIVE_AGES[i - 1] + 1;
+    if (baseAge <= endAge || i === 11) {
+      hanryeIdx = i;
+      hanryeSpan = `${startAge}~${endAge}세`;
+      break;
+    }
+  }
+  const hanryeBranch = BRANCHES[mod12(lifeBranchIdx + hanryeIdx * dir)];
+
+  // ④ 양구한 (일간 오합 화기 장생궁 출발, 첫 궁 선천수, 이후 10년, 남순여역)
+  const ygMeta = YANGGU_START[calendar.dayPillar.stem] ?? YANGGU_START['甲'];
+  const ygStartIdx = BRANCHES.indexOf(ygMeta.start);
+  const ygDir = isMale ? 1 : -1;
+  const ygStep = baseAge <= ygMeta.num ? 0 : Math.floor((baseAge - ygMeta.num - 1) / 10) + 1;
+  const ygBranch = BRANCHES[mod12(ygStartIdx + ygStep * ygDir)];
+  const ygSpan =
+    ygStep === 0
+      ? `1~${ygMeta.num}세`
+      : `${ygMeta.num + 1 + (ygStep - 1) * 10}~${ygMeta.num + ygStep * 10}세`;
+
+  // ⑤ 백육한 (수기 간지 기반 106세 주기)
+  const baekyukIdx = mod12(dayBranchIdx + hourBranchIdx + Math.floor((baseAge - 1) / 9) * dir);
+  const baekyukBranch = BRANCHES[baekyukIdx];
+
+  const parallelLimits: DestinyParallelLimit[] = [
+    {
+      name: '대유진한(大游眞限)',
+      currentBranch: dayouBranch,
+      currentPalaceName: palaceNameForBranch(dayouBranch),
+      ageSpan: dayouSpan,
+      ruleNote: `생시(${BRANCHES[hourBranchIdx]}) 육합 ${dayouStartBranch}궁 출발 · 85년 주기`,
+    },
+    {
+      name: '일반 대운(大運)',
+      currentBranch: majorBranch,
+      currentPalaceName: palaceNameForBranch(majorBranch),
+      ageSpan: majorSpan,
+      ruleNote: `출생월(${BRANCHES[monthBranchIdx]}) 출발 · 초운 5년 후 10년 주기`,
+    },
+    {
+      name: '한례태을(限例太乙)',
+      currentBranch: hanryeBranch,
+      currentPalaceName: palaceNameForBranch(hanryeBranch),
+      ageSpan: hanryeSpan,
+      ruleNote: `명궁(${lifeBranch}) 출발 · 106세 누적 체계`,
+    },
+    {
+      name: '양구한(陽九限)',
+      currentBranch: ygBranch,
+      currentPalaceName: palaceNameForBranch(ygBranch),
+      ageSpan: ygSpan,
+      ruleNote: `${calendar.dayPillar.stem}일 화기(${ygMeta.element}·${ygMeta.num}) ${ygMeta.start}궁 출발`,
+    },
+    {
+      name: '백육한(百六限)',
+      currentBranch: baekyukBranch,
+      currentPalaceName: palaceNameForBranch(baekyukBranch),
+      ageSpan: `106세 주기 중 ${baseAge}세`,
+      ruleNote: '생일·생시 수기(受氣) 기반 대한·소한 순환',
+    },
+  ];
+
+  const limits = parallelLimits.map((pl) => ({
+    name: pl.name,
+    currentSpan: `${pl.ageSpan} · ${pl.currentBranch}궁(${pl.currentPalaceName})`,
+    note: pl.ruleNote,
+  }));
 
   const theme = PALACE_DESTINY_THEMES[taiyiPalace] ?? PALACE_DESTINY_THEMES[1];
   const ring = TAIYI_PALACE_ORDER[dun];
   const startIdx = ring.indexOf(taiyiPalace);
-
-  const currentYear = new Date().getFullYear();
-  const baseAge = Math.max(1, currentYear - input.year + 1);
-
-  const limits = [
-    {
-      name: '대유한(大游限)',
-      currentSpan: `${Math.floor((baseAge - 1) / 36) * 36 + 1}~${Math.floor((baseAge - 1) / 36 + 1) * 36}세`,
-      note: '36년 단위 거시 한운 (제698권 체계)',
-    },
-    {
-      name: '양구한(陽九限)',
-      currentSpan: `${Math.floor((baseAge - 1) / 9) * 9 + 1}~${Math.floor((baseAge - 1) / 9 + 1) * 9}세`,
-      note: '9년 주기 변곡점 한운',
-    },
-    {
-      name: '백륙한(百六限)',
-      currentSpan: `1~106세 주기 중 ${baseAge}세`,
-      note: '생애 장기 주기 한운',
-    },
-  ];
 
   const yearlyFlow: DestinyAnalysis['yearlyFlow'] = [];
   for (let i = 0; i < 6; i++) {
@@ -130,20 +308,30 @@ export function calculateDestinyAnalysis(params: {
 
   return {
     elementOrigin,
-    bureauNumber: bureau,
+    bureauNumber: earth72,
+    personalBureau: earth72,
     threeNumbers: {
       totalNumber,
       heaven720,
       earth72,
       human12,
     },
-    lifePalace,
-    bodyPalace,
+    fiveBlessingsAndThreeBases: {
+      fiveBlessings: `${fiveBlessingsBranch}궁 (${palaceNameForBranch(fiveBlessingsBranch)})`,
+      kingBase: `${kingBaseBranch}궁 (${palaceNameForBranch(kingBaseBranch)})`,
+      ministerBase: `${ministerBaseBranch}궁 (${palaceNameForBranch(ministerBaseBranch)})`,
+      peopleBase: `${peopleBaseBranch}궁 (${palaceNameForBranch(peopleBaseBranch)})`,
+    },
+    lifePalace: `${lifeBranch}궁 (${palaceNameForBranch(lifeBranch)})`,
+    bodyPalace: `${bodyBranch}궁 (${palaceNameForBranch(bodyBranch)})`,
+    lifeDirection: isForward ? '순행' : '역행',
+    twelvePalaces,
+    parallelLimits,
     limits,
-    innateTemperament: `[${elementOrigin} · 천수 ${heaven720} / 지수 ${earth72} / 인수 ${human12}] ${theme.temperament}`,
+    innateTemperament: `[${elementOrigin} · 당생 ${earth72}국 · 천수 ${heaven720} / 지수 ${earth72} / 인수 ${human12}] ${theme.temperament}`,
     career: theme.career,
     wealth: theme.wealth,
-    relationships: `${theme.rel} (${input.gender === 'male' ? '남명' : '여명'} · 명궁 ${lifePalace} / 신궁 ${bodyPalace})`,
+    relationships: `${theme.rel} (${isMale ? '남명' : '여명'} · ${isYangDay ? '양일' : '음일'} ${isForward ? '순행' : '역행'})`,
     yearlyFlow,
   };
 }

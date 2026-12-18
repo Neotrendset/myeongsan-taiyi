@@ -164,17 +164,44 @@ export interface TasIndex {
   disclaimer: string;
 }
 
+export interface DestinyPalaceCell {
+  earthBranch: string;
+  heavenBranch: string;
+  palaceName: string;
+  palaceHanja: string;
+  modernMeaning: string;
+  spirits: string[];
+}
+
+export interface DestinyParallelLimit {
+  name: string;
+  currentBranch: string;
+  currentPalaceName: string;
+  ageSpan: string;
+  ruleNote: string;
+}
+
 export interface DestinyAnalysis {
   elementOrigin: string; // 오자원 (갑자·병자·무자·경자·임자원)
   bureauNumber: number;
+  personalBureau: number; // 지수 = 당생 72국 번호
   threeNumbers: {
     totalNumber: number;
     heaven720: number;
     earth72: number;
     human12: number;
   };
+  fiveBlessingsAndThreeBases: {
+    fiveBlessings: string; // 오복 (천수)
+    kingBase: string;      // 군기 (천수)
+    ministerBase: string;  // 신기 (지수)
+    peopleBase: string;    // 민기 (인수)
+  };
   lifePalace: string;
   bodyPalace: string;
+  lifeDirection: '순행' | '역행';
+  twelvePalaces: DestinyPalaceCell[];
+  parallelLimits: DestinyParallelLimit[];
   limits: Array<{ name: string; currentSpan: string; note: string }>;
   innateTemperament: string;
   career: string;

@@ -80,7 +80,9 @@ describe('인도명법 720수 천지인 삼수 및 한운 엔진 검증', () => 
     expect(res.destiny!.threeNumbers.human12).toBeLessThanOrEqual(12);
     expect(res.destiny!.lifePalace).toBeTruthy();
     expect(res.destiny!.bodyPalace).toBeTruthy();
-    expect(res.destiny!.limits.length).toBe(3);
+    expect(res.destiny!.limits.length).toBe(5);
+    expect(res.destiny!.twelvePalaces.length).toBe(12);
+    expect(res.destiny!.fiveBlessingsAndThreeBases.fiveBlessings).toBeTruthy();
   });
 
   it('역사 검증 데이터셋(사건군·대조군), 사계 가중치 모형, 삼식 통합 분석이 정상 동작해야 한다', () => {
