@@ -76,8 +76,11 @@ export const QimenNinePalaceGrid: React.FC<{
   onOpenTerm,
 }) => (
   <div>
-    <div style={{ fontSize: '0.82rem', color: '#475569', marginBottom: '8px' }}>
+    <div style={{ fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>
       <strong>{qimen.board.dun} {qimen.board.guksu}국</strong> · 순수 {formatGanzhi(qimen.board.leaderGanzhi, hanjaMode)} · 대상 {formatGanzhi(qimen.board.targetGanzhi, hanjaMode)} ({qimen.optionsUsed.calendarMode === 'jinjeon' ? '진전력' : '민간력'})
+    </div>
+    <div style={{ fontSize: '0.78rem', color: '#475569', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '7px 10px', marginBottom: '10px', lineHeight: 1.5 }}>
+      <strong>9궁 읽는 법:</strong> 남쪽(離9궁)이 위, 북쪽(坎1궁)이 아래인 낙서(洛書) 배치입니다. 각 궁의 <strong>팔문·구성·팔신</strong>과 <strong>천반×지반 백격(百格)</strong>, 공망·문박·입묘 상태를 종합해 방위 점수를 산출합니다. (초록 테두리: 최길방 · 빨강 테두리: 최흉방)
     </div>
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px' }}>
       {LUOSHU_GRID.map((pId) => {
@@ -120,6 +123,30 @@ export const QimenNinePalaceGrid: React.FC<{
                 <>천반 {formatQimenToken(p.heaven, hanjaMode)} / 지반 {formatQimenToken(p.earth, hanjaMode)}</>
               )}
             </div>
+            {pId === 5 ? (
+              <div style={{ marginTop: '4px', fontSize: '0.73rem', color: '#64748b' }}>
+                중궁(中宮)은 {qimen.board.dun === '양둔' ? '곤2궁' : '간8궁'}으로 기궁(寄宮)해 함께 봅니다.
+              </div>
+            ) : dir && (
+              <div style={{ marginTop: '5px', paddingTop: '5px', borderTop: '1px dashed rgba(148,163,184,0.45)', fontSize: '0.73rem', color: '#334155' }}>
+                {dir.stemPairName && (
+                  <div>
+                    <strong>백격:</strong> {dir.stemPairName}{dir.stemPairGrade ? ` (${dir.stemPairGrade})` : ''}
+                    {dir.hexagramName ? ` · ${dir.hexagramName}` : ''}
+                  </div>
+                )}
+                {dir.palaceStates.length > 0 && (
+                  <div style={{ color: '#b91c1c', fontWeight: 700 }}>
+                    주의 상태: {dir.palaceStates.join(' · ')}
+                  </div>
+                )}
+                {(dir.humanAffairDesc || dir.summary) && (
+                  <div style={{ color: '#475569', marginTop: '2px' }}>
+                    {dir.humanAffairDesc || dir.summary}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         );
       })}
@@ -175,6 +202,7 @@ export const YukimLessonAndTransmissions: React.FC<{
   };
 
   return (
+    <div>
     <div style={{ border: '1.5px solid #334155', background: '#ffffff', borderRadius: '6px', overflow: 'hidden' }}>
       {/* 상단: 삼전 (초전 | 중전 | 말전) */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
@@ -326,6 +354,49 @@ export const YukimLessonAndTransmissions: React.FC<{
         })}
       </div>
     </div>
+
+    {/* 육임 삼전·사과 해단 설명 */}
+    <div style={{ marginTop: '10px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '12px', fontSize: '0.8rem', lineHeight: 1.6, color: '#1e293b' }}>
+      <div style={{ fontWeight: 700, color: '#15803d', marginBottom: '6px' }}>
+        육임 삼전·사과 해단 설명 · {plot.classInfo.name ?? plot.classInfo.key}
+        {plot.classInfo.subType ? ` (${plot.classInfo.subType})` : ''}
+      </div>
+      {plot.classInfo.meaning && (
+        <div style={{ marginBottom: '6px', color: '#334155' }}>
+          <strong>과체 의미:</strong> {plot.classInfo.meaning}
+        </div>
+      )}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px', marginBottom: '6px' }}>
+        {plot.transmissions.map((t, i) => {
+          const stageRole = i === 0 ? '발단(시작)' : i === 1 ? '과정(전개)' : '결말(결과)';
+          return (
+            <div key={`${t.step}-${i}`} style={{ background: '#ffffff', border: '1px solid #dcfce7', borderRadius: '6px', padding: '7px 9px' }}>
+              <div style={{ fontWeight: 700 }}>
+                {t.step} · {stageRole}: {formatChar(t.branch, hanjaMode)} ({t.general.name} · {t.general.auspicious ? '길장' : '흉장'})
+              </div>
+              <div style={{ fontSize: '0.76rem', color: '#475569' }}>
+                키워드: {t.general.keywords.join(' · ')}
+                {t.dungan === null ? ' · 공망(空亡: 지연/실속 주의)' : ` · 둔간 ${formatChar(t.dungan, hanjaMode)}`}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ fontSize: '0.78rem', color: '#334155' }}>
+        <div>
+          <strong>사과(四課) 구조:</strong> 1·2과는 <strong>나(주체·일간)</strong>의 외면/내면({plot.interpretation.l1VsL2.primary}), 3·4과는 <strong>상대·환경(일지)</strong>의 외면/내면({plot.interpretation.l3VsL4.primary})을 나타냅니다.
+        </div>
+        <div>
+          <strong>귀계문(1과↔말전):</strong> {plot.interpretation.l1VsMaljeon.primary} · 계절 왕쇠(1과 {plot.interpretation.lesson1Seasonal} / 말전 {plot.interpretation.maljeonSeasonal})
+        </div>
+        {plot.interpretation.specialOverrides.filter((s) => s.triggered).map((s) => (
+          <div key={s.name} style={{ color: '#b45309', marginTop: '2px' }}>
+            <strong>{s.name}:</strong> {s.reason}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
   );
 };
 

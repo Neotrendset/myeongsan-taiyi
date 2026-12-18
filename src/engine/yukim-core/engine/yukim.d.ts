@@ -75,6 +75,8 @@ export interface YukimPlotResult {
   transmissions: YukimTransmission[];
   classInfo: {
     key: string;
+    name?: string;
+    meaning?: string;
     hanja?: string;
     subType?: string;
     nature?: string;
