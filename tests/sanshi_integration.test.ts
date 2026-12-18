@@ -6,6 +6,7 @@ import { analyzeSanshiV2 } from '../src/engine/sanshi/integration';
 import { classifyConsultationQuestion } from '../src/engine/sanshi/classifier';
 import { getSanshiCombinationInsight } from '../src/engine/sanshi/combinations';
 import { buildSanshiDirectionComparison, scanSanshiTimingWindow } from '../src/engine/sanshi/directionsAndTiming';
+import { formatChar, formatGanzhi, formatGeneralShort } from '../src/engine/sanshi/displayFormat';
 import { analyzeSanshiIntegration } from '../src/engine/research';
 import { exportConsultationsCsv } from '../src/storage/consultationHistory';
 import type { TaiyiInput } from '../src/types/taiyi';
@@ -186,5 +187,19 @@ describe('삼식 통합 엔진 (기문명리 실엔진 연동) 검증', () => {
     expect(days).toHaveLength(7);
     expect(days[0].dateStr).toBe('2026-12-18');
     expect(days[6].dateStr).toBe('2026-12-24');
+  });
+
+  it('한글·한자·병기 표기 포맷터가 3가지 옵션을 정확히 변환해야 한다', () => {
+    expect(formatChar('甲', 'kr')).toBe('갑');
+    expect(formatChar('甲', 'hanja')).toBe('甲');
+    expect(formatChar('甲', 'both')).toBe('갑(甲)');
+
+    expect(formatGanzhi('乙丑', 'kr')).toBe('을축');
+    expect(formatGanzhi('乙丑', 'hanja')).toBe('乙丑');
+    expect(formatGanzhi('乙丑', 'both')).toBe('을축(乙丑)');
+
+    expect(formatGeneralShort('천을귀인', 'kr')).toBe('귀');
+    expect(formatGeneralShort('천을귀인', 'hanja')).toBe('貴');
+    expect(formatGeneralShort('천을귀인', 'both')).toBe('귀(貴)');
   });
 });

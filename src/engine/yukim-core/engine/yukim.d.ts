@@ -50,6 +50,8 @@ export interface YukimPlotResult {
     monthGanzhi: string;
     dayGanzhi: string;
     hourGanzhi: string;
+    dayStem: string;
+    dayBranch: string;
     woljang: string;
     jeomsi: string;
     isDaytime: boolean;
@@ -59,6 +61,16 @@ export interface YukimPlotResult {
     paswaeBranch: string;
     wolyeomBranch: string;
   };
+  palaces: Record<
+    string,
+    {
+      earth: string;
+      heaven: string;
+      dungan: string | null;
+      isGongmang: boolean;
+      general: YukimGeneral;
+    }
+  >;
   lessons: YukimLesson[];
   transmissions: YukimTransmission[];
   classInfo: {

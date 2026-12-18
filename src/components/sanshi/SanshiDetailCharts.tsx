@@ -1,6 +1,14 @@
 import React from 'react';
+import {
+  formatChar,
+  formatGanzhi,
+  formatGeneralShort,
+  formatPair,
+  formatQimenToken,
+} from '../../engine/sanshi/displayFormat';
 import type { SanshiDirectionRow, SanshiTimingDayResult } from '../../engine/sanshi/directionsAndTiming';
 import type { ArtVerdict, DomainComparisonRow, QimenAdapterOutput, YukimAdapterOutput } from '../../engine/sanshi/types';
+import type { HanjaDisplay } from '../../types/taiyi';
 
 const LUOSHU_GRID = [4, 9, 2, 3, 5, 7, 8, 1, 6];
 
@@ -53,10 +61,13 @@ export const DomainComparisonMatrix: React.FC<{ rows: DomainComparisonRow[] }> =
   </div>
 );
 
-export const QimenNinePalaceGrid: React.FC<{ qimen: QimenAdapterOutput }> = ({ qimen }) => (
+export const QimenNinePalaceGrid: React.FC<{ qimen: QimenAdapterOutput; hanjaMode?: HanjaDisplay }> = ({
+  qimen,
+  hanjaMode = 'both',
+}) => (
   <div>
     <div style={{ fontSize: '0.82rem', color: '#475569', marginBottom: '8px' }}>
-      <strong>{qimen.board.dun} {qimen.board.guksu}국</strong> · 순수 {qimen.board.leaderGanzhi} · 대상 {qimen.board.targetGanzhi} ({qimen.optionsUsed.calendarMode === 'jinjeon' ? '진전력' : '민간력'})
+      <strong>{qimen.board.dun} {qimen.board.guksu}국</strong> · 순수 {formatGanzhi(qimen.board.leaderGanzhi, hanjaMode)} · 대상 {formatGanzhi(qimen.board.targetGanzhi, hanjaMode)} ({qimen.optionsUsed.calendarMode === 'jinjeon' ? '진전력' : '민간력'})
     </div>
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px' }}>
       {LUOSHU_GRID.map((pId) => {
@@ -77,12 +88,12 @@ export const QimenNinePalaceGrid: React.FC<{ qimen: QimenAdapterOutput }> = ({ q
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, marginBottom: '4px' }}>
-              <span>{p.trigram}{pId}궁 ({p.directionKo})</span>
+              <span>{formatChar(p.trigram, hanjaMode)}{pId}궁 ({p.directionKo})</span>
               {dir && <span style={{ color: dir.colorHex }}>{dir.grade} {dir.score}</span>}
             </div>
-            <div>팔신: <strong>{p.spirit ?? '-'}</strong> · 구성: {p.star}</div>
-            <div>팔문: <strong>{p.gate ?? '-'}</strong></div>
-            <div>천반 {p.heaven} / 지반 {p.earth}</div>
+            <div>팔신: <strong>{formatQimenToken(p.spirit, hanjaMode)}</strong> · 구성: {formatQimenToken(p.star, hanjaMode)}</div>
+            <div>팔문: <strong>{formatQimenToken(p.gate, hanjaMode)}</strong></div>
+            <div>천반 {formatQimenToken(p.heaven, hanjaMode)} / 지반 {formatQimenToken(p.earth, hanjaMode)}</div>
           </div>
         );
       })}
@@ -90,50 +101,183 @@ export const QimenNinePalaceGrid: React.FC<{ qimen: QimenAdapterOutput }> = ({ q
   </div>
 );
 
-export const YukimLessonAndTransmissions: React.FC<{ yukim: YukimAdapterOutput }> = ({ yukim }) => {
+const TRANS_HEADERS: Array<{ kr: string; hanja: string }> = [
+  { kr: '초전', hanja: '初傳' },
+  { kr: '중전', hanja: '中傳' },
+  { kr: '말전', hanja: '末傳' },
+];
+
+const LESSON_HEADERS: Array<{ kr: string; hanja: string }> = [
+  { kr: '일과', hanja: '一課' },
+  { kr: '이과', hanja: '二課' },
+  { kr: '삼과', hanja: '三課' },
+  { kr: '사과', hanja: '四課' },
+];
+
+export const YukimLessonAndTransmissions: React.FC<{
+  yukim: YukimAdapterOutput;
+  hanjaMode?: HanjaDisplay;
+}> = ({ yukim, hanjaMode = 'both' }) => {
   const plot = yukim.plotResult;
   if (!plot) return null;
 
+  // 천반 지지 H 아래의 지반 지지 E 찾기
+  const earthUnderHeaven = (heavenBranch: string): string => {
+    const found = Object.values(plot.palaces).find((p) => p.heaven === heavenBranch);
+    return found?.earth ?? heavenBranch;
+  };
+
+  // 천반 지지 H에 배정된 천장 찾기
+  const generalOfHeaven = (heavenBranch: string): string => {
+    const e = earthUnderHeaven(heavenBranch);
+    const gen = plot.palaces[e]?.general;
+    return gen ? formatGeneralShort(gen.name, hanjaMode) : '';
+  };
+
+  const dunganOfHeaven = (heavenBranch: string): string => {
+    const e = earthUnderHeaven(heavenBranch);
+    const d = plot.palaces[e]?.dungan;
+    return d ? formatChar(d, hanjaMode) : formatPair('공', '空', hanjaMode, true);
+  };
+
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
-      <div style={{ border: '1px solid #cbd5e1', borderRadius: '8px', padding: '10px', background: '#ffffff' }}>
-        <div style={{ fontWeight: 700, fontSize: '0.84rem', marginBottom: '6px' }}>삼전 (三傳) · {plot.classInfo.key}</div>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
-          <thead>
-            <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
-              <th style={{ padding: '4px 6px', textAlign: 'left' }}>전</th>
-              <th style={{ padding: '4px 6px', textAlign: 'left' }}>지지</th>
-              <th style={{ padding: '4px 6px', textAlign: 'left' }}>십이천장</th>
-              <th style={{ padding: '4px 6px', textAlign: 'left' }}>둔간</th>
-            </tr>
-          </thead>
-          <tbody>
-            {plot.transmissions.map((t, idx) => (
-              <tr key={`${t.step}-${idx}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                <td style={{ padding: '5px 6px', fontWeight: 700 }}>{t.step}</td>
-                <td style={{ padding: '5px 6px' }}>{t.branch}{t.dungan === null ? ' (공망)' : ''}</td>
-                <td style={{ padding: '5px 6px' }}>{t.general.name}</td>
-                <td style={{ padding: '5px 6px' }}>{t.dungan ?? '공망'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div style={{ border: '1.5px solid #334155', background: '#ffffff', borderRadius: '6px', overflow: 'hidden' }}>
+      {/* 상단: 삼전 (초전 | 중전 | 말전) */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+        {plot.transmissions.map((t, idx) => {
+          const hdr = TRANS_HEADERS[idx] ?? { kr: t.step, hanja: t.step };
+          const lowerBranch = earthUnderHeaven(t.branch);
+          const upperGen = formatGeneralShort(t.general.name, hanjaMode);
+          const lowerGen = generalOfHeaven(lowerBranch);
+          const dunganLabel = t.dungan ? formatChar(t.dungan, hanjaMode) : formatPair('공', '空', hanjaMode, true);
+
+          return (
+            <div
+              key={`${t.step}-${idx}`}
+              style={{
+                borderRight: idx < 2 ? '1px solid #334155' : 'none',
+                borderBottom: '1px solid #334155',
+              }}
+            >
+              <div
+                style={{
+                  background: '#fde8e8',
+                  color: '#b91c1c',
+                  fontWeight: 800,
+                  fontSize: '0.92rem',
+                  textAlign: 'center',
+                  padding: '6px 4px',
+                  borderBottom: '1.5px solid #ef4444',
+                }}
+              >
+                {formatPair(hdr.kr, hdr.hanja, hanjaMode, true)}
+              </div>
+              <div
+                style={{
+                  padding: '10px 8px 12px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '1rem',
+                }}
+              >
+                <div style={{ color: '#6d28d9', fontWeight: 700, fontSize: '0.95rem' }}>{dunganLabel}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <span style={{ color: '#1d4ed8', fontWeight: 700, minWidth: '28px', textAlign: 'right' }}>{upperGen}</span>
+                  <span style={{ color: '#0f172a', fontWeight: 800, fontSize: '1.08rem', minWidth: '28px', textAlign: 'center' }}>
+                    {formatChar(t.branch, hanjaMode)}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <span style={{ color: '#1d4ed8', fontWeight: 700, minWidth: '28px', textAlign: 'right' }}>{lowerGen}</span>
+                  <span style={{ color: '#334155', fontWeight: 700, fontSize: '1.02rem', minWidth: '28px', textAlign: 'center' }}>
+                    {formatChar(lowerBranch, hanjaMode)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
-      <div style={{ border: '1px solid #cbd5e1', borderRadius: '8px', padding: '10px', background: '#ffffff' }}>
-        <div style={{ fontWeight: 700, fontSize: '0.84rem', marginBottom: '6px' }}>사과 (四課) · 상신 / 하신</div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px', textAlign: 'center', fontSize: '0.8rem' }}>
-          {[...plot.lessons].reverse().map((l) => (
-            <div key={l.id} style={{ border: '1px solid #e2e8f0', borderRadius: '6px', padding: '6px 4px', background: '#f8fafc' }}>
-              <div style={{ fontSize: '0.72rem', color: '#64748b' }}>{l.id}과</div>
-              <div style={{ fontSize: '0.72rem', color: '#15803d' }}>{l.general.name}</div>
-              <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>{l.upper}</div>
-              <div style={{ borderTop: '1px dashed #cbd5e1', margin: '3px 0' }} />
-              <div style={{ fontWeight: 700 }}>{l.lower}</div>
-              <div style={{ fontSize: '0.7rem', color: l.isHajeoksang || l.isSanggeukha ? '#dc2626' : '#64748b' }}>{l.relationLabel}</div>
+      {/* 하단: 사과 (일과 | 이과 | 삼과 | 사과) */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+        {plot.lessons.map((l, idx) => {
+          const hdr = LESSON_HEADERS[idx] ?? { kr: `${l.id}과`, hanja: `${l.id}課` };
+          const upperGen = formatGeneralShort(l.general.name, hanjaMode);
+          const lowerBranch = l.id === 1 ? earthUnderHeaven(l.upper) : l.lower;
+          const lowerGen = generalOfHeaven(lowerBranch);
+          const dunganLabel = l.dungan ? formatChar(l.dungan, hanjaMode) : dunganOfHeaven(l.upper);
+
+          return (
+            <div
+              key={l.id}
+              style={{
+                borderRight: idx < 3 ? '1px solid #334155' : 'none',
+              }}
+            >
+              <div
+                style={{
+                  background: '#fde8e8',
+                  color: '#b91c1c',
+                  fontWeight: 800,
+                  fontSize: '0.9rem',
+                  textAlign: 'center',
+                  padding: '6px 4px',
+                  borderBottom: '1.5px solid #3b82f6',
+                }}
+              >
+                {formatPair(hdr.kr, hdr.hanja, hanjaMode, true)}
+              </div>
+              <div
+                style={{
+                  padding: '10px 6px 12px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '0.98rem',
+                }}
+              >
+                <div style={{ color: '#6d28d9', fontWeight: 700, fontSize: '0.92rem' }}>{dunganLabel}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <span style={{ color: '#1d4ed8', fontWeight: 700 }}>{upperGen}</span>
+                  <span style={{ color: '#0f172a', fontWeight: 800, fontSize: '1.05rem' }}>
+                    {formatChar(l.upper, hanjaMode)}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ color: '#1d4ed8', fontWeight: 700 }}>{lowerGen}</span>
+                  {l.id === 1 && (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: '26px',
+                        height: '26px',
+                        borderRadius: '999px',
+                        border: '2px solid #ef4444',
+                        color: '#dc2626',
+                        fontWeight: 800,
+                        fontSize: '0.92rem',
+                      }}
+                    >
+                      {formatChar(plot.meta.dayStem, hanjaMode)}
+                    </span>
+                  )}
+                  <span style={{ color: '#0f172a', fontWeight: 700, fontSize: '1.02rem' }}>
+                    {formatChar(lowerBranch, hanjaMode)}
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.72rem', color: l.isHajeoksang || l.isSanggeukha ? '#dc2626' : '#64748b' }}>
+                  {l.relationLabel}
+                </div>
+              </div>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </div>
   );

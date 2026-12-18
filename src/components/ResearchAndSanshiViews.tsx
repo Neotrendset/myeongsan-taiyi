@@ -3,12 +3,13 @@ import { AlertTriangle, BookmarkPlus, CalendarClock, Compass, Download, Eye, Fil
 import historicalCasesData from '../../data/historical_cases.json';
 import { calculateTaiyiChart } from '../engine';
 import { classifyConsultationQuestion } from '../engine/sanshi/classifier';
+import { formatChar, formatGanzhi, formatGeneralShort } from '../engine/sanshi/displayFormat';
 import { buildSanshiDirectionComparison, scanSanshiTimingWindow } from '../engine/sanshi/directionsAndTiming';
 import { analyzeSanshiV2, SANSHI_CATEGORY_WEIGHTS } from '../engine/sanshi/integration';
 import type { ConsultationCategory, SanshiDateTime } from '../engine/sanshi/types';
 import type { BoardType, CalendarMode as QimenCalendarMode } from '../engine/qimen-core/types';
 import { exportConsultationsCsv, loadConsultations, saveConsultation, updateConsultationOutcome } from '../storage/consultationHistory';
-import type { TaiyiInput } from '../types/taiyi';
+import type { HanjaDisplay, TaiyiInput } from '../types/taiyi';
 import {
   DomainComparisonMatrix,
   QimenNinePalaceGrid,
@@ -288,6 +289,7 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
   const [category, setCategory] = useState<ConsultationCategory>('business_start');
   const [qimenCalendarMode, setQimenCalendarMode] = useState<QimenCalendarMode>('civil');
   const [qimenBoardType, setQimenBoardType] = useState<BoardType>('iphyang');
+  const [hanjaMode, setHanjaMode] = useState<HanjaDisplay>(input.hanjaDisplay);
   const [useSubjectBirth, setUseSubjectBirth] = useState(false);
   const [birthDate, setBirthDate] = useState('1972-04-04');
   const [birthHour, setBirthHour] = useState(18);
@@ -391,7 +393,7 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
             삼식(三式) 통합 의사결정 분석 · 천시(太乙) × 지리(奇門) × 인사(六壬)
           </span>
           <span className="badge badge-neutral">
-            {taiyiChart.calendar.yearPillar.hanja}年 {taiyiChart.calendar.monthPillar.hanja}月 {taiyiChart.calendar.dayPillar.hanja}日 {taiyiChart.calendar.hourPillar.hanja}時
+            {formatGanzhi(taiyiChart.calendar.yearPillar.hanja, hanjaMode)}年 {formatGanzhi(taiyiChart.calendar.monthPillar.hanja, hanjaMode)}月 {formatGanzhi(taiyiChart.calendar.dayPillar.hanja, hanjaMode)}日 {formatGanzhi(taiyiChart.calendar.hourPillar.hanja, hanjaMode)}時
           </span>
         </div>
 
@@ -444,6 +446,26 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
                 <option value="iphyang">입향반 (立向盤)</option>
                 <option value="jwasan">좌산반 (坐山盤)</option>
               </select>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4px' }}>
+              <div style={{ fontSize: '0.75rem', color: '#64748b' }}>표기 방식 (한글·한자·병기)</div>
+              <div style={{ display: 'flex', gap: '4px' }}>
+                {([
+                  { id: 'kr', label: '한글' },
+                  { id: 'hanja', label: '한자' },
+                  { id: 'both', label: '병기' },
+                ] as const).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={hanjaMode === opt.id ? 'btn-primary' : 'btn-secondary'}
+                    style={{ padding: '4px 10px', fontSize: '0.78rem' }}
+                    onClick={() => setHanjaMode(opt.id)}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <div style={{ fontSize: '0.75rem', color: '#64748b' }}>통합 지수 ({result.weights.label})</div>
@@ -541,13 +563,13 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
             </div>
             <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--font-serif)' }}>육임신과 (六壬神課)</h4>
             <div style={{ fontSize: '0.84rem', lineHeight: 1.6 }}>
-              <div><strong>일진·월장:</strong> {yukim.dayGanzhi}일 · 월장 {yukim.monthGeneral} ({yukim.plotResult?.meta.isDaytime ? '주간' : '야간'})</div>
+              <div><strong>일진·월장:</strong> {formatGanzhi(yukim.dayGanzhi, hanjaMode)} · 월장 {formatChar(yukim.monthGeneral, hanjaMode)} ({yukim.plotResult?.meta.isDaytime ? '주간' : '야간'})</div>
               <div><strong>과체:</strong> {yukim.lessonName}{yukim.subType ? ` (${yukim.subType})` : ''}</div>
               <div>
                 <strong>삼전:</strong>{' '}
-                {yukim.plotResult?.transmissions.map((t) => `${t.branch}(${t.general.name}${t.dungan ? `/${t.dungan}` : '/공망'})`).join(' → ')}
+                {yukim.plotResult?.transmissions.map((t) => `${formatChar(t.branch, hanjaMode)}(${formatGeneralShort(t.general.name, hanjaMode)}${t.dungan ? `/${formatChar(t.dungan, hanjaMode)}` : '/공망'})`).join(' → ')}
               </div>
-              <div><strong>귀계문:</strong> {yukim.plotResult?.interpretation.l1VsMaljeon.primary} · 공망 {yukim.plotResult?.meta.gongmangBranches.join('·')}</div>
+              <div><strong>귀계문:</strong> {yukim.plotResult?.interpretation.l1VsMaljeon.primary} · 공망 {yukim.plotResult?.meta.gongmangBranches.map((b) => formatChar(b, hanjaMode)).join('·')}</div>
             </div>
           </div>
         </div>
@@ -624,11 +646,11 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>기문명리 9궁 명반</div>
-              <QimenNinePalaceGrid qimen={qimen} />
+              <QimenNinePalaceGrid qimen={qimen} hanjaMode={hanjaMode} />
             </div>
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>육임신과 사과·삼전 상세</div>
-              <YukimLessonAndTransmissions yukim={yukim} />
+              <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>육임신과 삼전(三傳)·사과(四課) 명반</div>
+              <YukimLessonAndTransmissions yukim={yukim} hanjaMode={hanjaMode} />
             </div>
           </div>
         )}
