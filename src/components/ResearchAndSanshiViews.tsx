@@ -17,6 +17,7 @@ import {
   SanshiTimingScannerTable,
   YukimLessonAndTransmissions,
 } from './sanshi/SanshiDetailCharts';
+import { SanshiAiPromptModal } from './sanshi/SanshiAiPromptModal';
 import { SanshiReportModal } from './sanshi/SanshiReportModal';
 
 interface HistoricalCaseItem {
@@ -301,6 +302,7 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
   const [showDetailCharts, setShowDetailCharts] = useState(true);
   const [showTimingScan, setShowTimingScan] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
+  const [showAiPromptModal, setShowAiPromptModal] = useState(false);
   const [savedList, setSavedList] = useState(() => loadConsultations().filter((c) => Boolean(c.sanshi)));
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
 
@@ -609,6 +611,10 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
               <FileText size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
               종합 감명서 (PDF)
             </button>
+            <button type="button" className="btn-secondary" onClick={() => setShowAiPromptModal(true)}>
+              <Sparkles size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+              AI 해설 프롬프트
+            </button>
             <button type="button" className="btn-secondary" onClick={handleSaveSanshi}>
               <BookmarkPlus size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
               삼식 상담 저장
@@ -687,6 +693,14 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
           analysis={result}
           question={input.question}
           onClose={() => setShowReportModal(false)}
+        />
+      )}
+
+      {showAiPromptModal && (
+        <SanshiAiPromptModal
+          analysis={result}
+          question={input.question}
+          onClose={() => setShowAiPromptModal(false)}
         />
       )}
     </div>

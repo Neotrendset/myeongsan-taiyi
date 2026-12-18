@@ -1,9 +1,17 @@
 import React from 'react';
 import { ExternalLink, HelpCircle, X } from 'lucide-react';
 import glossaryData from '../../data/glossary.json';
+import {
+  QIMEN_100_PATTERN_ENTRIES,
+  QIMEN_CORE_ENTRIES,
+  YUKIM_CORE_ENTRIES,
+} from '../data/sanshiGlossary';
+
+export type GlossaryArt = '태을수' | '기문명리' | '기문 백격' | '육임신과';
 
 export interface GlossaryEntry {
   id: string;
+  art?: GlossaryArt;
   termKr: string;
   termHanja: string;
   category: string;
@@ -13,7 +21,17 @@ export interface GlossaryEntry {
   relatedIds: string[];
 }
 
-export const GLOSSARY_ENTRIES = glossaryData as GlossaryEntry[];
+const TAIYI_ENTRIES: GlossaryEntry[] = (glossaryData as GlossaryEntry[]).map((e) => ({
+  ...e,
+  art: '태을수',
+}));
+
+export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
+  ...TAIYI_ENTRIES,
+  ...QIMEN_CORE_ENTRIES,
+  ...QIMEN_100_PATTERN_ENTRIES,
+  ...YUKIM_CORE_ENTRIES,
+];
 
 export function getGlossaryEntry(id: string): GlossaryEntry | undefined {
   return GLOSSARY_ENTRIES.find((e) => e.id === id);

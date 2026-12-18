@@ -1,24 +1,29 @@
 import React, { useMemo, useState } from 'react';
 import { BookOpenText, Search } from 'lucide-react';
-import { getGlossaryEntry, GLOSSARY_ENTRIES } from './GlossaryShared';
+import { getGlossaryEntry, GLOSSARY_ENTRIES, type GlossaryArt } from './GlossaryShared';
 
 interface GlossaryViewProps {
   highlightedTermId?: string | null;
 }
 
+const ART_FILTERS: Array<'전체' | GlossaryArt> = ['전체', '태을수', '기문명리', '기문 백격', '육임신과'];
+
 export const GlossaryView: React.FC<GlossaryViewProps> = ({ highlightedTermId }) => {
   const [query, setQuery] = useState('');
+  const [artFilter, setArtFilter] = useState<'전체' | GlossaryArt>('전체');
   const [category, setCategory] = useState('전체');
   const [selectedId, setSelectedId] = useState<string | null>(highlightedTermId ?? null);
 
   const categories = useMemo(() => {
-    const set = new Set(GLOSSARY_ENTRIES.map((e) => e.category));
+    const base = artFilter === '전체' ? GLOSSARY_ENTRIES : GLOSSARY_ENTRIES.filter((e) => e.art === artFilter);
+    const set = new Set(base.map((e) => e.category));
     return ['전체', ...Array.from(set)];
-  }, []);
+  }, [artFilter]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return GLOSSARY_ENTRIES.filter((e) => {
+      if (artFilter !== '전체' && e.art !== artFilter) return false;
       if (category !== '전체' && e.category !== category) return false;
       if (!q) return true;
       return (
@@ -28,14 +33,14 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ highlightedTermId })
         e.detailDesc.toLowerCase().includes(q)
       );
     });
-  }, [query, category]);
+  }, [query, artFilter, category]);
 
   return (
     <div className="card">
       <div className="card-title">
         <span>
           <BookOpenText size={18} style={{ verticalAlign: '-3px', marginRight: '6px' }} />
-          태을수(太乙數) 원전 용어사전 ({filtered.length} / {GLOSSARY_ENTRIES.length}항목)
+          삼식(三式) 통합 용어사전 · 태을 · 기문(백격 포함) · 육임 ({filtered.length} / {GLOSSARY_ENTRIES.length}항목)
         </span>
       </div>
 
@@ -48,8 +53,25 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ highlightedTermId })
             style={{ paddingLeft: '34px' }}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="용어명(한글·한자) 또는 내용 검색... 예: 주산, 천목, 엄, 오자원"
+            placeholder="용어명(한글·한자) 또는 내용 검색... 예: 주산, 雙木成林, 천을귀인, 복음과, 개문"
           />
+        </div>
+
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          {ART_FILTERS.map((art) => (
+            <button
+              key={art}
+              type="button"
+              className={artFilter === art ? 'btn-primary' : 'btn-secondary'}
+              style={artFilter === art ? { width: 'auto', padding: '6px 12px', fontSize: '0.8rem' } : undefined}
+              onClick={() => {
+                setArtFilter(art);
+                setCategory('전체');
+              }}
+            >
+              {art}
+            </button>
+          ))}
         </div>
 
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>

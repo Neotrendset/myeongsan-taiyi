@@ -7,6 +7,8 @@ import { classifyConsultationQuestion } from '../src/engine/sanshi/classifier';
 import { getSanshiCombinationInsight } from '../src/engine/sanshi/combinations';
 import { buildSanshiDirectionComparison, scanSanshiTimingWindow } from '../src/engine/sanshi/directionsAndTiming';
 import { formatChar, formatGanzhi, formatGeneralShort } from '../src/engine/sanshi/displayFormat';
+import { buildSanshiAiPrompt } from '../src/engine/sanshi/aiPrompt';
+import { QIMEN_100_PATTERN_ENTRIES, QIMEN_CORE_ENTRIES, YUKIM_CORE_ENTRIES } from '../src/data/sanshiGlossary';
 import { analyzeSanshiIntegration } from '../src/engine/research';
 import { exportConsultationsCsv } from '../src/storage/consultationHistory';
 import type { TaiyiInput } from '../src/types/taiyi';
@@ -201,5 +203,27 @@ describe('삼식 통합 엔진 (기문명리 실엔진 연동) 검증', () => {
     expect(formatGeneralShort('천을귀인', 'kr')).toBe('귀');
     expect(formatGeneralShort('천을귀인', 'hanja')).toBe('貴');
     expect(formatGeneralShort('천을귀인', 'both')).toBe('귀(貴)');
+  });
+
+  it('삼식 통합 용어사전(기문 백격 100격 및 육임신과)과 AI 해설 프롬프트 생성기가 정상 동작해야 한다', () => {
+    expect(QIMEN_100_PATTERN_ENTRIES).toHaveLength(100);
+    expect(QIMEN_CORE_ENTRIES.length).toBeGreaterThanOrEqual(8);
+    expect(YUKIM_CORE_ENTRIES.some((e) => e.termKr === '중심과')).toBe(true);
+    expect(YUKIM_CORE_ENTRIES.some((e) => e.termKr === '천을귀인')).toBe(true);
+
+    const analysis = analyzeSanshiV2({
+      taiyiBase: SAMPLE_INPUT,
+      category: 'business_start',
+      question: SAMPLE_INPUT.question,
+      consultationTime: { year: 2026, month: 12, day: 18, hour: 9, minute: 30 },
+    });
+    const clientPrompt = buildSanshiAiPrompt(analysis, SAMPLE_INPUT.question, 'client');
+    const expertPrompt = buildSanshiAiPrompt(analysis, SAMPLE_INPUT.question, 'expert');
+
+    expect(clientPrompt).toContain('제1층 · 천시(天時) · 태을신수');
+    expect(clientPrompt).toContain('제2층 · 지리(地利) · 기문명리');
+    expect(clientPrompt).toContain('제3층 · 인사(人事) · 육임신과');
+    expect(clientPrompt).toContain('일반 상담자');
+    expect(expertPrompt).toContain('전문가 및 연구자');
   });
 });
