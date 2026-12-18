@@ -28,6 +28,40 @@ export const RightComparisonPanel: React.FC<RightComparisonPanelProps> = ({
 
   return (
     <div className="right-panel" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      {chart.destiny && (
+        <div className="card" style={{ background: '#f0f9ff', border: '1.5px solid #7dd3fc' }}>
+          <div className="card-title" style={{ color: '#0369a1' }}>
+            <span>태을인도명법(太乙人道命法) 개인 명운</span>
+            <span className="badge badge-neutral">{chart.destiny.elementOrigin}</span>
+          </div>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '8px' }}>
+            <span className="badge badge-neutral">720 천수: {chart.destiny.threeNumbers.heaven720}</span>
+            <span className="badge badge-neutral">72 지수: {chart.destiny.threeNumbers.earth72}</span>
+            <span className="badge badge-neutral">12 인수: {chart.destiny.threeNumbers.human12}</span>
+            <span className="badge badge-good">명궁: {chart.destiny.lifePalace}</span>
+            <span className="badge badge-good">신궁: {chart.destiny.bodyPalace}</span>
+          </div>
+          <p style={{ margin: '0 0 6px', fontSize: '0.84rem', lineHeight: 1.55 }}>{chart.destiny.innateTemperament}</p>
+          <p style={{ margin: '0 0 4px', fontSize: '0.81rem' }}><strong>직업:</strong> {chart.destiny.career}</p>
+          <p style={{ margin: '0 0 4px', fontSize: '0.81rem' }}><strong>재물:</strong> {chart.destiny.wealth}</p>
+          <p style={{ margin: '0 0 8px', fontSize: '0.81rem' }}><strong>인간관계:</strong> {chart.destiny.relationships}</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '6px', marginBottom: '8px' }}>
+            {chart.destiny.limits.map((lim) => (
+              <div key={lim.name} style={{ background: '#ffffff', padding: '6px 8px', borderRadius: '6px', border: '1px solid #bae6fd', fontSize: '0.76rem' }}>
+                <strong>{lim.name}</strong>: {lim.currentSpan}
+              </div>
+            ))}
+          </div>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            {chart.destiny.yearlyFlow.map((yf) => (
+              <span key={yf.year} className="badge badge-neutral">
+                {yf.year}({yf.age}세): {yf.palace}궁
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* 주객 비교 카드 */}
       <div className="card">
         <div className="card-title">
@@ -402,39 +436,6 @@ export const BottomAnalysisTabs: React.FC<BottomAnalysisTabsProps> = ({
                 </div>
               ))}
             </div>
-
-            {chart.destiny && (
-              <div style={{ marginTop: '14px', background: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: '8px', padding: '12px' }}>
-                <h4 style={{ margin: '0 0 6px', fontSize: '0.9rem', color: '#0369a1' }}>
-                  태을인도명법 개인 명운 ({chart.destiny.elementOrigin})
-                </h4>
-                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '8px' }}>
-                  <span className="badge badge-neutral">720 천수: {chart.destiny.threeNumbers.heaven720}</span>
-                  <span className="badge badge-neutral">72 지수: {chart.destiny.threeNumbers.earth72}</span>
-                  <span className="badge badge-neutral">12 인수: {chart.destiny.threeNumbers.human12}</span>
-                  <span className="badge badge-good">명궁: {chart.destiny.lifePalace}</span>
-                  <span className="badge badge-good">신궁: {chart.destiny.bodyPalace}</span>
-                </div>
-                <p style={{ margin: '0 0 6px', fontSize: '0.82rem' }}>{chart.destiny.innateTemperament}</p>
-                <p style={{ margin: '0 0 4px', fontSize: '0.8rem' }}><strong>직업:</strong> {chart.destiny.career}</p>
-                <p style={{ margin: '0 0 4px', fontSize: '0.8rem' }}><strong>재물:</strong> {chart.destiny.wealth}</p>
-                <p style={{ margin: '0 0 8px', fontSize: '0.8rem' }}><strong>인간관계:</strong> {chart.destiny.relationships}</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '6px', marginBottom: '8px' }}>
-                  {chart.destiny.limits.map((lim) => (
-                    <div key={lim.name} style={{ background: '#ffffff', padding: '6px 8px', borderRadius: '6px', border: '1px solid #bae6fd', fontSize: '0.75rem' }}>
-                      <strong>{lim.name}</strong>: {lim.currentSpan}
-                    </div>
-                  ))}
-                </div>
-                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                  {chart.destiny.yearlyFlow.map((yf) => (
-                    <span key={yf.year} className="badge badge-neutral">
-                      {yf.year}({yf.age}세): {yf.palace}궁
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         </div>
       )}

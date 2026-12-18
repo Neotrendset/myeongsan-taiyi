@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { BookmarkPlus, ChevronDown, ChevronUp, Info, RotateCcw, Sparkles, Trash2 } from 'lucide-react';
 import { BottomAnalysisTabs, RightComparisonPanel } from './components/AnalysisPanels';
 import { GlossaryDrawer, TermLink } from './components/GlossaryShared';
@@ -109,6 +109,11 @@ export function App() {
   };
   const [savedConsultations, setSavedConsultations] = useState<SavedConsultation[]>(() => loadConsultations());
   const [saveTitle, setSaveTitle] = useState('');
+  const [yearDraft, setYearDraft] = useState<string>(String(INITIAL_INPUT.year));
+
+  useEffect(() => {
+    setYearDraft(String(input.year));
+  }, [input.year]);
 
   const chart = useMemo(() => calculateTaiyiChart(input), [input]);
 
@@ -292,12 +297,27 @@ export function App() {
 
                   <div className="form-row-3">
                     <div className="form-group">
-                      <label className="form-label">연도</label>
+                      <label className="form-label">{input.mode === 'destiny' ? '출생 연도 (예: 1972, 2005)' : '연도'}</label>
                       <input
                         type="number"
+                        min={1}
+                        max={2999}
                         className="form-input"
-                        value={input.year}
-                        onChange={(e) => setInput((p) => ({ ...p, year: Number(e.target.value) || 2026 }))}
+                        value={yearDraft}
+                        onChange={(e) => {
+                          const raw = e.target.value;
+                          setYearDraft(raw);
+                          const parsed = parseInt(raw, 10);
+                          if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= 2999) {
+                            setInput((p) => ({ ...p, year: parsed }));
+                          }
+                        }}
+                        onBlur={() => {
+                          const parsed = parseInt(yearDraft, 10);
+                          if (Number.isNaN(parsed) || parsed < 1 || parsed > 2999) {
+                            setYearDraft(String(input.year));
+                          }
+                        }}
                       />
                     </div>
                     <div className="form-group">
