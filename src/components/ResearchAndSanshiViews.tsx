@@ -32,7 +32,12 @@ import { SanshiReportModal } from './sanshi/SanshiReportModal';
 interface HistoricalCaseItem {
   id: string;
   title: string;
+  era?: string;
   date: string;
+  hour?: number | null;
+  minute?: number | null;
+  precision?: string;
+  reliability?: 'A' | 'B' | 'C';
   category: string;
   type: 'event' | 'control';
   region: string;
@@ -55,7 +60,10 @@ function loadCustomCases(): HistoricalCaseItem[] {
 export const HistoricalCasesView: React.FC<{ input: TaiyiInput }> = ({ input }) => {
   const [customCases, setCustomCases] = useState<HistoricalCaseItem[]>(() => loadCustomCases());
   const [filterType, setFilterType] = useState<'all' | 'event' | 'control'>('all');
-  const [calcMode, setCalcMode] = useState<'year' | 'day'>('day');
+  const [calcMode, setCalcMode] = useState<'year' | 'day' | 'hour'>('day');
+  const [reliabilityFilter, setReliabilityFilter] = useState<'all' | 'A' | 'AB' | 'C'>('all');
+  const [categoryFilter, setCategoryFilter] = useState<string>('전체');
+  const [applyCodebook, setApplyCodebook] = useState(true);
 
   // New custom case form
   const [newTitle, setNewTitle] = useState('');
@@ -63,10 +71,26 @@ export const HistoricalCasesView: React.FC<{ input: TaiyiInput }> = ({ input }) 
   const [newType, setNewType] = useState<'event' | 'control'>('event');
   const [newOutcome, setNewOutcome] = useState('');
 
+  const availableCategories = useMemo(() => {
+    const base = historicalCasesData as HistoricalCaseItem[];
+    return ['전체', ...Array.from(new Set(base.map((c) => c.category)))];
+  }, []);
+
   const allCases = useMemo(() => {
     const base = historicalCasesData as HistoricalCaseItem[];
-    return [...base, ...customCases].filter((c) => (filterType === 'all' ? true : c.type === filterType));
-  }, [customCases, filterType]);
+    return [...base, ...customCases].filter((c) => {
+      if (filterType !== 'all' && c.type !== filterType) return false;
+      if (categoryFilter !== '전체' && c.category !== categoryFilter) return false;
+      if (reliabilityFilter === 'A' && c.reliability !== 'A') return false;
+      if (reliabilityFilter === 'AB' && c.reliability !== 'A' && c.reliability !== 'B') return false;
+      if (reliabilityFilter === 'C' && c.reliability !== 'C') return false;
+      if (applyCodebook && !c.id.startsWith('custom-')) {
+        if (calcMode === 'hour' && c.precision !== '분' && c.precision !== '초') return false;
+        if (calcMode === 'day' && (c.reliability === 'C' || c.precision === '연도' || c.precision === '월')) return false;
+      }
+      return true;
+    });
+  }, [customCases, filterType, categoryFilter, reliabilityFilter, applyCodebook, calcMode]);
 
   const evaluated = useMemo(() => {
     return allCases.map((c) => {
@@ -78,6 +102,8 @@ export const HistoricalCasesView: React.FC<{ input: TaiyiInput }> = ({ input }) 
         year: y || 2026,
         month: m || 1,
         day: d || 1,
+        hour: c.hour ?? input.hour,
+        minute: c.minute ?? input.minute,
       });
       return { item: c, chart };
     });
@@ -85,7 +111,7 @@ export const HistoricalCasesView: React.FC<{ input: TaiyiInput }> = ({ input }) 
 
   const groupStats = useMemo(() => {
     const summarize = (list: typeof evaluated) => {
-      if (list.length === 0) return { count: 0, avgTas: 0, avgBad: 0, hostAdvPct: 0 };
+      if (list.length === 0) return { count: 0, avgTas: 0, avgBad: 0, hostAdvPct: 0, guestAdvPct: 0 };
       const avgTas = Math.round(list.reduce((s, r) => s + r.chart.tasIndex.total, 0) / list.length);
       const avgBad = Number(
         (list.reduce((s, r) => s + r.chart.patterns.filter((p) => p.polarity === '凶').length, 0) / list.length).toFixed(1)
@@ -93,7 +119,10 @@ export const HistoricalCasesView: React.FC<{ input: TaiyiInput }> = ({ input }) 
       const hostAdvPct = Math.round(
         (list.filter((r) => r.chart.counts.advantage === 'host').length / list.length) * 100
       );
-      return { count: list.length, avgTas, avgBad, hostAdvPct };
+      const guestAdvPct = Math.round(
+        (list.filter((r) => r.chart.counts.advantage === 'guest').length / list.length) * 100
+      );
+      return { count: list.length, avgTas, avgBad, hostAdvPct, guestAdvPct };
     };
     const ev = evaluated.filter((e) => e.item.type === 'event');
     const ct = evaluated.filter((e) => e.item.type === 'control');
@@ -163,35 +192,51 @@ export const HistoricalCasesView: React.FC<{ input: TaiyiInput }> = ({ input }) 
             <History size={17} style={{ verticalAlign: '-3px', marginRight: '6px' }} />
             태을수 역사 사건 검증 시스템 (사건군 vs 대조군)
           </span>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <select className="form-select" style={{ width: 'auto' }} value={calcMode} onChange={(e) => setCalcMode(e.target.value as 'year' | 'day')}>
-              <option value="day">일계(日計) 기준 포국</option>
-              <option value="year">세계(歲計) 기준 포국</option>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <select className="form-select" style={{ width: 'auto' }} value={calcMode} onChange={(e) => setCalcMode(e.target.value as 'year' | 'day' | 'hour')}>
+              <option value="day">일계(日計) 포국</option>
+              <option value="hour">시계(時計) 포국</option>
+              <option value="year">세계(歲計) 포국</option>
+            </select>
+            <select className="form-select" style={{ width: 'auto' }} value={reliabilityFilter} onChange={(e) => setReliabilityFilter(e.target.value as 'all' | 'A' | 'AB' | 'C')}>
+              <option value="all">신뢰등급 전체</option>
+              <option value="A">A등급만 (핵심)</option>
+              <option value="AB">A+B등급</option>
+              <option value="C">C등급 (연·월)</option>
+            </select>
+            <select className="form-select" style={{ width: 'auto' }} value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
+              {availableCategories.map((cat) => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
             </select>
             <select className="form-select" style={{ width: 'auto' }} value={filterType} onChange={(e) => setFilterType(e.target.value as 'all' | 'event' | 'control')}>
               <option value="all">사건군 + 대조군 전체</option>
               <option value="event">실제 사건군만</option>
               <option value="control">비교 대조군만</option>
             </select>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.78rem', cursor: 'pointer' }}>
+              <input type="checkbox" checked={applyCodebook} onChange={(e) => setApplyCodebook(e.target.checked)} />
+              <span>코드북 정밀도 원칙 적용</span>
+            </label>
           </div>
         </div>
 
         <p style={{ margin: '0 0 12px', fontSize: '0.82rem', color: '#475569' }}>
-          선택 편향(Selection Bias)을 방지하기 위해 역사적 사건일과 사건이 발생하지 않은 비교 대조 시점의 태을 명반을 나란히 검증합니다.
+          한국 국가사건 표본 78건 + 비교 대조군 6건을 수록했습니다. 코드북 원칙 적용 시 시계(분·초), 일계(일 이상·C등급 제외), 세계(전체)로 자동 필터링됩니다.
         </p>
 
         {/* Event vs Control Group Statistical Summary */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginBottom: '14px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px', marginBottom: '14px' }}>
           <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px', padding: '10px 12px', fontSize: '0.82rem' }}>
             <strong style={{ color: '#991b1b' }}>사건군 ({groupStats.events.count}건)</strong>
             <div style={{ marginTop: '4px', color: '#334155' }}>
-              평균 TAS: <strong>{groupStats.events.avgTas}점</strong> · 평균 흉격: <strong>{groupStats.events.avgBad}개</strong> · 주산우세: <strong>{groupStats.events.hostAdvPct}%</strong>
+              평균 TAS: <strong>{groupStats.events.avgTas}점</strong> · 평균 흉격: <strong>{groupStats.events.avgBad}개</strong> · 주산우세: <strong>{groupStats.events.hostAdvPct}%</strong> · 객산우세: <strong>{groupStats.events.guestAdvPct}%</strong>
             </div>
           </div>
           <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '10px 12px', fontSize: '0.82rem' }}>
             <strong style={{ color: '#334155' }}>비교 대조군 ({groupStats.controls.count}건)</strong>
             <div style={{ marginTop: '4px', color: '#334155' }}>
-              평균 TAS: <strong>{groupStats.controls.avgTas}점</strong> · 평균 흉격: <strong>{groupStats.controls.avgBad}개</strong> · 주산우세: <strong>{groupStats.controls.hostAdvPct}%</strong>
+              평균 TAS: <strong>{groupStats.controls.avgTas}점</strong> · 평균 흉격: <strong>{groupStats.controls.avgBad}개</strong> · 주산우세: <strong>{groupStats.controls.hostAdvPct}%</strong> · 객산우세: <strong>{groupStats.controls.guestAdvPct}%</strong>
             </div>
           </div>
         </div>
