@@ -56,13 +56,13 @@ export function runYukimAdapter(sanshiInput: SanshiInput): YukimAdapterOutput {
   if (interp.l1VsMaljeon.score <= -2) {
     riskFlags.push(`귀계문 불리 (${interp.l1VsMaljeon.primary})`);
   }
-  const gongmangTrans = plotResult.transmissions.filter((t) => t.isGongmang);
+  const gongmangTrans = plotResult.transmissions.filter((t) => t.dungan === null);
   if (gongmangTrans.length > 0) {
-    riskFlags.push(`삼전 공망(${gongmangTrans.map((t) => `${t.label} ${t.branch}`).join(', ')})`);
+    riskFlags.push(`삼전 공망(${gongmangTrans.map((t) => `${t.step} ${t.branch}`).join(', ')})`);
   }
 
   const triSummary = plotResult.transmissions
-    .map((t) => `${t.label}:${t.branch}(${t.general}/${t.sixRelative})`)
+    .map((t) => `${t.step}:${t.branch}(${t.general.name}${t.dungan ? `/${t.dungan}` : '/공망'})`)
     .join(' → ');
 
   const highlights = [

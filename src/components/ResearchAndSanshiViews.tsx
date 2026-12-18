@@ -545,7 +545,7 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
               <div><strong>과체:</strong> {yukim.lessonName}{yukim.subType ? ` (${yukim.subType})` : ''}</div>
               <div>
                 <strong>삼전:</strong>{' '}
-                {yukim.plotResult?.transmissions.map((t) => `${t.branch}(${t.general}/${t.sixRelative})`).join(' → ')}
+                {yukim.plotResult?.transmissions.map((t) => `${t.branch}(${t.general.name}${t.dungan ? `/${t.dungan}` : '/공망'})`).join(' → ')}
               </div>
               <div><strong>귀계문:</strong> {yukim.plotResult?.interpretation.l1VsMaljeon.primary} · 공망 {yukim.plotResult?.meta.gongmangBranches.join('·')}</div>
             </div>

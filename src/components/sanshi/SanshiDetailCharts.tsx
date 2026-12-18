@@ -104,16 +104,16 @@ export const YukimLessonAndTransmissions: React.FC<{ yukim: YukimAdapterOutput }
               <th style={{ padding: '4px 6px', textAlign: 'left' }}>전</th>
               <th style={{ padding: '4px 6px', textAlign: 'left' }}>지지</th>
               <th style={{ padding: '4px 6px', textAlign: 'left' }}>십이천장</th>
-              <th style={{ padding: '4px 6px', textAlign: 'left' }}>육친</th>
+              <th style={{ padding: '4px 6px', textAlign: 'left' }}>둔간</th>
             </tr>
           </thead>
           <tbody>
-            {plot.transmissions.map((t) => (
-              <tr key={t.order} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                <td style={{ padding: '5px 6px', fontWeight: 700 }}>{t.label}</td>
-                <td style={{ padding: '5px 6px' }}>{t.branch}{t.isGongmang ? ' (공망)' : ''}</td>
-                <td style={{ padding: '5px 6px' }}>{t.general}</td>
-                <td style={{ padding: '5px 6px' }}>{t.sixRelative}</td>
+            {plot.transmissions.map((t, idx) => (
+              <tr key={`${t.step}-${idx}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                <td style={{ padding: '5px 6px', fontWeight: 700 }}>{t.step}</td>
+                <td style={{ padding: '5px 6px' }}>{t.branch}{t.dungan === null ? ' (공망)' : ''}</td>
+                <td style={{ padding: '5px 6px' }}>{t.general.name}</td>
+                <td style={{ padding: '5px 6px' }}>{t.dungan ?? '공망'}</td>
               </tr>
             ))}
           </tbody>
@@ -126,11 +126,11 @@ export const YukimLessonAndTransmissions: React.FC<{ yukim: YukimAdapterOutput }
           {[...plot.lessons].reverse().map((l) => (
             <div key={l.id} style={{ border: '1px solid #e2e8f0', borderRadius: '6px', padding: '6px 4px', background: '#f8fafc' }}>
               <div style={{ fontSize: '0.72rem', color: '#64748b' }}>{l.id}과</div>
-              <div style={{ fontSize: '0.72rem', color: '#15803d' }}>{l.general}</div>
+              <div style={{ fontSize: '0.72rem', color: '#15803d' }}>{l.general.name}</div>
               <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>{l.upper}</div>
               <div style={{ borderTop: '1px dashed #cbd5e1', margin: '3px 0' }} />
               <div style={{ fontWeight: 700 }}>{l.lower}</div>
-              <div style={{ fontSize: '0.7rem', color: l.isHajeoksang || l.isSanggeukha ? '#dc2626' : '#64748b' }}>{l.relation}</div>
+              <div style={{ fontSize: '0.7rem', color: l.isHajeoksang || l.isSanggeukha ? '#dc2626' : '#64748b' }}>{l.relationLabel}</div>
             </div>
           ))}
         </div>

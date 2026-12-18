@@ -9,22 +9,30 @@ export interface YukimPlotParams {
   nyeonmyeong?: string | null;
 }
 
-export interface YukimTransmission {
+export interface YukimGeneral {
   order: number;
-  label: string;
+  name: string;
+  hanja: string;
+  element: string;
+  auspicious: boolean;
+  keywords: string[];
+}
+
+export interface YukimTransmission {
+  step: string;
   branch: string;
-  general: string;
-  sixRelative: string;
-  isGongmang?: boolean;
-  dungan?: string | null;
+  general: YukimGeneral;
+  dungan: string | null;
 }
 
 export interface YukimLesson {
   id: number;
+  name: string;
   lower: string;
   upper: string;
-  general: string;
-  relation: string;
+  general: YukimGeneral;
+  relationLabel: string;
+  dungan: string | null;
   isHajeoksang: boolean;
   isSanggeukha: boolean;
 }
