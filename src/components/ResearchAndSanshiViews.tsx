@@ -1,9 +1,22 @@
 import React, { useMemo, useState } from 'react';
-import { Compass, History, PlusCircle, ShieldCheck, Trash2 } from 'lucide-react';
+import { AlertTriangle, BookmarkPlus, CalendarClock, Compass, Download, Eye, FileText, History, PlusCircle, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
 import historicalCasesData from '../../data/historical_cases.json';
 import { calculateTaiyiChart } from '../engine';
-import { analyzeSanshiIntegration } from '../engine/research';
+import { classifyConsultationQuestion } from '../engine/sanshi/classifier';
+import { buildSanshiDirectionComparison, scanSanshiTimingWindow } from '../engine/sanshi/directionsAndTiming';
+import { analyzeSanshiV2, SANSHI_CATEGORY_WEIGHTS } from '../engine/sanshi/integration';
+import type { ConsultationCategory, SanshiDateTime } from '../engine/sanshi/types';
+import type { BoardType, CalendarMode as QimenCalendarMode } from '../engine/qimen-core/types';
+import { exportConsultationsCsv, loadConsultations, saveConsultation, updateConsultationOutcome } from '../storage/consultationHistory';
 import type { TaiyiInput } from '../types/taiyi';
+import {
+  DomainComparisonMatrix,
+  QimenNinePalaceGrid,
+  SanshiDirectionTable,
+  SanshiTimingScannerTable,
+  YukimLessonAndTransmissions,
+} from './sanshi/SanshiDetailCharts';
+import { SanshiReportModal } from './sanshi/SanshiReportModal';
 
 interface HistoricalCaseItem {
   id: string;
@@ -267,8 +280,107 @@ export const HistoricalCasesView: React.FC<{ input: TaiyiInput }> = ({ input }) 
   );
 };
 
+function toDateInputValue(dt: SanshiDateTime): string {
+  return `${dt.year}-${String(dt.month).padStart(2, '0')}-${String(dt.day).padStart(2, '0')}`;
+}
+
 export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }) => {
-  const result = useMemo(() => analyzeSanshiIntegration(input), [input]);
+  const [category, setCategory] = useState<ConsultationCategory>('business_start');
+  const [qimenCalendarMode, setQimenCalendarMode] = useState<QimenCalendarMode>('civil');
+  const [qimenBoardType, setQimenBoardType] = useState<BoardType>('iphyang');
+  const [useSubjectBirth, setUseSubjectBirth] = useState(false);
+  const [birthDate, setBirthDate] = useState('1972-04-04');
+  const [birthHour, setBirthHour] = useState(18);
+  const [useSeparateTarget, setUseSeparateTarget] = useState(false);
+  const [targetDate, setTargetDate] = useState(
+    toDateInputValue({ year: input.year, month: input.month, day: input.day, hour: input.hour, minute: input.minute })
+  );
+  const [targetHour, setTargetHour] = useState(input.hour);
+  const [showDetailCharts, setShowDetailCharts] = useState(true);
+  const [showTimingScan, setShowTimingScan] = useState(false);
+  const [showReportModal, setShowReportModal] = useState(false);
+  const [savedList, setSavedList] = useState(() => loadConsultations().filter((c) => Boolean(c.sanshi)));
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
+
+  const classification = useMemo(
+    () => classifyConsultationQuestion(input.question ?? ''),
+    [input.question]
+  );
+
+  const sanshiRequest = useMemo(() => {
+    const [by, bm, bd] = birthDate.split('-').map(Number);
+    const [ty, tm, td] = targetDate.split('-').map(Number);
+    return {
+      taiyiBase: input,
+      category,
+      question: input.question,
+      subjectBirth:
+        useSubjectBirth && by && bm && bd
+          ? { year: by, month: bm, day: bd, hour: birthHour, minute: 0, gender: input.gender }
+          : undefined,
+      consultationTime: {
+        year: input.year,
+        month: input.month,
+        day: input.day,
+        hour: input.hour,
+        minute: input.minute,
+      },
+      targetTime:
+        useSeparateTarget && ty && tm && td
+          ? { year: ty, month: tm, day: td, hour: targetHour, minute: 0 }
+          : undefined,
+      qimenOptions: {
+        calendarMode: qimenCalendarMode,
+        boardType: qimenBoardType,
+      },
+    };
+  }, [input, category, qimenCalendarMode, qimenBoardType, useSubjectBirth, birthDate, birthHour, useSeparateTarget, targetDate, targetHour]);
+
+  const result = useMemo(() => analyzeSanshiV2(sanshiRequest), [sanshiRequest]);
+  const directionRows = useMemo(() => buildSanshiDirectionComparison(result), [result]);
+  const timingRows = useMemo(
+    () => (showTimingScan ? scanSanshiTimingWindow(sanshiRequest, 7) : []),
+    [showTimingScan, sanshiRequest]
+  );
+
+  const handleSaveSanshi = () => {
+    const next = saveConsultation({
+      title: input.question?.trim() || `${result.weights.label} 삼식 통합 상담`,
+      summary: result.synthesis,
+      input,
+      sanshi: {
+        category: result.weights.label,
+        compositeScore: result.compositeScore,
+        overallVerdict: result.overallVerdict,
+        taiyiVerdict: result.taiyi.assessment.verdict,
+        qimenVerdict: result.qimen.assessment.verdict,
+        yukimVerdict: result.yukim.assessment.verdict,
+      },
+    });
+    setSavedList(next.filter((c) => Boolean(c.sanshi)));
+    setSaveNotice('삼식 통합 상담 결과를 이력에 저장했습니다.');
+    setTimeout(() => setSaveNotice(null), 3000);
+  };
+
+  const handleOutcomeChange = (id: string, outcome: string) => {
+    const next = updateConsultationOutcome(id, outcome);
+    setSavedList(next.filter((c) => Boolean(c.sanshi)));
+  };
+
+  const handleExportCsv = () => {
+    const csv = exportConsultationsCsv(loadConsultations());
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sanshi-consultations-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const taiyiChart = result.taiyi.chart;
+  const qimen = result.qimen;
+  const yukim = result.yukim;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -279,52 +391,282 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
             삼식(三式) 통합 의사결정 분석 · 천시(太乙) × 지리(奇門) × 인사(六壬)
           </span>
           <span className="badge badge-neutral">
-            {result.taiyi.calendar.yearPillar.hanja}年 {result.taiyi.calendar.monthPillar.hanja}月 {result.taiyi.calendar.dayPillar.hanja}日 {result.taiyi.calendar.hourPillar.hanja}時
+            {taiyiChart.calendar.yearPillar.hanja}年 {taiyiChart.calendar.monthPillar.hanja}月 {taiyiChart.calendar.dayPillar.hanja}日 {taiyiChart.calendar.hourPillar.hanja}時
           </span>
+        </div>
+
+        {/* 상담 분야, 기문 옵션 및 3시간축 입력 컨트롤 */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px',
+            marginBottom: '16px',
+            padding: '12px',
+            background: '#f8fafc',
+            borderRadius: '8px',
+            border: '1px solid #e2e8f0',
+          }}
+        >
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
+            <div>
+              <label className="form-label">상담 분야 (가중치 기준)</label>
+              <select
+                className="form-select"
+                value={category}
+                onChange={(e) => setCategory(e.target.value as ConsultationCategory)}
+              >
+                {Object.entries(SANSHI_CATEGORY_WEIGHTS).map(([key, item]) => (
+                  <option key={key} value={key}>
+                    {item.label} (태{Math.round(item.taiyi * 100)}·기{Math.round(item.qimen * 100)}·육{Math.round(item.yukim * 100)})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="form-label">기문 역법</label>
+              <select
+                className="form-select"
+                value={qimenCalendarMode}
+                onChange={(e) => setQimenCalendarMode(e.target.value as QimenCalendarMode)}
+              >
+                <option value="civil">민간력 (명징투파 류씨)</option>
+                <option value="jinjeon">진전력 (眞傳曆)</option>
+              </select>
+            </div>
+            <div>
+              <label className="form-label">기문 반법</label>
+              <select
+                className="form-select"
+                value={qimenBoardType}
+                onChange={(e) => setQimenBoardType(e.target.value as BoardType)}
+              >
+                <option value="iphyang">입향반 (立向盤)</option>
+                <option value="jwasan">좌산반 (坐山盤)</option>
+              </select>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <div style={{ fontSize: '0.75rem', color: '#64748b' }}>통합 지수 ({result.weights.label})</div>
+              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
+                {result.compositeScore}점 · <span style={{ color: '#9e2a2b' }}>{result.overallVerdict}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* 3시간축 입력 (출생일시 · 점사일시 · 분석대상일시) */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center', fontSize: '0.82rem', paddingTop: '6px', borderTop: '1px dashed #cbd5e1' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+              <input type="checkbox" checked={useSubjectBirth} onChange={(e) => setUseSubjectBirth(e.target.checked)} />
+              <span>출생일시 반영 (인도명법·육임 변체문)</span>
+            </label>
+            {useSubjectBirth && (
+              <span style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                <input type="date" className="form-input" style={{ width: 'auto' }} value={birthDate} onChange={(e) => setBirthDate(e.target.value)} />
+                <input type="number" min={0} max={23} className="form-input" style={{ width: '70px' }} value={birthHour} onChange={(e) => setBirthHour(Number(e.target.value))} />시
+              </span>
+            )}
+
+            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+              <input type="checkbox" checked={useSeparateTarget} onChange={(e) => setUseSeparateTarget(e.target.checked)} />
+              <span>분석대상일시 별도 지정 (태을·기문 택일)</span>
+            </label>
+            {useSeparateTarget && (
+              <span style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                <input type="date" className="form-input" style={{ width: 'auto' }} value={targetDate} onChange={(e) => setTargetDate(e.target.value)} />
+                <input type="number" min={0} max={23} className="form-input" style={{ width: '70px' }} value={targetHour} onChange={(e) => setTargetHour(Number(e.target.value))} />시
+              </span>
+            )}
+          </div>
+
+          {result.subjectDestinySummary && (
+            <div style={{ fontSize: '0.8rem', color: '#475569', background: '#ffffff', padding: '6px 10px', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+              <strong>선천 인도명법:</strong> {result.subjectDestinySummary}
+            </div>
+          )}
+
+          {classification.detectedKeywords.length > 0 && classification.recommendedCategory !== category && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '0.8rem', background: '#eff6ff', border: '1px solid #bfdbfe', padding: '6px 10px', borderRadius: '6px' }}>
+              <span>
+                <Sparkles size={13} style={{ verticalAlign: '-2px', marginRight: '4px', color: '#2563eb' }} />
+                질문 키워드({classification.detectedKeywords.join(', ')}) 기반 추천 분야: <strong>{SANSHI_CATEGORY_WEIGHTS[classification.recommendedCategory].label}</strong>
+                {classification.secondaryElements.length > 0 ? ` (연관: ${classification.secondaryElements.join(', ')})` : ''}
+              </span>
+              <button
+                type="button"
+                className="btn-secondary"
+                style={{ padding: '2px 8px', fontSize: '0.76rem' }}
+                onClick={() => setCategory(classification.recommendedCategory)}
+              >
+                추천 분야 적용
+              </button>
+            </div>
+          )}
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px', marginBottom: '16px' }}>
           {/* 1. 태을수 */}
           <div style={{ background: '#fffaf9', border: '1px solid #fecaca', borderRadius: '10px', padding: '14px' }}>
-            <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#9e2a2b', marginBottom: '4px' }}>제1층 · 천시(天時) · 거시환경</div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#9e2a2b' }}>제1층 · 천시(天時) · 거시환경</span>
+              <span className="badge badge-neutral">{result.taiyi.assessment.verdict} ({result.taiyi.assessment.score}점)</span>
+            </div>
             <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--font-serif)' }}>태을수 (太乙數)</h4>
             <div style={{ fontSize: '0.84rem', lineHeight: 1.6 }}>
-              <div><strong>국수:</strong> {result.taiyi.dun === 'yang' ? '양둔' : '음둔'} {result.taiyi.bureau}국 · 태을 {result.taiyi.taiyiPalace}궁</div>
-              <div><strong>주객:</strong> 주산 {result.taiyi.counts.hostCount}({result.taiyi.counts.hostHarmony}) vs 객산 {result.taiyi.counts.guestCount}({result.taiyi.counts.guestHarmony})</div>
-              <div><strong>직문:</strong> {result.taiyi.gates.directGateName}({result.taiyi.gates.directGateNature})</div>
+              <div><strong>국수:</strong> {taiyiChart.dun === 'yang' ? '양둔' : '음둔'} {taiyiChart.bureau}국 · 태을 {taiyiChart.taiyiPalace}궁</div>
+              <div><strong>주객:</strong> 주산 {taiyiChart.counts.hostCount}({taiyiChart.counts.hostHarmony}) vs 객산 {taiyiChart.counts.guestCount}({taiyiChart.counts.guestHarmony})</div>
+              <div><strong>직문:</strong> {taiyiChart.gates.directGateName}({taiyiChart.gates.directGateNature})</div>
             </div>
           </div>
 
-          {/* 2. 기문둔갑 */}
+          {/* 2. 기문명리 (실제 qimen-app 엔진 연결) */}
           <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '14px' }}>
-            <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#1d4ed8', marginBottom: '4px' }}>제2층 · 지리(地利) · 행동전략</div>
-            <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--font-serif)' }}>기문둔갑 (奇門遁甲)</h4>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#1d4ed8' }}>제2층 · 지리(地利) · 명징투파 실포국</span>
+              <span className="badge badge-neutral">{qimen.assessment.verdict} ({qimen.assessment.score}점)</span>
+            </div>
+            <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--font-serif)' }}>기문명리 (奇門遁甲)</h4>
             <div style={{ fontSize: '0.84rem', lineHeight: 1.6 }}>
-              <div><strong>국수:</strong> {result.qimen.dun} {result.qimen.bureau}국</div>
-              <div><strong>직사문:</strong> {result.qimen.zhifuGate}</div>
-              <div><strong>전략 요지:</strong> {result.qimen.strategyFocus}</div>
+              <div><strong>국수:</strong> {qimen.board.dun} {qimen.board.guksu}국 ({qimen.optionsUsed.boardType === 'iphyang' ? '입향' : '좌산'} · 순수 {qimen.board.leaderGanzhi})</div>
+              <div><strong>최길방위:</strong> {qimen.bestDirection.directionKo}({qimen.bestDirection.trigram}{qimen.bestDirection.palace}궁 · {qimen.bestDirection.grade} {qimen.bestDirection.score}점)</div>
+              <div><strong>최흉방위:</strong> {qimen.worstDirection.directionKo}({qimen.worstDirection.trigram}{qimen.worstDirection.palace}궁 · {qimen.worstDirection.grade} {qimen.worstDirection.score}점)</div>
+              <div><strong>시진:</strong> {qimen.hourTiming.badges.map((b) => b.label).join(', ') || '특이사항 없음'}</div>
             </div>
           </div>
 
-          {/* 3. 육임신과 */}
+          {/* 3. 육임신과 (실제 yukim-shingwa-app 엔진 연결) */}
           <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '10px', padding: '14px' }}>
-            <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#15803d', marginBottom: '4px' }}>제3층 · 인사(人事) · 사건전개</div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#15803d' }}>제3층 · 인사(人事) · 육임 실포국</span>
+              <span className="badge badge-neutral">{yukim.assessment.verdict} ({yukim.assessment.score}점)</span>
+            </div>
             <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--font-serif)' }}>육임신과 (六壬神課)</h4>
             <div style={{ fontSize: '0.84rem', lineHeight: 1.6 }}>
-              <div><strong>일진:</strong> {result.liuren.dayGanzhi}일</div>
-              <div><strong>월장:</strong> {result.liuren.monthGeneral}</div>
-              <div><strong>관계 분석:</strong> {result.liuren.relationSummary}</div>
+              <div><strong>일진·월장:</strong> {yukim.dayGanzhi}일 · 월장 {yukim.monthGeneral} ({yukim.plotResult?.meta.isDaytime ? '주간' : '야간'})</div>
+              <div><strong>과체:</strong> {yukim.lessonName}{yukim.subType ? ` (${yukim.subType})` : ''}</div>
+              <div>
+                <strong>삼전:</strong>{' '}
+                {yukim.plotResult?.transmissions.map((t) => `${t.branch}(${t.general}/${t.sixRelative})`).join(' → ')}
+              </div>
+              <div><strong>귀계문:</strong> {yukim.plotResult?.interpretation.l1VsMaljeon.primary} · 공망 {yukim.plotResult?.meta.gongmangBranches.join('·')}</div>
             </div>
           </div>
         </div>
 
-        <div style={{ background: '#faf7f0', borderLeft: '4px solid #b45309', padding: '12px 14px', borderRadius: '0 8px 8px 0', fontSize: '0.86rem', lineHeight: 1.6 }}>
-          <div style={{ fontWeight: 700, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <ShieldCheck size={15} color="#b45309" /> 삼식 통합 판단 요약
+        {(result.conflicts.hasConflict || result.conflicts.vetoFlags.length > 0 || result.conflicts.calendarWarnings.length > 0) && (
+          <div style={{ background: '#fff7ed', border: '1px solid #fed7aa', borderRadius: '8px', padding: '12px 14px', marginBottom: '12px', fontSize: '0.84rem' }}>
+            <div style={{ fontWeight: 700, color: '#c2410c', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <AlertTriangle size={15} /> 상충·위험 경보 및 역법 점검
+            </div>
+            <ul style={{ margin: 0, paddingLeft: '18px', lineHeight: 1.6 }}>
+              {result.conflicts.reasons.map((r, idx) => <li key={`r-${idx}`}>{r}</li>)}
+              {result.conflicts.vetoFlags.map((v, idx) => <li key={`v-${idx}`}>{v}</li>)}
+              {result.conflicts.calendarWarnings.map((w, idx) => <li key={`c-${idx}`}>{w}</li>)}
+            </ul>
           </div>
-          {result.synthesis}
+        )}
+
+        <div style={{ background: '#faf7f0', borderLeft: '4px solid #b45309', padding: '12px 14px', borderRadius: '0 8px 8px 0', fontSize: '0.86rem', lineHeight: 1.6, marginBottom: '16px' }}>
+          <div style={{ fontWeight: 700, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <ShieldCheck size={15} color="#b45309" /> 삼식 통합 판단 요약 · {result.combination.code} ({result.combination.title})
+          </div>
+          <div>{result.combination.guidance}</div>
+          <div style={{ marginTop: '4px', color: '#475569', fontSize: '0.82rem' }}>{result.synthesis}</div>
+          <div style={{ marginTop: '2px', color: '#78350f', fontSize: '0.82rem' }}>{result.conflicts.recommendation}</div>
         </div>
+
+        {/* 영역별 비교 매트릭스 */}
+        <div style={{ marginBottom: '16px' }}>
+          <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>영역별 삼식(三式) 비교 매트릭스</div>
+          <DomainComparisonMatrix rows={result.domainMatrix} />
+        </div>
+
+        {/* 저장/내보내기 및 상세 명반 토글 */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between', marginBottom: showDetailCharts ? '14px' : 0 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+            <button type="button" className="btn-primary" onClick={() => setShowReportModal(true)}>
+              <FileText size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+              종합 감명서 (PDF)
+            </button>
+            <button type="button" className="btn-secondary" onClick={handleSaveSanshi}>
+              <BookmarkPlus size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+              삼식 상담 저장
+            </button>
+            <button type="button" className="btn-secondary" onClick={handleExportCsv}>
+              <Download size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+              연구용 CSV 내보내기
+            </button>
+            {saveNotice && <span style={{ fontSize: '0.8rem', color: '#15803d', fontWeight: 600 }}>{saveNotice}</span>}
+          </div>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <button type="button" className="btn-secondary" onClick={() => setShowTimingScan((prev) => !prev)}>
+              <CalendarClock size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+              {showTimingScan ? '7일 응기 스캔 닫기' : '향후 7일 응기·택일 스캔'}
+            </button>
+            <button type="button" className="btn-secondary" onClick={() => setShowDetailCharts((prev) => !prev)}>
+              <Eye size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+              {showDetailCharts ? '상세 명반 접기' : '상세 명반 펼치기'}
+            </button>
+          </div>
+        </div>
+
+        {showTimingScan && (
+          <div style={{ marginBottom: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
+            <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>향후 7일 삼식(三式) 응기·택일 비교</div>
+            <SanshiTimingScannerTable days={timingRows} />
+          </div>
+        )}
+
+        {showDetailCharts && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>삼식 통합 8방위 비교 (기문 · 육임 · 태을)</div>
+              <SanshiDirectionTable rows={directionRows} />
+            </div>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>기문명리 9궁 명반</div>
+              <QimenNinePalaceGrid qimen={qimen} />
+            </div>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>육임신과 사과·삼전 상세</div>
+              <YukimLessonAndTransmissions yukim={yukim} />
+            </div>
+          </div>
+        )}
+
+        {savedList.length > 0 && (
+          <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
+            <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>저장된 삼식 상담 · 사후 실제 결과 기록</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {savedList.slice(0, 5).map((item) => (
+                <div key={item.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', padding: '8px 10px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '0.82rem' }}>
+                  <div>
+                    <strong>{item.title}</strong> ({item.savedAt}) · {item.sanshi?.compositeScore}점 ({item.sanshi?.overallVerdict})
+                  </div>
+                  <select
+                    className="form-select"
+                    style={{ width: 'auto', fontSize: '0.8rem' }}
+                    value={item.sanshi?.actualOutcome ?? ''}
+                    onChange={(e) => handleOutcomeChange(item.id, e.target.value)}
+                  >
+                    <option value="">실제 결과 미기록</option>
+                    <option value="성사·유리">성사·유리</option>
+                    <option value="부분 성사·보류">부분 성사·보류</option>
+                    <option value="무산·불리">무산·불리</option>
+                  </select>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
+
+      {showReportModal && (
+        <SanshiReportModal
+          analysis={result}
+          question={input.question}
+          onClose={() => setShowReportModal(false)}
+        />
+      )}
     </div>
   );
 };

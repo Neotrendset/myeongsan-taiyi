@@ -1,6 +1,6 @@
 import type { TaiyiChartResult, TaiyiInput } from '../types/taiyi';
-import { calculateTaiyiChart } from './index';
-import { mod1 } from './math';
+import { analyzeSanshiV2 } from './sanshi/integration';
+import type { SanshiIntegratedAnalysis } from './sanshi/types';
 
 export type FourLayerPurpose = 'national' | 'annual_biz' | 'monthly_biz' | 'negotiation' | 'timing';
 
@@ -43,49 +43,49 @@ export interface SanshiIntegratedResult {
     relationSummary: string;
   };
   synthesis: string;
+  v2: SanshiIntegratedAnalysis;
 }
 
-const QIMEN_GATES = ['휴문(休)', '생문(生)', '상문(傷)', '두문(杜)', '경문(景)', '사문(死)', '경문(驚)', '개문(開)'];
-const LIUREN_GENERALS = ['登明(亥)', '河魁(戌)', '從魁(酉)', '傳送(申)', '小吉(未)', '勝光(午)', '太乙(巳)', '天罡(辰)', '太衝(卯)', '功曹(寅)', '大吉(丑)', '神后(子)'];
-
 export function analyzeSanshiIntegration(input: TaiyiInput): SanshiIntegratedResult {
-  const taiyi = calculateTaiyiChart(input);
-  const cal = taiyi.calendar;
+  const v2 = analyzeSanshiV2({
+    taiyiBase: input,
+    category: 'business_start',
+    question: input.question,
+    consultationTime: {
+      year: input.year,
+      month: input.month,
+      day: input.day,
+      hour: input.hour,
+      minute: input.minute,
+    },
+  });
 
-  // 기문둔갑(地利) 시가둔갑 기본 요약 (동지~하지 양둔, 하지~동지 음둔, 1~9국)
-  const qimenDun: '양둔' | '음둔' = cal.isYangSolarHalf ? '양둔' : '음둔';
-  const qimenBureau = mod1(cal.dayPillar.index60 + cal.hourPillar.index60 + 1, 9);
-  const qimenGate = QIMEN_GATES[mod1(cal.hourPillar.index60 + qimenBureau, 8) - 1];
-
-  // 육임신과(人事) 월장·일진 기본 요약
-  const monthIdx = cal.monthPillar.index60 % 12;
-  const monthGeneral = LIUREN_GENERALS[monthIdx];
+  const taiyi = v2.taiyi.chart;
+  const qimenBoard = v2.qimen.board;
+  const bestDir = v2.qimen.bestDirection;
+  const jikbuPalace = Object.values(qimenBoard.palaces).find((p) => p.spirit === '直符');
+  const zhifuGate = jikbuPalace?.gate ?? `${bestDir.directionKo}(${bestDir.trigram}${bestDir.palace}궁)`;
 
   const strategyFocus =
-    taiyi.counts.advantage === 'host'
-      ? `태을수 주산(${taiyi.counts.hostCount}) 우세 흐름에 맞춰 ${qimenGate} 방위로 적극적 행동 전략 수립 가능`
-      : `태을수 객산(${taiyi.counts.guestCount}) 또는 대치 국면이므로 ${qimenGate} 기준 우회·내실 전략 권장`;
+    `${qimenBoard.dun} ${qimenBoard.guksu}국 실제 포국 기준, 최길방은 ${bestDir.directionKo}(${bestDir.trigram}${bestDir.palace}궁 · ${bestDir.grade} ${bestDir.score}점)입니다.` +
+    (bestDir.humanAffairDesc ? ` ${bestDir.humanAffairDesc}` : '');
 
-  const relationSummary = `${cal.dayPillar.hanja}일 · 월장 ${monthGeneral} 기준, 계약·협상 상대방의 의도와 사건 전개 과정을 점검하는 인사(人事) 층위`;
-
-  const synthesis =
-    `[천시·태을수] ${taiyi.dun === 'yang' ? '양둔' : '음둔'} ${taiyi.bureau}국(태을 ${taiyi.taiyiPalace}궁, ${taiyi.counts.hostCount} vs ${taiyi.counts.guestCount}) → ` +
-    `[지리·기문둔갑] ${qimenDun} ${qimenBureau}국(${qimenGate}) → ` +
-    `[인사·육임신과] ${cal.dayPillar.hanja}일(월장 ${monthGeneral}). 거시 환경과 행동 타이밍을 분리해 점검하십시오.`;
+  const relationSummary = v2.yukim.assessment.summary;
 
   return {
     taiyi,
     qimen: {
-      dun: qimenDun,
-      bureau: qimenBureau,
-      zhifuGate: qimenGate,
+      dun: qimenBoard.dun,
+      bureau: qimenBoard.guksu,
+      zhifuGate,
       strategyFocus,
     },
     liuren: {
-      dayGanzhi: cal.dayPillar.hanja,
-      monthGeneral,
+      dayGanzhi: v2.yukim.dayGanzhi,
+      monthGeneral: v2.yukim.monthGeneral,
       relationSummary,
     },
-    synthesis,
+    synthesis: v2.synthesis,
+    v2,
   };
 }

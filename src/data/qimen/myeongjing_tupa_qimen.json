@@ -1,0 +1,1575 @@
+{
+  "meta": {
+    "system_name": "명징투파 기문둔갑 (明澄透派 奇門遁甲)",
+    "version": "1.0.0",
+    "description": "입향반(공격·외부·동적) 및 좌산반(수비·실내·정적) 포국, 류씨기문 보정 국수 산출, 14길격, 행군삼기법, 자평·육임 연계용 룰베이스 데이터",
+    "plotting_sequence": [
+      {
+        "step": 1,
+        "layer": "earth_plate",
+        "name": "지반 포국",
+        "desc": "국수 궁에 戊를 넣고 양순음역으로 삼기육의 배치"
+      },
+      {
+        "step": 2,
+        "layer": "heaven_plate",
+        "name": "천반 포국",
+        "desc": "지반의 부두천간을 해당천간 위치로 회전 배치"
+      },
+      {
+        "step": 3,
+        "layer": "hidden_jia",
+        "name": "둔갑법",
+        "desc": "천·지반의 부두천간을 甲으로 둔갑"
+      },
+      {
+        "step": 4,
+        "layer": "eight_spirits",
+        "name": "직부팔신 포국",
+        "desc": "해당천간 궁에 직부(直符)를 놓고 양순음역 배치"
+      },
+      {
+        "step": 5,
+        "layer": "nine_stars",
+        "name": "천봉구성 포국",
+        "desc": "부두천간 궁의 정위구성을 해당천간 궁에 놓고 회전 배치"
+      },
+      {
+        "step": 6,
+        "layer": "eight_gates",
+        "name": "직사팔문 포국",
+        "desc": "부두천간 궁의 정위팔문을 부두간지→해당간지 경과수만큼 양순음역 이동한 궁에 놓고 회전 배치"
+      },
+      {
+        "step": 7,
+        "layer": "purple_white_stars",
+        "name": "자백구성(구궁수) 포국",
+        "desc": "산출된 구궁수를 중궁(5)에 넣고 낙서 순포"
+      }
+    ],
+    "directional_usage_sequence": [
+      {
+        "step": 1,
+        "action": "select_pattern_by_purpose",
+        "desc": "목적사에 맞는 천간(甲~癸) 및 14길격 선정"
+      },
+      {
+        "step": 2,
+        "action": "plot_and_locate_auspicious_pattern",
+        "desc": "포국 후 길격 성립 방위 탐색"
+      },
+      {
+        "step": 3,
+        "action": "act_in_auspicious_direction_and_time",
+        "desc": "길시·길방에 맞춰 출행, 수행, 술법, 공사, 풍수비법 실행"
+      }
+    ]
+  },
+  "constants": {
+    "luoshu_palaces": {
+      "1": {
+        "number": 1,
+        "trigram": "坎",
+        "hangul": "감궁",
+        "direction": "북",
+        "element": "수",
+        "home_star": "天蓬",
+        "home_gate": "休門",
+        "grid_pos": [
+          2,
+          1
+        ]
+      },
+      "2": {
+        "number": 2,
+        "trigram": "坤",
+        "hangul": "곤궁",
+        "direction": "남서",
+        "element": "토",
+        "home_star": "天芮",
+        "home_gate": "死門",
+        "grid_pos": [
+          0,
+          2
+        ]
+      },
+      "3": {
+        "number": 3,
+        "trigram": "震",
+        "hangul": "진궁",
+        "direction": "동",
+        "element": "목",
+        "home_star": "天沖",
+        "home_gate": "傷門",
+        "grid_pos": [
+          1,
+          0
+        ]
+      },
+      "4": {
+        "number": 4,
+        "trigram": "巽",
+        "hangul": "손궁",
+        "direction": "남동",
+        "element": "목",
+        "home_star": "天輔",
+        "home_gate": "杜門",
+        "grid_pos": [
+          0,
+          0
+        ]
+      },
+      "5": {
+        "number": 5,
+        "trigram": "中",
+        "hangul": "중궁",
+        "direction": "중앙",
+        "element": "토",
+        "home_star": "天禽",
+        "home_gate": null,
+        "grid_pos": [
+          1,
+          1
+        ]
+      },
+      "6": {
+        "number": 6,
+        "trigram": "乾",
+        "hangul": "건궁",
+        "direction": "북서",
+        "element": "금",
+        "home_star": "天心",
+        "home_gate": "開門",
+        "grid_pos": [
+          2,
+          2
+        ]
+      },
+      "7": {
+        "number": 7,
+        "trigram": "兌",
+        "hangul": "태궁",
+        "direction": "서",
+        "element": "금",
+        "home_star": "天柱",
+        "home_gate": "驚門",
+        "grid_pos": [
+          1,
+          2
+        ]
+      },
+      "8": {
+        "number": 8,
+        "trigram": "艮",
+        "hangul": "간궁",
+        "direction": "북동",
+        "element": "토",
+        "home_star": "天任",
+        "home_gate": "生門",
+        "grid_pos": [
+          2,
+          0
+        ]
+      },
+      "9": {
+        "number": 9,
+        "trigram": "離",
+        "hangul": "리궁",
+        "direction": "남",
+        "element": "화",
+        "home_star": "天英",
+        "home_gate": "景門",
+        "grid_pos": [
+          0,
+          1
+        ]
+      }
+    },
+    "samgi_yukeui_sequence": [
+      "戊",
+      "己",
+      "庚",
+      "辛",
+      "壬",
+      "癸",
+      "丁",
+      "丙",
+      "乙"
+    ],
+    "six_jia_leaders": {
+      "甲子": {
+        "hidden_stem": "戊",
+        "start_index": 0
+      },
+      "甲戌": {
+        "hidden_stem": "己",
+        "start_index": 10
+      },
+      "甲申": {
+        "hidden_stem": "庚",
+        "start_index": 20
+      },
+      "甲午": {
+        "hidden_stem": "辛",
+        "start_index": 30
+      },
+      "甲辰": {
+        "hidden_stem": "壬",
+        "start_index": 40
+      },
+      "甲寅": {
+        "hidden_stem": "癸",
+        "start_index": 50
+      }
+    },
+    "clockwise_ring": [
+      1,
+      8,
+      3,
+      4,
+      9,
+      2,
+      7,
+      6
+    ],
+    "counter_clockwise_ring": [
+      1,
+      6,
+      7,
+      2,
+      9,
+      4,
+      3,
+      8
+    ],
+    "eight_spirits": {
+      "sequence": [
+        "直符",
+        "騰蛇",
+        "太陰",
+        "六合",
+        "勾陳",
+        "朱雀",
+        "九地",
+        "九天"
+      ],
+      "short_hanja": [
+        "符",
+        "蛇",
+        "陰",
+        "合",
+        "句",
+        "朱",
+        "地",
+        "天"
+      ],
+      "strength_ranking": [
+        "符",
+        "天",
+        "地",
+        "陰",
+        "合",
+        "朱",
+        "蛇",
+        "句"
+      ]
+    },
+    "nine_stars": {
+      "by_home_palace": {
+        "1": {
+          "hanja": "天蓬",
+          "short": "蓬",
+          "hangul": "천봉"
+        },
+        "2": {
+          "hanja": "天芮",
+          "short": "芮",
+          "hangul": "천예"
+        },
+        "3": {
+          "hanja": "天沖",
+          "short": "沖",
+          "hangul": "천충"
+        },
+        "4": {
+          "hanja": "天輔",
+          "short": "輔",
+          "hangul": "천보"
+        },
+        "5": {
+          "hanja": "天禽",
+          "short": "禽",
+          "hangul": "천금"
+        },
+        "6": {
+          "hanja": "天心",
+          "short": "心",
+          "hangul": "천심"
+        },
+        "7": {
+          "hanja": "天柱",
+          "short": "柱",
+          "hangul": "천주"
+        },
+        "8": {
+          "hanja": "天任",
+          "short": "任",
+          "hangul": "천임"
+        },
+        "9": {
+          "hanja": "天英",
+          "short": "英",
+          "hangul": "천영"
+        }
+      },
+      "clockwise_ring_stars": [
+        "天蓬",
+        "天任",
+        "天沖",
+        "天輔",
+        "天英",
+        "天芮",
+        "天柱",
+        "天心"
+      ],
+      "tupa_clockwise_ring_stars": [
+        "天輔",
+        "天芮",
+        "天心",
+        "天柱",
+        "天沖",
+        "天禽",
+        "天蓬",
+        "天英"
+      ]
+    },
+    "eight_gates": {
+      "by_home_palace": {
+        "1": {
+          "hanja": "休門",
+          "short": "休",
+          "hangul": "휴문"
+        },
+        "2": {
+          "hanja": "死門",
+          "short": "死",
+          "hangul": "사문"
+        },
+        "3": {
+          "hanja": "傷門",
+          "short": "傷",
+          "hangul": "상문"
+        },
+        "4": {
+          "hanja": "杜門",
+          "short": "杜",
+          "hangul": "두문"
+        },
+        "6": {
+          "hanja": "開門",
+          "short": "開",
+          "hangul": "개문"
+        },
+        "7": {
+          "hanja": "驚門",
+          "short": "驚",
+          "hangul": "경문"
+        },
+        "8": {
+          "hanja": "生門",
+          "short": "生",
+          "hangul": "생문"
+        },
+        "9": {
+          "hanja": "景門",
+          "short": "景",
+          "hangul": "경문"
+        }
+      },
+      "clockwise_ring_gates": [
+        "休門",
+        "生門",
+        "傷門",
+        "杜門",
+        "景門",
+        "死門",
+        "驚門",
+        "開門"
+      ],
+      "auspicious_gates": [
+        "開門",
+        "休門",
+        "生門"
+      ],
+      "strength_ranking": [
+        "生",
+        "開",
+        "休",
+        "景",
+        "驚",
+        "傷",
+        "杜",
+        "死"
+      ]
+    }
+  },
+  "chart_types_and_cycles": {
+    "iphyang": {
+      "name": "입향반 (立向盤)",
+      "nature": "공격, 움직이는 물체, 외부로 나가는 일, 개운발복",
+      "calendar_system": "동지 근처 甲子 기준 시작",
+      "cycle_spans": {
+        "year_chart": "1년",
+        "month_chart": "10개월",
+        "day_chart": "1일",
+        "hour_chart": "10시진"
+      }
+    },
+    "jwasan": {
+      "name": "좌산반 (坐山盤)",
+      "nature": "수비, 무거운 물체, 실내에서 행하는 일, 액운제거",
+      "calendar_system": {
+        "hour_chart": "류씨기문 국수와 동일",
+        "day_chart": "류씨기문 보정법 사용"
+      },
+      "cycle_spans": {
+        "year_chart": "20년",
+        "month_chart": "60개월",
+        "day_chart": "20일",
+        "hour_chart": "60시진"
+      }
+    }
+  },
+  "guksu_calculation": {
+    "solar_terms_guksu_table": {
+      "양둔": {
+        "동지": [
+          1,
+          7,
+          4
+        ],
+        "소한": [
+          2,
+          8,
+          5
+        ],
+        "대한": [
+          3,
+          9,
+          6
+        ],
+        "입춘": [
+          8,
+          5,
+          2
+        ],
+        "우수": [
+          9,
+          6,
+          3
+        ],
+        "경칩": [
+          1,
+          7,
+          4
+        ],
+        "춘분": [
+          3,
+          9,
+          6
+        ],
+        "청명": [
+          4,
+          1,
+          7
+        ],
+        "곡우": [
+          5,
+          2,
+          8
+        ],
+        "입하": [
+          4,
+          1,
+          7
+        ],
+        "소만": [
+          5,
+          2,
+          8
+        ],
+        "망종": [
+          6,
+          3,
+          9
+        ]
+      },
+      "음둔": {
+        "하지": [
+          9,
+          3,
+          6
+        ],
+        "소서": [
+          8,
+          2,
+          5
+        ],
+        "대서": [
+          7,
+          1,
+          4
+        ],
+        "입추": [
+          2,
+          5,
+          8
+        ],
+        "처서": [
+          1,
+          4,
+          7
+        ],
+        "백로": [
+          9,
+          3,
+          6
+        ],
+        "추분": [
+          7,
+          1,
+          4
+        ],
+        "한로": [
+          6,
+          9,
+          3
+        ],
+        "상강": [
+          5,
+          8,
+          2
+        ],
+        "입동": [
+          6,
+          9,
+          3
+        ],
+        "소설": [
+          5,
+          8,
+          2
+        ],
+        "대설": [
+          4,
+          7,
+          1
+        ]
+      }
+    },
+    "ryu_qimen_correction_method": {
+      "description": "류씨기문 보정법(좌산 일반 및 절기 국수 산출용). 연도 십의 자리수의 홀짝 및 일의 자리수(1~0)로 기준 동지일을 산출한 뒤, 동지로부터의 누적 일수를 15로 나눈 몫(0~23)과 나머지(0~14)로 국수와 삼원(상·중·하원)을 결정한다.",
+      "winter_solstice_day_in_december": {
+        "odd_decade_tens": {
+          "1": 25,
+          "2": 20,
+          "3": 29,
+          "4": 24,
+          "5": 19,
+          "6": 29,
+          "7": 23,
+          "8": 18,
+          "9": 28,
+          "0": 15
+        },
+        "even_decade_tens": {
+          "1": 17,
+          "2": 27,
+          "3": 22,
+          "4": 17,
+          "5": 26,
+          "6": 21,
+          "7": 16,
+          "8": 26,
+          "9": 20,
+          "0": 23
+        }
+      },
+      "cumulative_month_days": {
+        "common_year": [
+          31,
+          59,
+          90,
+          120,
+          151,
+          181,
+          212,
+          243,
+          273,
+          304,
+          334,
+          365
+        ],
+        "leap_year": [
+          31,
+          60,
+          91,
+          121,
+          152,
+          182,
+          213,
+          244,
+          274,
+          305,
+          335,
+          366
+        ]
+      },
+      "quotient_to_upper_guksu": {
+        "yang_dun": {
+          "0": 1,
+          "1": 2,
+          "2": 3,
+          "3": 8,
+          "4": 9,
+          "5": 1,
+          "6": 3,
+          "7": 4,
+          "8": 5,
+          "9": 4,
+          "10": 5,
+          "11": 6
+        },
+        "yin_dun": {
+          "12": 9,
+          "13": 8,
+          "14": 7,
+          "15": 2,
+          "16": 1,
+          "17": 9,
+          "18": 7,
+          "19": 6,
+          "20": 5,
+          "21": 6,
+          "22": 5,
+          "23": 4
+        }
+      },
+      "yuan_determination": {
+        "formula": "yuan_index = (days_since_winter_solstice % 15) // 5",
+        "mapping": {
+          "0": "상원",
+          "1": "중원",
+          "2": "하원"
+        }
+      },
+      "yuan_guksu_adjustment": {
+        "yang_dun": {
+          "상원": "upper_guk",
+          "중원": "((upper_guk + 6 - 1) % 9) + 1",
+          "하원": "((upper_guk + 12 - 1) % 9) + 1"
+        },
+        "yin_dun": {
+          "상원": "upper_guk",
+          "중원": "((upper_guk - 6 - 1) % 9 + 9) % 9 + 1",
+          "하원": "((upper_guk - 12 - 1) % 9 + 9) % 9 + 1"
+        }
+      },
+      "jwasan_day_chart_note": "좌산 일반(日盤)의 경우 몫(quotient)에서 도출된 상원 국수(예: 몫 3 -> 8국) 대신, 절기 순서(몫+1번째 절기) 또는 해당 절기의 고유 상원국(예: 입춘 상원 3국)을 적용함."
+    }
+  },
+  "plotting_algorithms": {
+    "center_palace_handling": {
+      "mnemonic": "양곤음간 (陽坤陰艮)",
+      "target_palace_for_stem_and_gate": {
+        "yang_dun": 2,
+        "yin_dun": 8
+      },
+      "spirits_entry_rule": "해당 절기(음양둔)에 따라 기궁(곤궁/간궁)을 통해 외곽 8궁으로 나간다"
+    },
+    "step_1_earth_plate": {
+      "description": "국수 궁(guksu)에 戊(index 0)를 놓고, 양둔은 낙서 순행(+1), 음둔은 역행(-1)하며 삼기육의[戊,己,庚,辛,壬,癸,丁,丙,乙]를 배치",
+      "formula_yang": "palace(stem_idx) = ((guksu - 1 + stem_idx) % 9) + 1",
+      "formula_yin": "palace(stem_idx) = ((guksu - 1 - stem_idx) % 9 + 9) % 9 + 1"
+    },
+    "step_2_and_3_heaven_plate_and_dungap": {
+      "description": "해당 간지의 순수(부두천간)가 위치한 지반 궁(기궁 처리: 5궁이면 양곤2/음간8)을 기준점으로 삼아, 해당천간(甲일 경우 부두천간과 동일)이 위치한 지반 궁으로 지반의 외곽 8궁 천간 배열을 회전 이동시킨다. 천반과 지반의 부두천간은 甲으로 둔갑한다."
+    },
+    "step_4_eight_spirits": {
+      "description": "해당천간 궁(기궁 적용)에 직부(直符)를 놓고, 양둔은 시계방향[1,8,3,4,9,2,7,6], 음둔은 반시계방향[1,6,7,2,9,4,3,8]으로 팔신 순포"
+    },
+    "step_5_nine_stars": {
+      "description": "부두천간 원래 지반 궁의 정위구성(직부성)을 해당천간 궁에 놓고 시계방향 순환 배열 ['天蓬', '天芮', '天心', '天柱', '天沖', '天禽', '天英', '天輔'] 순서대로 배치 (중궁 5는 天任 잔류)"
+    },
+    "step_6_eight_gates": {
+      "description": "부두천간 원래 지반 궁의 정위팔문(직사문, 5궁이면 양곤死門/음간生門)을 부두천간 궁에서 시작하여 부두간지→해당간지 경과 일수(시수)만큼 낙서 구궁(1~9) 양순음역 이동한 궁(기궁 적용)에 놓고, 팔문을 시계방향 순포"
+    },
+    "step_7_purple_white_stars": {
+      "description": "산출된 구궁수(1~9)를 중궁(5)에 놓고 낙서 구궁 순행(+1) 배치"
+    }
+  },
+  "ten_stems_purposes": {
+    "stems": [
+      {
+        "stem": "甲",
+        "title": "甲尊",
+        "primary_purpose": "직업 (求官)",
+        "recommended_patterns": [
+          "청룡반수"
+        ],
+        "secondary_purposes": [
+          "求安",
+          "求財",
+          "求智",
+          "求信",
+          "求道",
+          "求勝"
+        ]
+      },
+      {
+        "stem": "乙",
+        "title": "乙奇",
+        "primary_purpose": "안정 (求安)",
+        "recommended_patterns": [
+          "을기득사",
+          "을기승전",
+          "지둔",
+          "용둔",
+          "호둔",
+          "풍둔",
+          "운둔"
+        ],
+        "secondary_purposes": [
+          "求官",
+          "求財",
+          "求智",
+          "求信",
+          "求情",
+          "求勝"
+        ]
+      },
+      {
+        "stem": "丙",
+        "title": "丙奇",
+        "primary_purpose": "재물 (求財)",
+        "recommended_patterns": [
+          "비조질혈",
+          "병기득사",
+          "병기승전",
+          "천둔",
+          "신둔"
+        ],
+        "secondary_purposes": [
+          "求官",
+          "求安",
+          "求智",
+          "求信",
+          "求情",
+          "求壽",
+          "求勝"
+        ]
+      },
+      {
+        "stem": "丁",
+        "title": "丁奇",
+        "primary_purpose": "지혜 (求智)",
+        "recommended_patterns": [
+          "옥녀수문",
+          "정기득사",
+          "정기승전",
+          "인둔",
+          "귀둔"
+        ],
+        "secondary_purposes": [
+          "求官",
+          "求安",
+          "求財",
+          "求信",
+          "求情",
+          "求壽",
+          "求道"
+        ]
+      },
+      {
+        "stem": "戊",
+        "title": "戊儀",
+        "primary_purpose": "신용 (求信)",
+        "recommended_patterns": [
+          "청룡반수",
+          "비조질혈",
+          "천둔",
+          "신둔"
+        ],
+        "secondary_purposes": [
+          "求官",
+          "求安",
+          "求財",
+          "求智",
+          "求情",
+          "求壽",
+          "求道",
+          "求勝"
+        ]
+      },
+      {
+        "stem": "己",
+        "title": "己儀",
+        "primary_purpose": "애정 (求情)",
+        "recommended_patterns": [
+          "인둔",
+          "지둔",
+          "귀둔",
+          "용둔",
+          "호둔",
+          "풍둔",
+          "운둔"
+        ],
+        "secondary_purposes": [
+          "求安",
+          "求財",
+          "求智",
+          "求信",
+          "求壽",
+          "求道",
+          "求勝"
+        ]
+      },
+      {
+        "stem": "庚",
+        "title": "庚儀",
+        "primary_purpose": "수명 (求壽)",
+        "recommended_patterns": [
+          "전격",
+          "형격"
+        ],
+        "secondary_purposes": [
+          "求財",
+          "求智",
+          "求信",
+          "求情",
+          "求道",
+          "求勝"
+        ]
+      },
+      {
+        "stem": "辛",
+        "title": "辛儀",
+        "primary_purpose": "수도 (求道)",
+        "recommended_patterns": [
+          "백호창광"
+        ],
+        "secondary_purposes": [
+          "求官",
+          "求智",
+          "求信",
+          "求情",
+          "求壽",
+          "求勝"
+        ]
+      },
+      {
+        "stem": "壬",
+        "title": "壬儀",
+        "primary_purpose": "승리 (求勝)",
+        "recommended_patterns": [
+          "지망"
+        ],
+        "secondary_purposes": [
+          "求官",
+          "求安",
+          "求財",
+          "求信",
+          "求情",
+          "求壽",
+          "求道"
+        ]
+      },
+      {
+        "stem": "癸",
+        "title": "癸儀",
+        "primary_purpose": "은둔 (求秘)",
+        "recommended_patterns": [
+          "천라"
+        ],
+        "secondary_purposes": [
+          "難用"
+        ]
+      }
+    ],
+    "luck_enhancement_secrets": [
+      {
+        "stem": "甲尊",
+        "domain": "수요(壽夭)",
+        "spirit": "直符",
+        "gate": "景門",
+        "pattern": null
+      },
+      {
+        "stem": "乙奇",
+        "domain": "귀천(貴賤)",
+        "spirit": "九地",
+        "gate": "開門",
+        "pattern": "지둔"
+      },
+      {
+        "stem": "丙奇",
+        "domain": "빈부(貧富)",
+        "spirit": "九天",
+        "gate": "生門",
+        "pattern": "신둔"
+      },
+      {
+        "stem": "丁奇",
+        "domain": "혜둔(慧鈍)",
+        "spirit": "太陰",
+        "gate": "休門",
+        "pattern": "인둔"
+      },
+      {
+        "stem": "戊己",
+        "domain": "길흉(吉凶)",
+        "spirit": "六合",
+        "gate": "吉門",
+        "pattern": null
+      }
+    ]
+  },
+  "fourteen_auspicious_patterns": [
+    {
+      "id": 1,
+      "name": "청룡반수",
+      "conditions": {
+        "heaven_stem": "甲",
+        "earth_stem": "丙"
+      }
+    },
+    {
+      "id": 2,
+      "name": "비조질혈",
+      "conditions": {
+        "heaven_stem": "丙",
+        "earth_stem": "甲"
+      }
+    },
+    {
+      "id": 3,
+      "name": "옥녀수문",
+      "conditions": {
+        "heaven_stem": "丁",
+        "gate": "직사팔문"
+      }
+    },
+    {
+      "id": 4,
+      "name": "삼기득사",
+      "sub_patterns": [
+        {
+          "name": "을기득사",
+          "conditions": {
+            "heaven_stem": "乙",
+            "earth_stem": "己"
+          }
+        },
+        {
+          "name": "병기득사",
+          "conditions": {
+            "heaven_stem": "丙",
+            "earth_stem": "戊"
+          }
+        },
+        {
+          "name": "정기득사",
+          "conditions": {
+            "heaven_stem": "丁",
+            "earth_stem": "壬"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "삼기승전",
+      "note": "다른 길격과 함께 사용",
+      "sub_patterns": [
+        {
+          "name": "을기승전",
+          "conditions": {
+            "heaven_stem": "乙",
+            "palace": 3
+          }
+        },
+        {
+          "name": "병기승전",
+          "conditions": {
+            "heaven_stem": "丙",
+            "palace": 9
+          }
+        },
+        {
+          "name": "정기승전",
+          "conditions": {
+            "heaven_stem": "丁",
+            "palace": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "천둔",
+      "conditions": {
+        "heaven_stem": "丙",
+        "earth_stem": "戊",
+        "gate": "生門"
+      }
+    },
+    {
+      "id": 7,
+      "name": "지둔",
+      "conditions": {
+        "heaven_stem": "乙",
+        "earth_stem": "己",
+        "gate": "開門"
+      }
+    },
+    {
+      "id": 8,
+      "name": "인둔",
+      "conditions": {
+        "heaven_stem": "丁",
+        "gate": "休門",
+        "spirit": "太陰"
+      }
+    },
+    {
+      "id": 9,
+      "name": "귀둔",
+      "conditions": {
+        "heaven_stem": "丁",
+        "gate": "開門",
+        "spirit": "九地"
+      }
+    },
+    {
+      "id": 10,
+      "name": "신둔",
+      "conditions": {
+        "heaven_stem": "丙",
+        "gate": "生門",
+        "spirit": "九天"
+      }
+    },
+    {
+      "id": 11,
+      "name": "용둔",
+      "conditions": {
+        "heaven_stem": "乙",
+        "gate": "開門",
+        "palace": 6
+      }
+    },
+    {
+      "id": 12,
+      "name": "호둔",
+      "conditions": {
+        "heaven_stem": "乙",
+        "gate": "生門",
+        "palace": 8
+      }
+    },
+    {
+      "id": 13,
+      "name": "풍둔",
+      "conditions": {
+        "heaven_stem": "乙",
+        "gate_in": [
+          "開門",
+          "休門",
+          "生門"
+        ],
+        "palace": 4
+      }
+    },
+    {
+      "id": 14,
+      "name": "운둔",
+      "conditions": {
+        "heaven_stem": "乙",
+        "gate_in": [
+          "開門",
+          "休門",
+          "生門"
+        ],
+        "palace": 2
+      }
+    }
+  ],
+  "military_three_wonders_method": {
+    "name": "행군삼기법 (行軍三奇法)",
+    "rules": {
+      "attacker_chart": "입향반",
+      "defender_chart": "좌산반",
+      "chart_level": "투쟁이 있는 달의 월반(月盤)",
+      "evaluated_elements": [
+        "지반 천간",
+        "팔문",
+        "팔신"
+      ],
+      "victory_condition": "3개 항목 중 2개 이상 우세 시 승리"
+    },
+    "evaluation_criteria": {
+      "1_earth_stem": {
+        "method": "오행 생극설 비교",
+        "win": "상대 지반 천간을 剋(극), 泄(생출), 生(생입)하는 경우",
+        "lose": "상대 지반 천간에게 剋, 泄, 生을 받는 경우"
+      },
+      "2_eight_gates": {
+        "method": "팔문 강약 서열 비교",
+        "hierarchy": [
+          "生門",
+          "開門",
+          "休門",
+          "景門",
+          "驚門",
+          "傷門",
+          "杜門",
+          "死門"
+        ]
+      },
+      "3_eight_spirits": {
+        "method": "팔신 강약 서열 비교",
+        "hierarchy": [
+          "直符",
+          "九天",
+          "九地",
+          "太陰",
+          "六合",
+          "朱雀",
+          "騰蛇",
+          "勾陳"
+        ]
+      }
+    }
+  },
+  "iphyang_application_templates": {
+    "시험": {
+      "heaven_stem_priority": [
+        [
+          "丁"
+        ],
+        [
+          "戊"
+        ],
+        [
+          "丙"
+        ]
+      ],
+      "star_priority": [
+        [
+          "天英"
+        ],
+        [
+          "天沖",
+          "天輔",
+          "天心"
+        ],
+        [
+          "天蓬",
+          "天芮",
+          "天柱",
+          "天任"
+        ]
+      ],
+      "gate_priority": [
+        [
+          "休門"
+        ],
+        [
+          "生門"
+        ],
+        [
+          "景門"
+        ]
+      ],
+      "palace_priority": [
+        [
+          3
+        ]
+      ],
+      "spirit_priority": [
+        [
+          "朱雀"
+        ],
+        [
+          "太陰"
+        ],
+        [
+          "九天"
+        ]
+      ]
+    },
+    "구혼": {
+      "heaven_stem_priority": [
+        [
+          "戊",
+          "己"
+        ],
+        [
+          "甲(男)",
+          "乙(女)"
+        ]
+      ],
+      "star_priority": [
+        [
+          "天蓬"
+        ],
+        [
+          "天輔",
+          "天心",
+          "天任",
+          "天英"
+        ]
+      ],
+      "gate_priority": [
+        [
+          "開門"
+        ],
+        [
+          "休門",
+          "生門",
+          "景門"
+        ]
+      ],
+      "palace_priority": [
+        [
+          7
+        ],
+        [
+          1,
+          6,
+          8,
+          9
+        ]
+      ],
+      "spirit_priority": [
+        [
+          "六合"
+        ],
+        [
+          "九天(男)",
+          "九地(女)"
+        ]
+      ]
+    },
+    "혼담": {
+      "heaven_stem_priority_male": [
+        [
+          "丙"
+        ],
+        [
+          "甲"
+        ],
+        [
+          "戊"
+        ]
+      ],
+      "heaven_stem_priority_female": [
+        [
+          "乙"
+        ],
+        [
+          "丁"
+        ],
+        [
+          "己"
+        ]
+      ],
+      "star_priority": [
+        [
+          "天芮"
+        ],
+        [
+          "天蓬",
+          "天沖",
+          "天輔",
+          "天心",
+          "天柱",
+          "天任",
+          "天英"
+        ]
+      ],
+      "gate_priority": [
+        [
+          "生門"
+        ],
+        [
+          "休門"
+        ],
+        [
+          "景門",
+          "開門"
+        ]
+      ],
+      "palace_priority": [
+        [
+          1,
+          2,
+          6,
+          8,
+          9
+        ]
+      ],
+      "spirit_priority_male": [
+        [
+          "六合"
+        ],
+        [
+          "九天"
+        ],
+        [
+          "直符",
+          "太陰",
+          "九地"
+        ]
+      ],
+      "spirit_priority_female": [
+        [
+          "六合"
+        ],
+        [
+          "九地"
+        ],
+        [
+          "直符",
+          "太陰",
+          "九天"
+        ]
+      ]
+    },
+    "교역": {
+      "heaven_stem_priority": [
+        [
+          "丙"
+        ],
+        [
+          "丁"
+        ],
+        [
+          "戊"
+        ]
+      ],
+      "forbidden_stars": [
+        "天禽"
+      ],
+      "gate_priority": [
+        [
+          "生門"
+        ],
+        [
+          "開門"
+        ],
+        [
+          "景門"
+        ]
+      ],
+      "palace_rule": "자백구성 오황살(5)과 암검살 방위 제외",
+      "spirit_priority": [
+        [
+          "九天"
+        ],
+        [
+          "六合"
+        ],
+        [
+          "直符"
+        ],
+        [
+          "太陰",
+          "九地"
+        ]
+      ]
+    },
+    "송사": {
+      "heaven_stem_priority": [
+        [
+          "丁"
+        ],
+        [
+          "丙"
+        ],
+        [
+          "壬"
+        ]
+      ],
+      "star_priority": [
+        [
+          "天心",
+          "天英"
+        ],
+        [
+          "天沖",
+          "天輔",
+          "天任"
+        ],
+        [
+          "天蓬",
+          "天芮"
+        ]
+      ],
+      "gate_priority": [
+        [
+          "景門"
+        ],
+        [
+          "生門"
+        ],
+        [
+          "開門"
+        ]
+      ],
+      "palace_priority": [
+        [
+          9
+        ],
+        [
+          1,
+          6,
+          8
+        ]
+      ]
+    }
+  },
+  "precautions_and_timing": {
+    "precautions": [
+      "택일·택시하여 길한 날과 시간을 사용할 것",
+      "비 오는 날은 사용하지 않을 것",
+      "자백구성 오대흉방(오황살, 암검살, 세파/월파/일파 등)을 피할 것",
+      "출행 시 거주지 태극장을 벗어날 것",
+      "임신 목적에는 生門과 開門만 사용할 것"
+    ],
+    "taegeuk_jojak_eunggi": {
+      "年": {
+        "taegeuk": "1運(20년)",
+        "jojak": "1世~1運",
+        "eunggi": "3世~3運"
+      },
+      "月": {
+        "taegeuk": "1世",
+        "jojak": "1年~1世",
+        "eunggi": "3年~3世"
+      },
+      "日": {
+        "taegeuk": "1年",
+        "jojak": "1月~1年",
+        "eunggi": "3月~3年"
+      },
+      "時": {
+        "taegeuk": "1月",
+        "jojak": "1日~1月",
+        "eunggi": "3日~3月"
+      }
+    }
+  },
+  "school_extensions": {
+    "japyeong_dungap": {
+      "name": "명징투파 자평둔갑",
+      "heaven_plate": "목적사 (십간상의)",
+      "earth_plate": "에너지 (자평명리 희신)",
+      "day_chart_role": "대운으로 작용",
+      "hour_chart_role": "년운으로 작용"
+    },
+    "yukim_dungap": {
+      "name": "명징투파 육임둔갑",
+      "dungan_role": "질문의 류신(類神)",
+      "usage": [
+        "둔간을 지반으로 삼아 방위술 사용",
+        "육임 둔간으로 자미두수 십간사화(十干四化)를 회전시켜 해석"
+      ]
+    }
+  },
+  "worked_example_verification": {
+    "case": "2018년 2월 4일 丁卯 (좌산 일반)",
+    "year": 2018,
+    "target_ganzhi": "丁卯",
+    "leader_ganzhi": "甲子",
+    "leader_stem": "戊",
+    "dun": "양둔",
+    "guksu": 3,
+    "yuan": "상원",
+    "purple_white_center": 1,
+    "board_by_palace": {
+      "4": {
+        "earth": "己",
+        "heaven": "癸",
+        "spirit": "九天",
+        "star": "天柱",
+        "gate": "驚門",
+        "purple_white": 9
+      },
+      "9": {
+        "earth": "丁",
+        "heaven": "戊(甲)",
+        "spirit": "直符",
+        "star": "天沖",
+        "gate": "開門",
+        "purple_white": 5
+      },
+      "2": {
+        "earth": "乙",
+        "heaven": "己",
+        "spirit": "騰蛇",
+        "star": "天禽",
+        "gate": "休門",
+        "purple_white": 7
+      },
+      "3": {
+        "earth": "戊(甲)",
+        "heaven": "丙",
+        "spirit": "九地",
+        "star": "天心",
+        "gate": "死門",
+        "purple_white": 8
+      },
+      "5": {
+        "earth": "庚",
+        "heaven": "庚",
+        "spirit": null,
+        "star": "天任",
+        "gate": null,
+        "purple_white": 1
+      },
+      "7": {
+        "earth": "壬",
+        "heaven": "丁",
+        "spirit": "太陰",
+        "star": "天蓬",
+        "gate": "生門",
+        "purple_white": 3
+      },
+      "8": {
+        "earth": "癸",
+        "heaven": "辛",
+        "spirit": "朱雀",
+        "star": "天芮",
+        "gate": "景門",
+        "purple_white": 4
+      },
+      "1": {
+        "earth": "丙",
+        "heaven": "壬",
+        "spirit": "勾陳",
+        "star": "天輔",
+        "gate": "杜門",
+        "purple_white": 6
+      },
+      "6": {
+        "earth": "辛",
+        "heaven": "乙",
+        "spirit": "六合",
+        "star": "天英",
+        "gate": "傷門",
+        "purple_white": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,1015 @@
+{
+  "meta": {
+    "system_name": "금함옥경 기문둔갑 (金函玉鏡 奇門遁甲)",
+    "version": "1.0.0",
+    "description": "출행(出行) 및 택일·택방용 금함옥경 기문둔갑 포국·길방·길시 산출 엔진용 룰베이스 데이터",
+    "workflow_steps": [
+      {
+        "step": 1,
+        "action": "determine_dun",
+        "desc": "동지/하지 기준 가장 가까운 甲己子午卯酉(상원)를 기준으로 양둔/음둔 판별"
+      },
+      {
+        "step": 2,
+        "action": "plot_taeeul_nine_stars",
+        "desc": "태을구성(太乙九星) 포국"
+      },
+      {
+        "step": 3,
+        "action": "plot_geumham_eight_gates",
+        "desc": "금함팔문(金函八門) 포국"
+      },
+      {
+        "step": 4,
+        "action": "find_auspicious_directions",
+        "desc": "길성(태을·청룡·태음·천을)과 삼길문(개·휴·생)이 중첩되는 길방 도출 및 의례박제화·주객 분석"
+      },
+      {
+        "step": 5,
+        "action": "find_auspicious_hours",
+        "desc": "황흑도법 길시 추출 후 오불우시 및 절로공망 제외"
+      },
+      {
+        "step": 6,
+        "action": "execute_departure",
+        "desc": "최종 선정된 길시·길방으로 출행"
+      }
+    ]
+  },
+  "constants": {
+    "heavenly_stems": [
+      {
+        "index": 0,
+        "hanja": "甲",
+        "hangul": "갑",
+        "polarity": "양",
+        "element": "목"
+      },
+      {
+        "index": 1,
+        "hanja": "乙",
+        "hangul": "을",
+        "polarity": "음",
+        "element": "목"
+      },
+      {
+        "index": 2,
+        "hanja": "丙",
+        "hangul": "병",
+        "polarity": "양",
+        "element": "화"
+      },
+      {
+        "index": 3,
+        "hanja": "丁",
+        "hangul": "정",
+        "polarity": "음",
+        "element": "화"
+      },
+      {
+        "index": 4,
+        "hanja": "戊",
+        "hangul": "무",
+        "polarity": "양",
+        "element": "토"
+      },
+      {
+        "index": 5,
+        "hanja": "己",
+        "hangul": "기",
+        "polarity": "음",
+        "element": "토"
+      },
+      {
+        "index": 6,
+        "hanja": "庚",
+        "hangul": "경",
+        "polarity": "양",
+        "element": "금"
+      },
+      {
+        "index": 7,
+        "hanja": "辛",
+        "hangul": "신",
+        "polarity": "음",
+        "element": "금"
+      },
+      {
+        "index": 8,
+        "hanja": "壬",
+        "hangul": "임",
+        "polarity": "양",
+        "element": "수"
+      },
+      {
+        "index": 9,
+        "hanja": "癸",
+        "hangul": "계",
+        "polarity": "음",
+        "element": "수"
+      }
+    ],
+    "earthly_branches": [
+      {
+        "index": 0,
+        "hanja": "子",
+        "hangul": "자",
+        "polarity": "양",
+        "element": "수"
+      },
+      {
+        "index": 1,
+        "hanja": "丑",
+        "hangul": "축",
+        "polarity": "음",
+        "element": "토"
+      },
+      {
+        "index": 2,
+        "hanja": "寅",
+        "hangul": "인",
+        "polarity": "양",
+        "element": "목"
+      },
+      {
+        "index": 3,
+        "hanja": "卯",
+        "hangul": "묘",
+        "polarity": "음",
+        "element": "목"
+      },
+      {
+        "index": 4,
+        "hanja": "辰",
+        "hangul": "진",
+        "polarity": "양",
+        "element": "토"
+      },
+      {
+        "index": 5,
+        "hanja": "巳",
+        "hangul": "사",
+        "polarity": "음",
+        "element": "화"
+      },
+      {
+        "index": 6,
+        "hanja": "午",
+        "hangul": "오",
+        "polarity": "양",
+        "element": "화"
+      },
+      {
+        "index": 7,
+        "hanja": "未",
+        "hangul": "미",
+        "polarity": "음",
+        "element": "토"
+      },
+      {
+        "index": 8,
+        "hanja": "申",
+        "hangul": "신",
+        "polarity": "양",
+        "element": "금"
+      },
+      {
+        "index": 9,
+        "hanja": "酉",
+        "hangul": "유",
+        "polarity": "음",
+        "element": "금"
+      },
+      {
+        "index": 10,
+        "hanja": "戌",
+        "hangul": "술",
+        "polarity": "양",
+        "element": "토"
+      },
+      {
+        "index": 11,
+        "hanja": "亥",
+        "hangul": "해",
+        "polarity": "음",
+        "element": "수"
+      }
+    ],
+    "luoshu_palaces": {
+      "1": {
+        "number": 1,
+        "trigram": "坎",
+        "hangul": "감궁",
+        "direction": "북",
+        "element": "수",
+        "grid_pos": [
+          2,
+          1
+        ]
+      },
+      "2": {
+        "number": 2,
+        "trigram": "坤",
+        "hangul": "곤궁",
+        "direction": "남서",
+        "element": "토",
+        "grid_pos": [
+          0,
+          2
+        ]
+      },
+      "3": {
+        "number": 3,
+        "trigram": "震",
+        "hangul": "진궁",
+        "direction": "동",
+        "element": "목",
+        "grid_pos": [
+          1,
+          0
+        ]
+      },
+      "4": {
+        "number": 4,
+        "trigram": "巽",
+        "hangul": "손궁",
+        "direction": "남동",
+        "element": "목",
+        "grid_pos": [
+          0,
+          0
+        ]
+      },
+      "5": {
+        "number": 5,
+        "trigram": "中",
+        "hangul": "중궁",
+        "direction": "중앙",
+        "element": "토",
+        "grid_pos": [
+          1,
+          1
+        ]
+      },
+      "6": {
+        "number": 6,
+        "trigram": "乾",
+        "hangul": "건궁",
+        "direction": "북서",
+        "element": "금",
+        "grid_pos": [
+          2,
+          2
+        ]
+      },
+      "7": {
+        "number": 7,
+        "trigram": "兌",
+        "hangul": "태궁",
+        "direction": "서",
+        "element": "금",
+        "grid_pos": [
+          1,
+          2
+        ]
+      },
+      "8": {
+        "number": 8,
+        "trigram": "艮",
+        "hangul": "간궁",
+        "direction": "북동",
+        "element": "토",
+        "grid_pos": [
+          2,
+          0
+        ]
+      },
+      "9": {
+        "number": 9,
+        "trigram": "離",
+        "hangul": "리궁",
+        "direction": "남",
+        "element": "화",
+        "grid_pos": [
+          0,
+          1
+        ]
+      }
+    },
+    "luoshu_sequence_all": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "luoshu_sequence_outer": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9
+    ],
+    "clockwise_palace_sequence": [
+      1,
+      8,
+      3,
+      4,
+      9,
+      2,
+      7,
+      6
+    ],
+    "counter_clockwise_palace_sequence": [
+      1,
+      6,
+      7,
+      2,
+      9,
+      4,
+      3,
+      8
+    ],
+    "five_elements_relations": {
+      "목": {
+        "generates": "화",
+        "controls": "토",
+        "generated_by": "수",
+        "controlled_by": "금"
+      },
+      "화": {
+        "generates": "토",
+        "controls": "금",
+        "generated_by": "목",
+        "controlled_by": "수"
+      },
+      "토": {
+        "generates": "금",
+        "controls": "수",
+        "generated_by": "화",
+        "controlled_by": "목"
+      },
+      "금": {
+        "generates": "수",
+        "controls": "목",
+        "generated_by": "토",
+        "controlled_by": "화"
+      },
+      "수": {
+        "generates": "목",
+        "controls": "화",
+        "generated_by": "금",
+        "controlled_by": "토"
+      }
+    }
+  },
+  "dun_determination": {
+    "rule_description": "절기(동지·하지)에서 가장 가까운 상원일(甲子, 己卯, 甲午, 己酉)을 기점으로 양둔/음둔 구분",
+    "anchor_ganzhi": [
+      "甲子",
+      "己卯",
+      "甲午",
+      "己酉"
+    ],
+    "yang_dun": {
+      "name": "양둔 (陽遁)",
+      "season_anchor": "동지 (Winter Solstice)",
+      "condition": "동지 전후 가장 가까운 甲子·己卯·甲午·己酉일부터 하지 기준 상원일 전날까지"
+    },
+    "yin_dun": {
+      "name": "음둔 (陰遁)",
+      "season_anchor": "하지 (Summer Solstice)",
+      "condition": "하지 전후 가장 가까운 甲子·己卯·甲午·己酉일부터 동지 기준 상원일 전날까지"
+    }
+  },
+  "taeeul_nine_stars": {
+    "stars": [
+      {
+        "order": 1,
+        "hanja": "太乙",
+        "hangul": "태을",
+        "home_palace": 1,
+        "element": "수",
+        "is_auspicious": true,
+        "meaning": "결정하는 일, 혼인, 투자 등 만사대길"
+      },
+      {
+        "order": 2,
+        "hanja": "攝提",
+        "hangul": "섭제",
+        "home_palace": 2,
+        "element": "토",
+        "is_auspicious": false,
+        "meaning": "흉성 (불용)"
+      },
+      {
+        "order": 3,
+        "hanja": "軒轅",
+        "hangul": "헌원",
+        "home_palace": 3,
+        "element": "목",
+        "is_auspicious": false,
+        "meaning": "흉성 (불용)"
+      },
+      {
+        "order": 4,
+        "hanja": "招搖",
+        "hangul": "초요",
+        "home_palace": 4,
+        "element": "목",
+        "is_auspicious": false,
+        "meaning": "흉성 (불용)"
+      },
+      {
+        "order": 5,
+        "hanja": "天符",
+        "hangul": "천부",
+        "home_palace": 5,
+        "element": "토",
+        "is_auspicious": false,
+        "meaning": "중궁성 (불용)"
+      },
+      {
+        "order": 6,
+        "hanja": "靑龍",
+        "hangul": "청룡",
+        "home_palace": 6,
+        "element": "금",
+        "is_auspicious": true,
+        "meaning": "매매, 소득, 투자, 인기, 재물, 만사대길"
+      },
+      {
+        "order": 7,
+        "hanja": "咸池",
+        "hangul": "함지",
+        "home_palace": 7,
+        "element": "금",
+        "is_auspicious": false,
+        "meaning": "흉성 (불용)"
+      },
+      {
+        "order": 8,
+        "hanja": "太陰",
+        "hangul": "태음",
+        "home_palace": 8,
+        "element": "토",
+        "is_auspicious": true,
+        "meaning": "숨은 조력자, 만사에 이익, 인기, 대길"
+      },
+      {
+        "order": 9,
+        "hanja": "天乙",
+        "hangul": "천을",
+        "home_palace": 9,
+        "element": "화",
+        "is_auspicious": true,
+        "meaning": "만사가 여의고 평안, 재물과 입신출세"
+      }
+    ],
+    "auspicious_stars": [
+      "太乙",
+      "靑龍",
+      "太陰",
+      "天乙"
+    ],
+    "algorithm": {
+      "mnemonic": "양간음곤 (陽艮陰坤)",
+      "start_palace": {
+        "yang_dun": 8,
+        "yin_dun": 2
+      },
+      "step_1_find_taeeul_palace": {
+        "description": "甲子일(sexagenary_index=0)을 시작궁에 두고, 해당 일진의 60갑자 인덱스(0~59)만큼 낙서 구궁(1~9, 중궁 포함)을 양둔은 순행(+1), 음둔은 역행(-1)하여 이동한 궁을 찾는다.",
+        "formula_yang": "taeeul_palace = ((8 - 1 + day_ganzhi_index) % 9) + 1",
+        "formula_yin": "taeeul_palace = ((2 - 1 - day_ganzhi_index) % 9 + 9) % 9 + 1"
+      },
+      "step_2_distribute_stars": {
+        "description": "도출된 taeeul_palace에 order=1(太乙)을 배치하고, 나머지 8성(order 2~9)을 낙서 구궁 순서대로 양둔은 순행(+1), 음둔은 역행(-1) 배치한다.",
+        "formula_yang": "palace_of_star(order) = ((taeeul_palace - 1 + (order - 1)) % 9) + 1",
+        "formula_yin": "palace_of_star(order) = ((taeeul_palace - 1 - (order - 1)) % 9 + 9) % 9 + 1"
+      }
+    }
+  },
+  "geumham_eight_gates": {
+    "gates": [
+      {
+        "order": 1,
+        "hanja": "休門",
+        "hangul": "휴문",
+        "home_palace": 1,
+        "element": "수",
+        "is_auspicious": true,
+        "meaning": "그간의 하던 일이 마무리되고 완성됨"
+      },
+      {
+        "order": 2,
+        "hanja": "生門",
+        "hangul": "생문",
+        "home_palace": 8,
+        "element": "토",
+        "is_auspicious": true,
+        "meaning": "새로 시작됨, 새로운 일을 추구함"
+      },
+      {
+        "order": 3,
+        "hanja": "傷門",
+        "hangul": "상문",
+        "home_palace": 3,
+        "element": "목",
+        "is_auspicious": false,
+        "meaning": "흉문 (불용)"
+      },
+      {
+        "order": 4,
+        "hanja": "杜門",
+        "hangul": "두문",
+        "home_palace": 4,
+        "element": "목",
+        "is_auspicious": false,
+        "meaning": "흉문 (불용)"
+      },
+      {
+        "order": 5,
+        "hanja": "景門",
+        "hangul": "경문",
+        "home_palace": 9,
+        "element": "화",
+        "is_auspicious": false,
+        "meaning": "중평/흉문 (삼길문 외 불용)"
+      },
+      {
+        "order": 6,
+        "hanja": "死門",
+        "hangul": "사문",
+        "home_palace": 2,
+        "element": "토",
+        "is_auspicious": false,
+        "meaning": "흉문 (불용)"
+      },
+      {
+        "order": 7,
+        "hanja": "驚門",
+        "hangul": "경문",
+        "home_palace": 7,
+        "element": "금",
+        "is_auspicious": false,
+        "meaning": "흉문 (불용)"
+      },
+      {
+        "order": 8,
+        "hanja": "開門",
+        "hangul": "개문",
+        "home_palace": 6,
+        "element": "금",
+        "is_auspicious": true,
+        "meaning": "그간의 장해물이 사라지고 문제 해결"
+      }
+    ],
+    "auspicious_gates": [
+      "開門",
+      "休門",
+      "生門"
+    ],
+    "algorithm": {
+      "mnemonic": "양감음리 (陽坎陰離)",
+      "start_palace": {
+        "yang_dun": 1,
+        "yin_dun": 9
+      },
+      "step_1_find_hyumun_palace": {
+        "description": "중궁(5)을 제외한 8궁[1,2,3,4,6,7,8,9]을 사용하며, 한 궁에 3일씩 머문다(palace_steps = day_ganzhi_index // 3). 양둔은 감궁(1)에서 낙서 외곽순 순행, 음둔은 리궁(9)에서 낙서 외곽순 역행하여 休門이 들어갈 궁을 찾는다.",
+        "outer_palaces": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "days_per_palace": 3,
+        "formula_yang": "hyumun_palace = outer_palaces[(0 + (day_ganzhi_index // 3)) % 8]",
+        "formula_yin": "hyumun_palace = outer_palaces[(7 - (day_ganzhi_index // 3)) % 8]"
+      },
+      "step_2_distribute_gates": {
+        "description": "hyumun_palace에 休門(order=1)을 배치한 뒤, 일진(日辰)의 음양에 따라 양일(양간·양지)은 시계방향[1,8,3,4,9,2,7,6]으로 순포하고, 음일(음간·음지)은 반시계방향[1,6,7,2,9,4,3,8]으로 역포한다.",
+        "day_polarity_rule": "stem_index % 2 == 0 (양일) vs stem_index % 2 == 1 (음일)",
+        "clockwise_ring": [
+          1,
+          8,
+          3,
+          4,
+          9,
+          2,
+          7,
+          6
+        ],
+        "counter_clockwise_ring": [
+          1,
+          6,
+          7,
+          2,
+          9,
+          4,
+          3,
+          8
+        ],
+        "formula_yang_day": "palace_of_gate(order) = clockwise_ring[(clockwise_ring.index(hyumun_palace) + (order - 1)) % 8]",
+        "formula_yin_day": "palace_of_gate(order) = counter_clockwise_ring[(counter_clockwise_ring.index(hyumun_palace) + (order - 1)) % 8]"
+      }
+    }
+  },
+  "auspicious_hour_rules": {
+    "step_1_hwangheukdo": {
+      "name": "황흑도법 (黃黑道法)",
+      "description": "일지(日支)를 기준으로 시지(時支)의 길흉을 판별. 황도(黃道)는 吉, 흑도(黑道)는 凶.",
+      "by_day_branch": {
+        "子": {
+          "auspicious_hours": [
+            "申",
+            "酉",
+            "子",
+            "丑",
+            "卯",
+            "午"
+          ],
+          "inauspicious_hours": [
+            "戌",
+            "亥",
+            "寅",
+            "辰",
+            "巳",
+            "未"
+          ]
+        },
+        "午": {
+          "auspicious_hours": [
+            "申",
+            "酉",
+            "子",
+            "丑",
+            "卯",
+            "午"
+          ],
+          "inauspicious_hours": [
+            "戌",
+            "亥",
+            "寅",
+            "辰",
+            "巳",
+            "未"
+          ]
+        },
+        "丑": {
+          "auspicious_hours": [
+            "戌",
+            "亥",
+            "寅",
+            "卯",
+            "巳",
+            "申"
+          ],
+          "inauspicious_hours": [
+            "子",
+            "丑",
+            "辰",
+            "午",
+            "未",
+            "酉"
+          ]
+        },
+        "未": {
+          "auspicious_hours": [
+            "戌",
+            "亥",
+            "寅",
+            "卯",
+            "巳",
+            "申"
+          ],
+          "inauspicious_hours": [
+            "子",
+            "丑",
+            "辰",
+            "午",
+            "未",
+            "酉"
+          ]
+        },
+        "寅": {
+          "auspicious_hours": [
+            "子",
+            "丑",
+            "辰",
+            "巳",
+            "未",
+            "戌"
+          ],
+          "inauspicious_hours": [
+            "寅",
+            "卯",
+            "午",
+            "申",
+            "酉",
+            "亥"
+          ]
+        },
+        "申": {
+          "auspicious_hours": [
+            "子",
+            "丑",
+            "辰",
+            "巳",
+            "未",
+            "戌"
+          ],
+          "inauspicious_hours": [
+            "寅",
+            "卯",
+            "午",
+            "申",
+            "酉",
+            "亥"
+          ]
+        },
+        "卯": {
+          "auspicious_hours": [
+            "寅",
+            "卯",
+            "午",
+            "未",
+            "酉",
+            "子"
+          ],
+          "inauspicious_hours": [
+            "辰",
+            "巳",
+            "申",
+            "戌",
+            "亥",
+            "丑"
+          ]
+        },
+        "酉": {
+          "auspicious_hours": [
+            "寅",
+            "卯",
+            "午",
+            "未",
+            "酉",
+            "子"
+          ],
+          "inauspicious_hours": [
+            "辰",
+            "巳",
+            "申",
+            "戌",
+            "亥",
+            "丑"
+          ]
+        },
+        "辰": {
+          "auspicious_hours": [
+            "辰",
+            "巳",
+            "申",
+            "酉",
+            "亥",
+            "寅"
+          ],
+          "inauspicious_hours": [
+            "午",
+            "未",
+            "戌",
+            "子",
+            "丑",
+            "卯"
+          ]
+        },
+        "戌": {
+          "auspicious_hours": [
+            "辰",
+            "巳",
+            "申",
+            "酉",
+            "亥",
+            "寅"
+          ],
+          "inauspicious_hours": [
+            "午",
+            "未",
+            "戌",
+            "子",
+            "丑",
+            "卯"
+          ]
+        },
+        "巳": {
+          "auspicious_hours": [
+            "午",
+            "未",
+            "戌",
+            "亥",
+            "丑",
+            "辰"
+          ],
+          "inauspicious_hours": [
+            "申",
+            "酉",
+            "子",
+            "寅",
+            "卯",
+            "巳"
+          ]
+        },
+        "亥": {
+          "auspicious_hours": [
+            "午",
+            "未",
+            "戌",
+            "亥",
+            "丑",
+            "辰"
+          ],
+          "inauspicious_hours": [
+            "申",
+            "酉",
+            "子",
+            "寅",
+            "卯",
+            "巳"
+          ]
+        }
+      },
+      "mathematical_offset_rule": {
+        "description": "일지 그룹 시작시지(子午→申[8], 丑未→戌[10], 寅申→子[0], 卯酉→寅[2], 辰戌→辰[4], 巳亥→午[6])로부터 시지 경과 오프셋(0~11) 기준",
+        "start_hour_branch_by_day_branch": {
+          "子": "申",
+          "午": "申",
+          "丑": "戌",
+          "未": "戌",
+          "寅": "子",
+          "申": "子",
+          "卯": "寅",
+          "酉": "寅",
+          "辰": "辰",
+          "戌": "辰",
+          "巳": "午",
+          "亥": "午"
+        },
+        "auspicious_offsets": [
+          0,
+          1,
+          4,
+          5,
+          7,
+          10
+        ],
+        "inauspicious_offsets": [
+          2,
+          3,
+          6,
+          8,
+          9,
+          11
+        ]
+      }
+    },
+    "step_2_obulwusi": {
+      "name": "오불우시 (五不遇時)",
+      "description": "시간(時干)이 일간(日干)과 음양이 같고 일간을 극하는 시간(편관/칠살)은 흉시로 제외",
+      "condition": "hour_stem.polarity == day_stem.polarity AND hour_stem.element == five_elements_relations[day_stem.element].controlled_by",
+      "mapping_by_day_stem": {
+        "甲": "庚",
+        "乙": "辛",
+        "丙": "壬",
+        "丁": "癸",
+        "戊": "甲",
+        "己": "乙",
+        "庚": "丙",
+        "辛": "丁",
+        "壬": "戊",
+        "癸": "己"
+      }
+    },
+    "step_3_jeolrogongmang": {
+      "name": "절로공망 (截路空亡)",
+      "description": "시간(時干)의 천간이 壬 또는 癸인 시간은 길이 막히는 공망시로 제외",
+      "forbidden_hour_stems": [
+        "壬",
+        "癸"
+      ]
+    }
+  },
+  "palace_gate_star_interactions": {
+    "gate_palace_relations": {
+      "name": "의례박제화 (儀禮迫制和)",
+      "rules": [
+        {
+          "code": "의",
+          "hanja": "儀",
+          "condition": "gate.element generates palace.element",
+          "description": "門이 宮을 生하면 의(儀)"
+        },
+        {
+          "code": "례",
+          "hanja": "禮",
+          "condition": "palace.element generates gate.element",
+          "description": "宮이 門을 生하면 예(禮)"
+        },
+        {
+          "code": "박",
+          "hanja": "迫",
+          "condition": "gate.element controls palace.element",
+          "description": "門이 宮을 剋하면 박(迫)"
+        },
+        {
+          "code": "제",
+          "hanja": "制",
+          "condition": "palace.element controls gate.element",
+          "description": "宮이 門을 克하면 제(制)"
+        },
+        {
+          "code": "화",
+          "hanja": "和",
+          "condition": "gate.element == palace.element",
+          "description": "門과 宮이 比하면 화(和)"
+        }
+      ]
+    },
+    "host_guest_advantage": {
+      "name": "주객 유리 판별법 (主客論)",
+      "rules": [
+        {
+          "condition": "palace.element generates star_or_gate.element",
+          "advantage": "客",
+          "description": "宮이 星門을 生하면 客에 이롭다"
+        },
+        {
+          "condition": "star_or_gate.element generates palace.element",
+          "advantage": "主",
+          "description": "星門이 宮을 生하면 主에 이롭다"
+        },
+        {
+          "condition": "star_or_gate.element controls palace.element",
+          "advantage": "客",
+          "description": "星門이 宮을 剋하면 客에 이롭다"
+        },
+        {
+          "condition": "palace.element controls star_or_gate.element",
+          "advantage": "主",
+          "description": "宮이 星門을 剋하면 主에 이롭다"
+        },
+        {
+          "condition": "palace.element == star_or_gate.element",
+          "advantage": "均勢",
+          "description": "宮과 星門이 比和면 主客이 均勢하다"
+        },
+        {
+          "condition": "one_generates_and_one_controls (between star and gate with palace)",
+          "advantage": "兩傷",
+          "description": "一剋一生은 主客이 서로 傷한다"
+        }
+      ]
+    }
+  },
+  "worked_example_verification": {
+    "case": "양둔 戊辰일",
+    "day_ganzhi": "戊辰",
+    "day_ganzhi_index": 4,
+    "dun": "yang_dun",
+    "taeeul_palace": 3,
+    "taeeul_board_by_palace": {
+      "4": "攝提",
+      "9": "咸池",
+      "2": "天乙",
+      "3": "太乙",
+      "5": "軒轅",
+      "7": "天符",
+      "8": "靑龍",
+      "1": "太陰",
+      "6": "招搖"
+    },
+    "hyumun_palace": 2,
+    "gate_board_by_palace": {
+      "4": "驚門",
+      "9": "開門",
+      "2": "休門",
+      "3": "死門",
+      "5": null,
+      "7": "生門",
+      "8": "景門",
+      "1": "杜門",
+      "6": "傷門"
+    },
+    "note": "원문 예제 팔문 도표의 좌상단(손궁, 4궁)에 '경문 <7>'로 한글 표기되어 있으나, 순서 번호 <7> 및 시계방향 순포 규칙(休1→生2→傷3→杜4→景5→死6→驚7→開8)에 따라 驚門(경문, 7번)에 해당함."
+  }
+}

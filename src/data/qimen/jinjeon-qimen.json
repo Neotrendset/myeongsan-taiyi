@@ -1,0 +1,8111 @@
+{
+  "meta": {
+    "title": "진전기문둔갑 조작법",
+    "version": "1.0.0",
+    "language": "ko-KR",
+    "scope": "두 PDF의 표와 규칙, 강의 요점 및 사례를 재구성한 참조 데이터. 길흉과 공효는 문헌의 전통적 해석이며 결과를 보장하지 않는다.",
+    "limitations": [
+      "날짜별 국수·순수 산출 및 연간 역법 보정표가 불완전하다. 자동 포국이나 실제 길방 확정에 필요한 전체 산식은 없다.",
+      "특수 조작은 일반 선별에서 분리한다. 치유 등은 문헌의 상징 분류로만 취급한다."
+    ],
+    "rights": null,
+    "conventions": {
+      "refs": "M은 매뉴얼, S는 핵심 요약. 뒤 두 자리는 PDF의 1부터 시작하는 페이지 번호다.",
+      "keys": "한자 기호와 정수 궁 번호를 식별자로 쓴다. 한자 부수 글리프를 일반 한자로 정규화했다. 같은 한글 음은 한자로 구분한다.",
+      "missing": "null은 미기재 또는 해당 없음이다. 입력 누락은 판정 보류로 처리한다.",
+      "priority": "tiers의 바깥 배열은 우선순위 순이며 같은 내부 배열 안에는 별도 순위가 없다. 빈 배열은 추가 선호 순위가 없다는 뜻이다. 별도 제외 조건은 avoid에서 확인한다. useProfile은 다른 프로필의 id를 가리킨다.",
+      "grades": "표의 등급을 기준으로 하고 풀이와 목적별 예외를 구분한다. 비중은 해석의 우선순위다.",
+      "lookup": "lookups.stemPairs의 키는 천반+지반, hexagrams는 상괘+하괘다. 예를 들어 乙壬, 乾艮 순으로 조회한다. humanAffairs는 팔신별 자백 1~9 순이며 음둔 명칭은 원래 명칭으로 변환한다."
+    },
+    "coverage": {
+      "manualSections": 22,
+      "summaryTopics": 12,
+      "stemPairs": 100,
+      "hexagrams": 64,
+      "favorable": 16,
+      "adverse": 24,
+      "purposeProfiles": 12,
+      "specialApplications": 44
+    }
+  },
+  "sources": [
+    {
+      "id": "M",
+      "fileName": "진전기문둔갑 메뉴얼. 新路 眞傳 奇門遁甲 造作法 要訣 - 20261031-1.pdf",
+      "pageCount": 29,
+      "sha256": "e727f39f51d8f08380def14964d4c88a5f85b003295580c300e59380b7d1d020",
+      "title": "新路 眞傳 奇門遁甲 造作法 要訣",
+      "author": "",
+      "rightsPage": 29
+    },
+    {
+      "id": "S",
+      "fileName": "진전기문둔갑_조작법_핵심요약.pdf",
+      "pageCount": 12,
+      "sha256": "b92ac8f3e1da993ec1d24b1307e668a3492de7353fc139cc53222086a9267df6",
+      "title": "진전기문둔갑 조작법 핵심 요약",
+      "note": "강의 메모 행 번호는 요약본에 인용된 범위다. 강의 메모 원본은 입력 자료에 포함되지 않았다."
+    }
+  ],
+  "manualSections": [
+    {
+      "number": 1,
+      "title": "삼기",
+      "refs": [
+        "M02"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "육의",
+      "refs": [
+        "M02"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "팔문",
+      "refs": [
+        "M02"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "팔신",
+      "refs": [
+        "M03"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "십간 상의",
+      "refs": [
+        "M03",
+        "M04",
+        "M05"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "삼기와 길문·장생문·제왕문",
+      "refs": [
+        "M05"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "해단의 개요",
+      "refs": [
+        "M06"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "태극의 해단",
+      "refs": [
+        "M06",
+        "M07"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "황극의 해단",
+      "refs": [
+        "M08"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "구성자백 방위와 기본 상의",
+      "refs": [
+        "M08",
+        "M09"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "기의백격",
+      "refs": [
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "육십사괘",
+      "refs": [
+        "M13",
+        "M14",
+        "M15"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "격국 운용의 순서",
+      "refs": [
+        "M16"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "십육길격과 진신격",
+      "refs": [
+        "M16",
+        "M17"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "삼사와 오가의 고전 정의",
+      "refs": [
+        "M17",
+        "M18"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "이십사흉격",
+      "refs": [
+        "M18",
+        "M19",
+        "M20",
+        "M21"
+      ]
+    },
+    {
+      "number": 17,
+      "title": "무기결과 대용격국",
+      "refs": [
+        "M21"
+      ]
+    },
+    {
+      "number": 18,
+      "title": "순행태백",
+      "refs": [
+        "M22"
+      ]
+    },
+    {
+      "number": 19,
+      "title": "목적별 방위 조합",
+      "refs": [
+        "M23",
+        "M24"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "이사 방위 선정법",
+      "refs": [
+        "M24"
+      ]
+    },
+    {
+      "number": 21,
+      "title": "십간 조작과 실전 응용",
+      "refs": [
+        "M25",
+        "M26",
+        "M27",
+        "M28"
+      ]
+    },
+    {
+      "number": 22,
+      "title": "주의 사항",
+      "refs": [
+        "M29"
+      ]
+    }
+  ],
+  "symbols": {
+    "stems": {
+      "甲": {
+        "ko": "갑",
+        "title": "甲尊",
+        "purpose": "求官",
+        "purposeKo": "구관",
+        "meaning": "모든 관직 관련, 사회적 신분 — 이성의 의미는 없다",
+        "symbol": "관청(지위)",
+        "uses": [
+          "관직 · 사회적 신분 — 취업 호전 · 지위 · 명성 · 권력의 향유",
+          "고급 손님 유치(상거래 · 상점 · 판매업), 귀한 손님을 대할 때",
+          "남성의 성격을 품위 있고 긍정적으로 — 매력적인 남성성",
+          "구록(求祿) — 정기적으로 들어오는 재물을 구함",
+          "이성(異性)의 의미는 없다."
+        ],
+        "listedPairs": [
+          "甲甲",
+          "甲乙",
+          "甲丙",
+          "甲丁",
+          "甲己",
+          "甲癸"
+        ],
+        "bestSpirit": "直符",
+        "hiddenHead": null,
+        "refs": [
+          "M02",
+          "M03",
+          "M04",
+          "M17",
+          "S03"
+        ]
+      },
+      "乙": {
+        "ko": "을",
+        "title": "乙奇",
+        "purpose": "求安",
+        "purposeKo": "구안",
+        "meaning": "안정 · 평안함 · 화합 · 휴식(治病)",
+        "symbol": "주택(안정)",
+        "uses": [
+          "가내 평화 · 건강 안태 · 대인 화합 · 지위 안정, 휴식",
+          "건강 장수, 치료(治病) · 입원",
+          "남녀의 연애(결혼 전제) · 결혼 성취",
+          "배우자의 성격을 긍정적으로 바꿈, 성격 개조"
+        ],
+        "listedPairs": [
+          "乙甲",
+          "乙丙",
+          "乙丁",
+          "乙戊",
+          "乙己",
+          "乙壬"
+        ],
+        "bestSpirit": "九地",
+        "hiddenHead": null,
+        "refs": [
+          "M02",
+          "M03",
+          "M04",
+          "M17",
+          "S03"
+        ]
+      },
+      "丙": {
+        "ko": "병",
+        "title": "丙奇",
+        "purpose": "求財",
+        "purposeKo": "구재",
+        "meaning": "순수하게 「돈」 — 이성에 대한 의미 없음",
+        "symbol": "상업(재리)",
+        "uses": [
+          "순수하게 「돈」 — 현금 · 재물 · 부동산 · 적금 등 목돈 획득",
+          "결단력 · 박력 증진, 권위 · 명성 상승",
+          "우유부단하거나 유약한 남성의 성격 개조",
+          "연애·결혼에는 보통 己를 쓰나, 원문은 丙을 택하는 예외도 언급한다."
+        ],
+        "listedPairs": [
+          "丙甲",
+          "丙乙",
+          "丙丁",
+          "丙戊",
+          "丙己",
+          "丙辛",
+          "丙壬"
+        ],
+        "bestSpirit": "九天",
+        "hiddenHead": null,
+        "refs": [
+          "M02",
+          "M03",
+          "M04",
+          "M17",
+          "S03"
+        ]
+      },
+      "丁": {
+        "ko": "정",
+        "title": "丁奇",
+        "purpose": "求知",
+        "purposeKo": "구지",
+        "meaning": "학문의 발전 · 지력 향상",
+        "symbol": "학교(학문)",
+        "uses": [
+          "학문의 발전 · 지력 향상 — 지능 · 학술 · 문예 · 예술, 명성",
+          "학력 증진 · 시험 합격 · 재능(지능) 개발",
+          "성격 개조 · 정조(情操) 교육, 남녀 간 좋은 연분 성취",
+          "起死回生의 방위 — 여러 조작에 효과가 없었다면 丁奇부터"
+        ],
+        "listedPairs": [
+          "丁甲",
+          "丁乙",
+          "丁丙",
+          "丁丁",
+          "丁戊",
+          "丁己",
+          "丁庚",
+          "丁壬"
+        ],
+        "bestSpirit": "太陰",
+        "hiddenHead": null,
+        "refs": [
+          "M02",
+          "M03",
+          "M04",
+          "M17",
+          "S03"
+        ]
+      },
+      "戊": {
+        "ko": "무",
+        "title": "戊儀",
+        "purpose": "求信",
+        "purposeKo": "구신",
+        "meaning": "신뢰관계 향상",
+        "symbol": "상점(신용)",
+        "uses": [
+          "신용 · 신뢰관계 · 교제 · 우정 · 기술력 향상의 길조",
+          "작은 재물(소매업), 사람을 구함",
+          "수술 · 치병 · 입원 — 실력 좋고 친절한 의사를 만남",
+          "성격 개조 — 요령 없던 사람이 둥글어져 두루 사랑받음"
+        ],
+        "listedPairs": [
+          "戊乙",
+          "戊丙",
+          "戊丁",
+          "戊壬"
+        ],
+        "bestSpirit": "六合",
+        "hiddenHead": "甲子",
+        "refs": [
+          "M02",
+          "M03",
+          "M04",
+          "M17",
+          "S03"
+        ]
+      },
+      "己": {
+        "ko": "기",
+        "title": "己儀",
+        "purpose": "求情",
+        "purposeKo": "구정",
+        "meaning": "애정관계 향상 — 이성운을 높인다",
+        "symbol": "유흥(미매)",
+        "uses": [
+          "매력 · 연애 · 혼인 · 애정의 길조 — 이성운을 높임",
+          "인간적 매력이 높아져 사모하는 이가 많아짐(남녀 모두)",
+          "여성은 여성적 매력이 커짐"
+        ],
+        "listedPairs": [
+          "己乙",
+          "己丁",
+          "己戊"
+        ],
+        "bestSpirit": "六合",
+        "hiddenHead": "甲戌",
+        "refs": [
+          "M02",
+          "M03",
+          "M04",
+          "M17",
+          "S03"
+        ]
+      },
+      "庚": {
+        "ko": "경",
+        "title": "庚儀",
+        "purpose": "求命",
+        "purposeKo": "구명",
+        "meaning": "건강운 증대 · 수명 관련 조작 (求壽)",
+        "symbol": "공업(장수)",
+        "uses": [
+          "건강 · 보신 · 장수의 길조 — 건강운 증대, 수명 관련 조작",
+          "재판 · 시비 사건에서 유리한 판결",
+          "상대 타도에 효과"
+        ],
+        "listedPairs": [
+          "庚丁"
+        ],
+        "bestSpirit": null,
+        "hiddenHead": "甲申",
+        "refs": [
+          "M02",
+          "M03",
+          "M04",
+          "M17",
+          "S03"
+        ],
+        "purposeAliases": [
+          "求壽"
+        ]
+      },
+      "辛": {
+        "ko": "신",
+        "title": "辛儀",
+        "purpose": "求道",
+        "purposeKo": "구도",
+        "meaning": "명상 · 구도",
+        "symbol": "사묘(선도)",
+        "uses": [
+          "수행 · 명상 · 종교 · 깨달음의 길조",
+          "약품 · 식품 관련 직업인은 직업상 지적 효과가 높아짐",
+          "인내심 · 끈기를 길러 내면이 진중해짐"
+        ],
+        "listedPairs": [
+          "辛丙"
+        ],
+        "bestSpirit": null,
+        "hiddenHead": "甲午",
+        "refs": [
+          "M02",
+          "M03",
+          "M04",
+          "M17",
+          "S03"
+        ]
+      },
+      "壬": {
+        "ko": "임",
+        "title": "壬儀",
+        "purpose": "求勝",
+        "purposeKo": "구승",
+        "meaning": "승패 관련 · 이기기 위한 일 · 협상에서 좋은 위치 선점",
+        "symbol": "병영(승리)",
+        "uses": [
+          "경쟁 · 승패 · 광고 · 선전의 길조",
+          "넓은 의미의 경쟁 · 승패(구관 · 구재와 같은 맥락)",
+          "이기기 위한 일, 협상에서 좋은 위치 선점"
+        ],
+        "listedPairs": [
+          "壬丁",
+          "壬戊",
+          "壬辛"
+        ],
+        "bestSpirit": null,
+        "hiddenHead": "甲辰",
+        "refs": [
+          "M02",
+          "M03",
+          "M04",
+          "M17",
+          "S03"
+        ]
+      },
+      "癸": {
+        "ko": "계",
+        "title": "癸儀",
+        "purpose": "求定",
+        "purposeKo": "구정",
+        "meaning": "은둔 — 외부로부터 오는 시끄러움을 안정",
+        "symbol": "창고(비축)",
+        "uses": [
+          "은퇴 · 은둔 · 보호의 길조 — 외부의 시끄러움을 가라앉힘",
+          "乙奇로 얻은 평안이 더 깊고 오래 유지되게 함",
+          "안정이 깊고 길어지는 만큼 주의해서 쓴다."
+        ],
+        "listedPairs": [
+          "癸甲",
+          "癸丙",
+          "癸戊"
+        ],
+        "bestSpirit": null,
+        "hiddenHead": "甲寅",
+        "refs": [
+          "M02",
+          "M03",
+          "M04",
+          "M17",
+          "S03"
+        ]
+      }
+    },
+    "threeWonders": {
+      "乙": {
+        "alias": "日奇",
+        "aliasKo": "일기",
+        "uses": [
+          "화해",
+          "혼인",
+          "은둔",
+          "귀인음덕"
+        ],
+        "primaryGate": "開門",
+        "purpose": "求安",
+        "avoidEarth": [
+          "乙",
+          "庚",
+          "辛",
+          "癸"
+        ],
+        "growthGate": "開門",
+        "peakGate": "傷門",
+        "refs": [
+          "M02",
+          "M05",
+          "S09"
+        ]
+      },
+      "丙": {
+        "alias": "月奇",
+        "aliasKo": "월기",
+        "uses": [
+          "위엄",
+          "구재",
+          "출행",
+          "화공(권위)"
+        ],
+        "primaryGate": "生門",
+        "purpose": "求財",
+        "avoidEarth": [
+          "丙",
+          "庚",
+          "壬",
+          "癸"
+        ],
+        "growthGate": "生門",
+        "peakGate": "景門",
+        "refs": [
+          "M02",
+          "M05",
+          "S09"
+        ]
+      },
+      "丁": {
+        "alias": "星奇",
+        "aliasKo": "성기",
+        "uses": [
+          "구지",
+          "시험",
+          "음신(소식)",
+          "기도"
+        ],
+        "primaryGate": "休門",
+        "purpose": "求知",
+        "avoidEarth": [
+          "丙",
+          "己",
+          "辛",
+          "癸"
+        ],
+        "growthGate": "生門",
+        "peakGate": "景門",
+        "refs": [
+          "M02",
+          "M05",
+          "S09"
+        ]
+      }
+    },
+    "gateGroups": {
+      "threeGood": [
+        "休門",
+        "生門",
+        "開門"
+      ],
+      "broadGood": [
+        "休門",
+        "生門",
+        "開門",
+        "景門"
+      ],
+      "bad": [
+        "傷門",
+        "杜門",
+        "死門",
+        "驚門"
+      ],
+      "strongest": "休門",
+      "notes": [
+        "삼기는 길문과 함께 쓴다. 景門은 반길로 삼길문에서 빠진다.",
+        "장생문은 착수·개업·입학, 제왕문은 승부·발표·확장에 대응한다. 乙의 제왕문인 傷門의 기본 등급은 흉이다."
+      ],
+      "refs": [
+        "M02",
+        "M05",
+        "S03",
+        "S09"
+      ]
+    },
+    "gates": {
+      "休門": {
+        "ko": "휴문",
+        "grade": "길",
+        "uses": [
+          "휴식",
+          "구재",
+          "알현",
+          "혼인",
+          "교역"
+        ],
+        "symbol": "휴식",
+        "home": 1,
+        "refs": [
+          "M02",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "生門": {
+        "ko": "생문",
+        "grade": "길",
+        "uses": [
+          "구재",
+          "창업",
+          "구의(治病)"
+        ],
+        "symbol": "생장",
+        "home": 8,
+        "refs": [
+          "M02",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "傷門": {
+        "ko": "상문",
+        "grade": "흉",
+        "uses": [
+          "채권 독촉",
+          "포획",
+          "경송"
+        ],
+        "symbol": "상처",
+        "home": 3,
+        "refs": [
+          "M02",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "杜門": {
+        "ko": "두문",
+        "grade": "흉",
+        "uses": [
+          "은폐",
+          "도피",
+          "방어"
+        ],
+        "symbol": "막힘",
+        "home": 4,
+        "refs": [
+          "M02",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "景門": {
+        "ko": "경문",
+        "grade": "반길",
+        "uses": [
+          "문서",
+          "시험",
+          "상소",
+          "계약"
+        ],
+        "symbol": "경사",
+        "home": 9,
+        "refs": [
+          "M02",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "死門": {
+        "ko": "사문",
+        "grade": "흉",
+        "uses": [
+          "조문",
+          "사냥",
+          "형벌"
+        ],
+        "symbol": "죽음",
+        "home": 2,
+        "refs": [
+          "M02",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "驚門": {
+        "ko": "경문",
+        "grade": "흉",
+        "uses": [
+          "소송",
+          "공갈",
+          "구속"
+        ],
+        "symbol": "놀람",
+        "home": 7,
+        "refs": [
+          "M02",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "開門": {
+        "ko": "개문",
+        "grade": "길",
+        "uses": [
+          "출행",
+          "개업",
+          "구직",
+          "관직"
+        ],
+        "symbol": "열림",
+        "home": 6,
+        "refs": [
+          "M02",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      }
+    },
+    "spirits": {
+      "直符": {
+        "ko": "직부",
+        "yinName": "直符",
+        "yinKo": "직부",
+        "aliases": [],
+        "rank": 1,
+        "group": "길장",
+        "symbol": "권력",
+        "favorable": "승인 · 허가 · 승진",
+        "unfavorable": "독재 · 시기",
+        "classical": "존귀 · 주사",
+        "refs": [
+          "M03",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "螣蛇": {
+        "ko": "등사",
+        "yinName": "螣蛇",
+        "yinKo": "등사",
+        "aliases": [],
+        "rank": 7,
+        "group": "흉장",
+        "symbol": "시비",
+        "favorable": "권모술수",
+        "unfavorable": "혈광 · 오컬트 관련 괴이한 일",
+        "classical": "괴이 · 경동",
+        "refs": [
+          "M03",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "太陰": {
+        "ko": "태음",
+        "yinName": "太陰",
+        "yinKo": "태음",
+        "aliases": [],
+        "rank": 4,
+        "group": "길장",
+        "symbol": "안정",
+        "favorable": "지속적인 득재 (횡재와는 다름)",
+        "unfavorable": "이성 관련 음란지사 · 여난",
+        "classical": "은밀 · 음모 · 여인",
+        "refs": [
+          "M03",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "六合": {
+        "ko": "육합",
+        "yinName": "六合",
+        "yinKo": "육합",
+        "aliases": [],
+        "rank": 5,
+        "group": "길장",
+        "symbol": "화합",
+        "favorable": "결혼 · 결합 · 연애 · 화해",
+        "unfavorable": "원치 않은 합병 · 굴복 · 구속",
+        "classical": "화합 · 혼인 · 중매",
+        "refs": [
+          "M03",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "勾陳": {
+        "ko": "구진",
+        "yinName": "白虎",
+        "yinKo": "백호",
+        "aliases": [
+          "句陳"
+        ],
+        "rank": 8,
+        "group": "흉장",
+        "symbol": "우둔",
+        "favorable": "부동산 · 육체노동 · 인내력",
+        "unfavorable": "고통 · 육체적 질병 · 막힘",
+        "classical": "전토 · 분쟁 白虎: 투쟁 · 상해",
+        "refs": [
+          "M03",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "朱雀": {
+        "ko": "주작",
+        "yinName": "玄武",
+        "yinKo": "현무",
+        "aliases": [],
+        "rank": 6,
+        "group": "흉장",
+        "symbol": "구설",
+        "favorable": "문서 · 소식 · 지식 · 정보",
+        "unfavorable": "구설과 시비 · 관재소송",
+        "classical": "문서 · 구설 玄武: 모략 · 도적",
+        "refs": [
+          "M03",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "九地": {
+        "ko": "구지",
+        "yinName": "九地",
+        "yinKo": "구지",
+        "aliases": [],
+        "rank": 3,
+        "group": "길장",
+        "symbol": "일상",
+        "favorable": "가정 · 평준화 · 기존 체계의 기반을 다짐",
+        "unfavorable": "나태 · 게으름 · 우울",
+        "classical": "은폐 · 매복 · 수비",
+        "refs": [
+          "M03",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      },
+      "九天": {
+        "ko": "구천",
+        "yinName": "九天",
+        "yinKo": "구천",
+        "aliases": [],
+        "rank": 2,
+        "group": "길장",
+        "symbol": "권위",
+        "favorable": "꿈과 야망 · 카리스마 · 리더십 · 종교지도자",
+        "unfavorable": "허욕 · 몽상",
+        "classical": "위엄 · 용병 · 고양",
+        "refs": [
+          "M03",
+          "M07",
+          "M09",
+          "S03"
+        ]
+      }
+    },
+    "trigrams": {
+      "乾": {
+        "number": 1,
+        "ko": "건",
+        "image": "天",
+        "imageKo": "천"
+      },
+      "兌": {
+        "number": 2,
+        "ko": "태",
+        "image": "澤",
+        "imageKo": "택"
+      },
+      "離": {
+        "number": 3,
+        "ko": "리",
+        "image": "火",
+        "imageKo": "화"
+      },
+      "震": {
+        "number": 4,
+        "ko": "진",
+        "image": "雷",
+        "imageKo": "뢰"
+      },
+      "巽": {
+        "number": 5,
+        "ko": "손",
+        "image": "風",
+        "imageKo": "풍"
+      },
+      "坎": {
+        "number": 6,
+        "ko": "감",
+        "image": "水",
+        "imageKo": "수"
+      },
+      "艮": {
+        "number": 7,
+        "ko": "간",
+        "image": "山",
+        "imageKo": "산"
+      },
+      "坤": {
+        "number": 8,
+        "ko": "곤",
+        "image": "地",
+        "imageKo": "지"
+      }
+    },
+    "layout": [
+      [
+        4,
+        9,
+        2
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        8,
+        1,
+        6
+      ]
+    ],
+    "palaces": {
+      "1": {
+        "name": "坎宮",
+        "ko": "감궁",
+        "direction": "북",
+        "opposite": 9,
+        "star": "天蓬",
+        "starKo": "천봉",
+        "starSymbol": "색정",
+        "gate": "休門",
+        "earlyTrigram": "坤",
+        "fixedStems": [
+          "己"
+        ],
+        "refs": [
+          "M01",
+          "M07",
+          "M08",
+          "M09",
+          "S05"
+        ]
+      },
+      "2": {
+        "name": "坤宮",
+        "ko": "곤궁",
+        "direction": "남서",
+        "opposite": 8,
+        "star": "天芮",
+        "starKo": "천예",
+        "starSymbol": "위험",
+        "gate": "死門",
+        "earlyTrigram": "巽",
+        "fixedStems": [
+          "丙"
+        ],
+        "refs": [
+          "M01",
+          "M07",
+          "M08",
+          "M09",
+          "S05"
+        ]
+      },
+      "3": {
+        "name": "震宮",
+        "ko": "진궁",
+        "direction": "동",
+        "opposite": 7,
+        "star": "天沖",
+        "starKo": "천충",
+        "starSymbol": "충돌",
+        "gate": "傷門",
+        "earlyTrigram": "離",
+        "fixedStems": [
+          "辛"
+        ],
+        "refs": [
+          "M01",
+          "M07",
+          "M08",
+          "M09",
+          "S05"
+        ]
+      },
+      "4": {
+        "name": "巽宮",
+        "ko": "손궁",
+        "direction": "남동",
+        "opposite": 6,
+        "star": "天輔",
+        "starKo": "천보",
+        "starSymbol": "조력",
+        "gate": "杜門",
+        "earlyTrigram": "兌",
+        "fixedStems": [
+          "甲"
+        ],
+        "refs": [
+          "M01",
+          "M07",
+          "M08",
+          "M09",
+          "S05"
+        ]
+      },
+      "5": {
+        "name": "中宮",
+        "ko": "중궁",
+        "direction": "중앙",
+        "opposite": null,
+        "star": "天禽",
+        "starKo": "천금",
+        "starSymbol": "맹위",
+        "gate": null,
+        "earlyTrigram": null,
+        "fixedStems": [
+          "壬",
+          "癸"
+        ],
+        "refs": [
+          "M01",
+          "M07",
+          "M08",
+          "M09",
+          "S05"
+        ]
+      },
+      "6": {
+        "name": "乾宮",
+        "ko": "건궁",
+        "direction": "북서",
+        "opposite": 4,
+        "star": "天心",
+        "starKo": "천심",
+        "starSymbol": "자연",
+        "gate": "開門",
+        "earlyTrigram": "艮",
+        "fixedStems": [
+          "戊"
+        ],
+        "refs": [
+          "M01",
+          "M07",
+          "M08",
+          "M09",
+          "S05"
+        ]
+      },
+      "7": {
+        "name": "兌宮",
+        "ko": "태궁",
+        "direction": "서",
+        "opposite": 3,
+        "star": "天柱",
+        "starKo": "천주",
+        "starSymbol": "기둥",
+        "gate": "驚門",
+        "earlyTrigram": "坎",
+        "fixedStems": [
+          "丁"
+        ],
+        "refs": [
+          "M01",
+          "M07",
+          "M08",
+          "M09",
+          "S05"
+        ]
+      },
+      "8": {
+        "name": "艮宮",
+        "ko": "간궁",
+        "direction": "북동",
+        "opposite": 2,
+        "star": "天任",
+        "starKo": "천임",
+        "starSymbol": "책임",
+        "gate": "生門",
+        "earlyTrigram": "震",
+        "fixedStems": [
+          "庚"
+        ],
+        "refs": [
+          "M01",
+          "M07",
+          "M08",
+          "M09",
+          "S05"
+        ]
+      },
+      "9": {
+        "name": "離宮",
+        "ko": "이궁",
+        "direction": "남",
+        "opposite": 1,
+        "star": "天英",
+        "starKo": "천영",
+        "starSymbol": "화려",
+        "gate": "景門",
+        "earlyTrigram": "乾",
+        "fixedStems": [
+          "乙"
+        ],
+        "refs": [
+          "M01",
+          "M07",
+          "M08",
+          "M09",
+          "S05"
+        ]
+      }
+    },
+    "purpleWhite": [
+      {
+        "number": 1,
+        "name": "一白",
+        "ko": "일백",
+        "element": "水",
+        "use": "건강",
+        "humanStem": "癸",
+        "refs": [
+          "M08",
+          "S06"
+        ]
+      },
+      {
+        "number": 2,
+        "name": "二黑",
+        "ko": "이흑",
+        "element": "土",
+        "use": "가정",
+        "humanStem": "丁",
+        "refs": [
+          "M08",
+          "S06"
+        ]
+      },
+      {
+        "number": 3,
+        "name": "三碧",
+        "ko": "삼벽",
+        "element": "木",
+        "use": "고시",
+        "humanStem": "丙",
+        "refs": [
+          "M08",
+          "S06"
+        ]
+      },
+      {
+        "number": 4,
+        "name": "四綠",
+        "ko": "사록",
+        "element": "木",
+        "use": "교역",
+        "humanStem": "乙",
+        "refs": [
+          "M08",
+          "S06"
+        ]
+      },
+      {
+        "number": 5,
+        "name": "五黃",
+        "ko": "오황",
+        "element": "土",
+        "use": "불용",
+        "humanStem": "戊",
+        "refs": [
+          "M08",
+          "S06"
+        ]
+      },
+      {
+        "number": 6,
+        "name": "六白",
+        "ko": "육백",
+        "element": "金",
+        "use": "사업",
+        "humanStem": "己",
+        "refs": [
+          "M08",
+          "S06"
+        ]
+      },
+      {
+        "number": 7,
+        "name": "七赤",
+        "ko": "칠적",
+        "element": "金",
+        "use": "연애",
+        "humanStem": "庚",
+        "refs": [
+          "M08",
+          "S06"
+        ]
+      },
+      {
+        "number": 8,
+        "name": "八白",
+        "ko": "팔백",
+        "element": "土",
+        "use": "재운",
+        "humanStem": "辛",
+        "refs": [
+          "M08",
+          "S06"
+        ]
+      },
+      {
+        "number": 9,
+        "name": "九紫",
+        "ko": "구자",
+        "element": "火",
+        "use": "명예",
+        "humanStem": "壬",
+        "refs": [
+          "M08",
+          "S06"
+        ]
+      }
+    ],
+    "directionFactors": {
+      "items": [
+        {
+          "name": "人和大衝方",
+          "ko": "인화대충방",
+          "position": "인화 방위의 반대편",
+          "meaning": null
+        },
+        {
+          "name": "五黃殺",
+          "ko": "오황살",
+          "position": "자백 5의 궁",
+          "meaning": "내부 위험"
+        },
+        {
+          "name": "暗劍殺",
+          "ko": "암검살",
+          "position": "오황살의 반대편",
+          "meaning": "외부 위험"
+        },
+        {
+          "name": "本命殺",
+          "ko": "본명살",
+          "position": "생년 자백의 궁",
+          "meaning": "건강 악화"
+        },
+        {
+          "name": "本命的殺",
+          "ko": "본명적살",
+          "position": "본명살의 반대편",
+          "meaning": "과신·착오·혼란"
+        },
+        {
+          "name": "太歲",
+          "ko": "태세",
+          "position": "연지 방위",
+          "meaning": "길흉과 무관하게 증가"
+        },
+        {
+          "name": "歲破",
+          "ko": "세파",
+          "position": "태세의 반대편",
+          "meaning": "파손"
+        },
+        {
+          "name": "月破",
+          "ko": "월파",
+          "position": "월지 방위의 반대편",
+          "meaning": null
+        }
+      ],
+      "refs": [
+        "M08",
+        "M09",
+        "S06"
+      ]
+    }
+  },
+  "lookups": {
+    "stemPairs": {
+      "甲甲": {
+        "heaven": "甲",
+        "earth": "甲",
+        "reading": "갑갑",
+        "grade": "대길",
+        "name": "雙木成林",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "같은 기운이 겹쳐 숲을 이룬다. 세력이 두터워지니 기반을 넓히고 지키는 일에 좋다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "甲乙": {
+        "heaven": "甲",
+        "earth": "乙",
+        "reading": "갑을",
+        "grade": "대길",
+        "name": "藤蘿絆木",
+        "alternateNames": [
+          "靑龍合靈"
+        ],
+        "tableNote": null,
+        "interpretation": "청룡이 영기(靈氣)와 어울린다. 吉門이면 하는 일마다 순조롭고, 凶門이면 길함이 줄어든다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "甲丙": {
+        "heaven": "甲",
+        "earth": "丙",
+        "reading": "갑병",
+        "grade": "대길",
+        "name": "靑龍返首",
+        "alternateNames": [],
+        "tableNote": "龍返首",
+        "interpretation": "용이 고개를 돌려 해를 맞는다. 움직여 꾀하는 일이 크게 이뤄지나, 門迫 · 入墓 · 擊刑이면 길이 흉으로 바뀐다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "甲丁": {
+        "heaven": "甲",
+        "earth": "丁",
+        "reading": "갑정",
+        "grade": "대길",
+        "name": "乾柴烈火",
+        "alternateNames": [
+          "靑龍耀明"
+        ],
+        "tableNote": null,
+        "interpretation": "용이 빛을 받아 드러난다. 귀인을 만나고 이름을 구하는 일에 좋다. 墓 · 迫을 만나면 시비가 따른다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "甲戊": {
+        "heaven": "甲",
+        "earth": "戊",
+        "reading": "갑무",
+        "grade": "흉",
+        "name": "靑龍伏吟",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "甲이 숨어 있던 제 몸(戊)을 만나 그 자리에 엎드린다. 일이 정체되니 나서지 말고 지킨다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "甲己": {
+        "heaven": "甲",
+        "earth": "己",
+        "reading": "갑기",
+        "grade": "길",
+        "name": "貴人入獄",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "귀인이 갇힌 상. 드러내 놓고 하는 일은 막히기 쉬우니, 안으로 기반을 다지는 데에만 쓴다.",
+        "refs": [
+          "M10",
+          "M11",
+          "M04"
+        ],
+        "listedName": "근제송토"
+      },
+      "甲庚": {
+        "heaven": "甲",
+        "earth": "庚",
+        "reading": "갑경",
+        "grade": "대흉",
+        "name": "値符飛宮",
+        "alternateNames": [],
+        "tableNote": "飛宮",
+        "interpretation": "主將이 자리를 잃고 밀려난다. 길한 일도 길하지 않고 흉한 일은 더 흉하다. 재물 · 질병 모두 불리.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "甲辛": {
+        "heaven": "甲",
+        "earth": "辛",
+        "reading": "갑신",
+        "grade": "대흉",
+        "name": "靑龍折足",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "용의 발이 꺾인다. 吉門의 도움이 없으면 손재 · 재앙이 따르고, 발과 다리의 부상을 조심한다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "甲壬": {
+        "heaven": "甲",
+        "earth": "壬",
+        "reading": "갑임",
+        "grade": "대흉",
+        "name": "靑龍入天牢",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "용이 하늘 감옥에 갇힌다. 공적인 일, 사적인 일 모두 묶여서 풀리지 않는다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "甲癸": {
+        "heaven": "甲",
+        "earth": "癸",
+        "reading": "갑계",
+        "grade": "길",
+        "name": "樹根露水",
+        "alternateNames": [
+          "靑龍華蓋"
+        ],
+        "tableNote": null,
+        "interpretation": "용이 화개(華蓋)를 덮어쓴다. 吉門이면 복이 문으로 들어오고, 凶門이면 일이 얽혀 꼬인다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "乙甲": {
+        "heaven": "乙",
+        "earth": "甲",
+        "reading": "을갑",
+        "grade": "대길",
+        "name": "錦上添花",
+        "alternateNames": [
+          "利陰害陽"
+        ],
+        "tableNote": null,
+        "interpretation": "直符의 그늘에 日奇가 든다. 드러내지 않고 꾀하는 일, 여성 · 내부의 일에 특히 이롭다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "乙乙": {
+        "heaven": "乙",
+        "earth": "乙",
+        "reading": "을을",
+        "grade": "흉",
+        "name": "日奇伏吟",
+        "alternateNames": [],
+        "tableNote": "干伏",
+        "interpretation": "해가 제자리에 머문다. 귀인을 찾거나 이름을 구하는 일은 안 되고, 분수를 지키면 무탈하다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "乙丙": {
+        "heaven": "乙",
+        "earth": "丙",
+        "reading": "을병",
+        "grade": "길",
+        "name": "三奇順遂",
+        "alternateNames": [
+          "奇儀順遂"
+        ],
+        "tableNote": null,
+        "interpretation": "두 奇가 순하게 이어진다. 길성이면 승진 · 영전하고, 흉성이면 부부 · 동업자 사이가 틀어진다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "乙丁": {
+        "heaven": "乙",
+        "earth": "丁",
+        "reading": "을정",
+        "grade": "대길",
+        "name": "三奇相佐",
+        "alternateNames": [
+          "奇儀相佐"
+        ],
+        "tableNote": null,
+        "interpretation": "두 奇가 서로 돕는다. 문서 · 시험에 가장 좋고 무슨 일이든 해 볼 만하다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "乙戊": {
+        "heaven": "乙",
+        "earth": "戊",
+        "reading": "을무",
+        "grade": "길",
+        "name": "鮮花名甁",
+        "alternateNames": [
+          "利陰害陽"
+        ],
+        "tableNote": null,
+        "interpretation": "음의 일(은밀한 일 · 여성)에는 이롭고 드러난 일에는 해가 따른다. 凶門이면 더 흉하다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "乙己": {
+        "heaven": "乙",
+        "earth": "己",
+        "reading": "을기",
+        "grade": "대길",
+        "name": "日奇得使",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "해가 흙먼지에 가려 흐린 상(日奇入霧)이 있으나, 己의 旬首 힘을 얻는 자리라 開門을 만나면 地遁이 된다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "乙庚": {
+        "heaven": "乙",
+        "earth": "庚",
+        "reading": "을경",
+        "grade": "대흉",
+        "name": "日奇被刑",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "해가 쇠에 상한다. 재산을 두고 다툼이 일고, 부부가 각자 딴마음을 품는다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "乙辛": {
+        "heaven": "乙",
+        "earth": "辛",
+        "reading": "을신",
+        "grade": "대흉",
+        "name": "靑龍逃走",
+        "alternateNames": [],
+        "tableNote": "龍逃走",
+        "interpretation": "용이 달아난다. 사람을 잃고 재물이 깨지며, 아랫사람이 재물을 들고 떠난다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "乙壬": {
+        "heaven": "乙",
+        "earth": "壬",
+        "reading": "을임",
+        "grade": "길",
+        "name": "荷葉蓮花",
+        "alternateNames": [
+          "日奇入地"
+        ],
+        "tableNote": null,
+        "interpretation": "해가 땅속으로 진다. 위아래 질서가 뒤엉키고 관재 · 시비, 남의 모함을 조심한다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "乙癸": {
+        "heaven": "乙",
+        "earth": "癸",
+        "reading": "을계",
+        "grade": "흉",
+        "name": "華蓋逢星",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "해가 덮개 아래 든다. 세상에 나서는 일엔 불리하나, 몸을 숨기고 재난을 피하거나 수행하는 데는 좋다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丙甲": {
+        "heaven": "丙",
+        "earth": "甲",
+        "reading": "병갑",
+        "grade": "대길",
+        "name": "飛鳥跌穴",
+        "alternateNames": [],
+        "tableNote": "鳥跌穴",
+        "interpretation": "새가 둥지에 내려앉는다. 하는 일마다 뜻대로 되고 큰일을 꾀할 만하다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丙乙": {
+        "heaven": "丙",
+        "earth": "乙",
+        "reading": "병을",
+        "grade": "대길",
+        "name": "艶陽麗花",
+        "alternateNames": [
+          "日月竝行"
+        ],
+        "tableNote": null,
+        "interpretation": "해와 달이 나란히 간다. 공적인 일, 사적인 일 모두 길하다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丙丙": {
+        "heaven": "丙",
+        "earth": "丙",
+        "reading": "병병",
+        "grade": "흉",
+        "name": "月奇悖師",
+        "alternateNames": [],
+        "tableNote": "干伏",
+        "interpretation": "같은 불이 겹쳐 어지럽다. 문서가 꼬이고 증서 · 물건을 잃거나 손재가 난다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丙丁": {
+        "heaven": "丙",
+        "earth": "丁",
+        "reading": "병정",
+        "grade": "대길",
+        "name": "三奇相佐",
+        "alternateNames": [
+          "月奇朱雀"
+        ],
+        "tableNote": null,
+        "interpretation": "달이 별과 어울린다. 귀인은 문서로 기쁨을, 보통 사람은 평안을 얻는다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丙戊": {
+        "heaven": "丙",
+        "earth": "戊",
+        "reading": "병무",
+        "grade": "대길",
+        "name": "月奇得使",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "달이 旬首(甲子 戊)의 힘을 얻는다. 재물 · 사업을 크게 일으키고 꾀하는 일이 이뤄진다. 生門이 더해지면 天遁.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丙己": {
+        "heaven": "丙",
+        "earth": "己",
+        "reading": "병기",
+        "grade": "길",
+        "name": "大地普照",
+        "alternateNames": [
+          "火悖入刑"
+        ],
+        "tableNote": null,
+        "interpretation": "불이 흙 속에 갇혀 어지럽다. 문서가 통하지 않고 구속 · 형벌을 조심한다. 吉門이면 길, 凶門이면 흉.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丙庚": {
+        "heaven": "丙",
+        "earth": "庚",
+        "reading": "병경",
+        "grade": "대흉",
+        "name": "熒入太白",
+        "alternateNames": [],
+        "tableNote": "熒入白",
+        "interpretation": "불이 쇠를 누른다. 집안 · 사업장이 기울고 도둑 · 손재가 따른다. 지키는 쪽에선 도적이 물러간다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丙辛": {
+        "heaven": "丙",
+        "earth": "辛",
+        "reading": "병신",
+        "grade": "길",
+        "name": "日月相會",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "丙과 辛이 합한다. 꾀하는 일이 이뤄지고 병자는 회복한다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丙壬": {
+        "heaven": "丙",
+        "earth": "壬",
+        "reading": "병임",
+        "grade": "흉",
+        "name": "江暉相映",
+        "alternateNames": [
+          "火入天羅"
+        ],
+        "tableNote": "재물만 吉",
+        "interpretation": "불이 하늘 그물에 걸린다. 먼저 나서는 쪽에 불리하고 시비가 잦다. ※ 凶 — 재물(求財) 사안에서만 吉",
+        "refs": [
+          "M10",
+          "M11"
+        ],
+        "purposeException": {
+          "purpose": "求財",
+          "grade": "길",
+          "note": "삼기 기피표에서 壬은 여전히 기피 대상이다.",
+          "refs": [
+            "M05",
+            "S06"
+          ]
+        }
+      },
+      "丙癸": {
+        "heaven": "丙",
+        "earth": "癸",
+        "reading": "병계",
+        "grade": "대흉",
+        "name": "華蓋悖師",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "어두운 덮개가 빛을 가린다. 뒤에서 해치는 사람 때문에 재앙이 잇따른다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丁甲": {
+        "heaven": "丁",
+        "earth": "甲",
+        "reading": "정갑",
+        "grade": "대길",
+        "name": "靑龍轉光",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "별빛이 용(直符)을 비춘다. 벼슬하는 이는 승진하고 보통 사람은 번창한다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丁乙": {
+        "heaven": "丁",
+        "earth": "乙",
+        "reading": "정을",
+        "grade": "대길",
+        "name": "燒田種作",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "밭을 태우고 씨를 뿌린다. 벼슬하는 이는 지위가 오르고, 보통 사람은 혼인 · 재물에 경사가 있다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丁丙": {
+        "heaven": "丁",
+        "earth": "丙",
+        "reading": "정병",
+        "grade": "길",
+        "name": "嫦娥奔月",
+        "alternateNames": [
+          "星隨月轉"
+        ],
+        "tableNote": null,
+        "interpretation": "별이 달을 따라 돈다. 귀인은 단계를 뛰어 오르나, 보통 사람은 즐거움 끝에 슬픔이 올 수 있다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丁丁": {
+        "heaven": "丁",
+        "earth": "丁",
+        "reading": "정정",
+        "grade": "대길",
+        "name": "兩火成炎",
+        "alternateNames": [
+          "星奇伏吟"
+        ],
+        "tableNote": null,
+        "interpretation": "별빛이 겹쳐 빛난다. 기다리던 문서 · 소식이 오고 바라던 일이 뜻대로 된다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丁戊": {
+        "heaven": "丁",
+        "earth": "戊",
+        "reading": "정무",
+        "grade": "길",
+        "name": "有火有爐",
+        "alternateNames": [
+          "靑龍轉光"
+        ],
+        "tableNote": null,
+        "interpretation": "별빛이 용을 비춘다. 벼슬하는 이는 승진하고 보통 사람은 위세가 커진다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丁己": {
+        "heaven": "丁",
+        "earth": "己",
+        "reading": "정기",
+        "grade": "흉",
+        "name": "火入勾陳",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "불이 구진(흙) 속에 든다. 사사로운 원한 · 간계, 이성 문제로 일이 생긴다.",
+        "refs": [
+          "M10",
+          "M11",
+          "M04"
+        ],
+        "listedName": "유화가로"
+      },
+      "丁庚": {
+        "heaven": "丁",
+        "earth": "庚",
+        "reading": "정경",
+        "grade": "길",
+        "name": "火煉眞金",
+        "alternateNames": [
+          "星奇受阻"
+        ],
+        "tableNote": null,
+        "interpretation": "별이 쇠에 막힌다. 문서는 지체되나 떠난 사람은 돌아온다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丁辛": {
+        "heaven": "丁",
+        "earth": "辛",
+        "reading": "정신",
+        "grade": "대흉",
+        "name": "朱雀入獄",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "주작이 감옥에 든다. 갇힌 이는 풀려나나 벼슬하는 이는 자리를 잃는다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丁壬": {
+        "heaven": "丁",
+        "earth": "壬",
+        "reading": "정임",
+        "grade": "길",
+        "name": "星奇得使",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "丁壬이 합한다(五神互合). 귀인의 은혜를 입고 송사는 공평하게 판결난다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "丁癸": {
+        "heaven": "丁",
+        "earth": "癸",
+        "reading": "정계",
+        "grade": "흉",
+        "name": "朱雀投江",
+        "alternateNames": [],
+        "tableNote": "雀投江",
+        "interpretation": "주작이 강물에 빠진다. 문서 · 소식이 가라앉고 구설 · 관재가 따른다.",
+        "refs": [
+          "M10",
+          "M11"
+        ]
+      },
+      "戊甲": {
+        "heaven": "戊",
+        "earth": "甲",
+        "reading": "무갑",
+        "grade": "흉",
+        "name": "靑龍伏吟",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "戊가 자신이 감춘 甲을 만난다. 일이 제자리걸음이니 조용히 지키는 편이 낫다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "戊乙": {
+        "heaven": "戊",
+        "earth": "乙",
+        "reading": "무을",
+        "grade": "길",
+        "name": "靑龍合靈",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "吉門이면 일이 순조롭고, 凶門이면 일이 어그러진다. 門을 보고 판단한다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "戊丙": {
+        "heaven": "戊",
+        "earth": "丙",
+        "reading": "무병",
+        "grade": "길",
+        "name": "日出東山",
+        "alternateNames": [
+          "靑龍返首"
+        ],
+        "tableNote": null,
+        "interpretation": "움직이는 일에 길하다. 門迫 · 入墓 · 擊刑이 겹치면 길이 흉으로 바뀐다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "戊丁": {
+        "heaven": "戊",
+        "earth": "丁",
+        "reading": "무정",
+        "grade": "길",
+        "name": "火燒赤壁",
+        "alternateNames": [
+          "靑龍耀明"
+        ],
+        "tableNote": null,
+        "interpretation": "귀인을 만나고 이름을 구하는 데 좋다. 墓 · 迫이면 시비가 생긴다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "戊戊": {
+        "heaven": "戊",
+        "earth": "戊",
+        "reading": "무무",
+        "grade": "흉",
+        "name": "伏吟",
+        "alternateNames": [],
+        "tableNote": "干伏",
+        "interpretation": "모든 일이 막혀 닫힌다. 움직이지 말고 지키면 탈이 없다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "戊己": {
+        "heaven": "戊",
+        "earth": "己",
+        "reading": "무기",
+        "grade": "흉",
+        "name": "貴人入獄",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "귀인이 갇힌다. 공사(公私) 모두 불리하다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "戊庚": {
+        "heaven": "戊",
+        "earth": "庚",
+        "reading": "무경",
+        "grade": "대흉",
+        "name": "値符飛宮",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "길한 일은 이뤄지지 않고 흉한 일은 더 커진다. 재물 · 병 모두 흉하다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "戊辛": {
+        "heaven": "戊",
+        "earth": "辛",
+        "reading": "무신",
+        "grade": "대흉",
+        "name": "靑龍折足",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "吉門이면 겨우 일을 꾀하나 凶門이면 재앙 · 손재가 따르고 발의 병을 조심한다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "戊壬": {
+        "heaven": "戊",
+        "earth": "壬",
+        "reading": "무임",
+        "grade": "길",
+        "name": "山明水秀",
+        "alternateNames": [
+          "靑龍入天牢"
+        ],
+        "tableNote": null,
+        "interpretation": "용이 감옥에 든다. 일이 묶이기 쉬우니 무리하게 펼치지 않는다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "戊癸": {
+        "heaven": "戊",
+        "earth": "癸",
+        "reading": "무계",
+        "grade": "대흉",
+        "name": "靑龍華蓋",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "吉門이면 복이 오고, 凶門이면 일이 꼬인다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "己甲": {
+        "heaven": "己",
+        "earth": "甲",
+        "reading": "기갑",
+        "grade": "흉",
+        "name": "犬遇靑龍",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "개가 용을 만난다. 吉門이면 바라던 일이 이뤄지고 윗사람이 반기나, 凶門이면 애만 쓴다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "己乙": {
+        "heaven": "己",
+        "earth": "乙",
+        "reading": "기을",
+        "grade": "길",
+        "name": "柔情密意",
+        "alternateNames": [
+          "墓神不明"
+        ],
+        "tableNote": null,
+        "interpretation": "무덤 기운에 별빛이 흐려진다. 나서지 말고 몸을 숨기는 데 쓴다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "己丙": {
+        "heaven": "己",
+        "earth": "丙",
+        "reading": "기병",
+        "grade": "흉",
+        "name": "火悖地戶",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "불이 땅의 문에 갇혀 어지럽다. 원한으로 서로 해치고 남녀 문제로 이름을 더럽힌다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "己丁": {
+        "heaven": "己",
+        "earth": "丁",
+        "reading": "기정",
+        "grade": "길",
+        "name": "朱雀入墓",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "주작이 무덤에 든다. 문서 · 송사는 처음엔 굽어도 뒤에 바로잡힌다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "己戊": {
+        "heaven": "己",
+        "earth": "戊",
+        "reading": "기무",
+        "grade": "길",
+        "name": "犬遇靑龍",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "吉門이면 꾀하는 일이 뜻대로 되고 윗사람의 도움을 얻는다. 凶門이면 헛수고.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "己己": {
+        "heaven": "己",
+        "earth": "己",
+        "reading": "기기",
+        "grade": "흉",
+        "name": "地戶逢鬼",
+        "alternateNames": [],
+        "tableNote": "干伏",
+        "interpretation": "땅의 문에서 귀신을 만난다. 병자는 위태롭고 모든 일이 이뤄지지 않는다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "己庚": {
+        "heaven": "己",
+        "earth": "庚",
+        "reading": "기경",
+        "grade": "대흉",
+        "name": "刑格返名",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "송사에 먼저 움직이는 쪽이 불리하고, 숨은 모함이 있다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "己辛": {
+        "heaven": "己",
+        "earth": "辛",
+        "reading": "기신",
+        "grade": "대흉",
+        "name": "遊魂入墓",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "떠도는 혼이 무덤에 든다. 음한 기운 · 삿된 기운에 시달리기 쉽다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "己壬": {
+        "heaven": "己",
+        "earth": "壬",
+        "reading": "기임",
+        "grade": "대흉",
+        "name": "地網高張",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "땅의 그물이 높이 펼쳐진다. 남녀 간의 간사한 일로 다툼 · 상해가 생긴다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "己癸": {
+        "heaven": "己",
+        "earth": "癸",
+        "reading": "기계",
+        "grade": "대흉",
+        "name": "地刑玄武",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "병이 위중해지고 구금 · 송사의 재앙이 있다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "庚甲": {
+        "heaven": "庚",
+        "earth": "甲",
+        "reading": "경갑",
+        "grade": "대흉",
+        "name": "伏宮格",
+        "alternateNames": [],
+        "tableNote": "伏宮",
+        "interpretation": "庚이 主帥(直符)를 친다. 무엇을 꾀해도 되지 않는 大凶.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "庚乙": {
+        "heaven": "庚",
+        "earth": "乙",
+        "reading": "경을",
+        "grade": "흉",
+        "name": "太白逢星",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "쇠가 해를 만난다. 물러나면 길하고 나아가면 흉하다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "庚丙": {
+        "heaven": "庚",
+        "earth": "丙",
+        "reading": "경병",
+        "grade": "대흉",
+        "name": "太白入熒",
+        "alternateNames": [],
+        "tableNote": "白入熒",
+        "interpretation": "쇠가 불 자리에 든다. 도둑이 반드시 오니 지키는 쪽은 손재, 치는 쪽은 이롭다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "庚丁": {
+        "heaven": "庚",
+        "earth": "丁",
+        "reading": "경정",
+        "grade": "길",
+        "name": "亭亭之格",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "사사로운 정 · 이성 문제로 관재가 생긴다. 吉門이면 구제되나 凶門이면 흉하다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "庚戊": {
+        "heaven": "庚",
+        "earth": "戊",
+        "reading": "경무",
+        "grade": "흉",
+        "name": "天乙伏宮",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "백사를 꾀할 수 없다. 움직이면 主가 꺾인다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "庚己": {
+        "heaven": "庚",
+        "earth": "己",
+        "reading": "경기",
+        "grade": "대흉",
+        "name": "官符刑格",
+        "alternateNames": [],
+        "tableNote": "刑格",
+        "interpretation": "관재 · 구설로 형벌을 받는다. 구금되면 더 흉하다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "庚庚": {
+        "heaven": "庚",
+        "earth": "庚",
+        "reading": "경경",
+        "grade": "대흉",
+        "name": "太白同宮",
+        "alternateNames": [],
+        "tableNote": "戰格",
+        "interpretation": "戰格. 관재 · 횡액이 따르고 형제 · 동료끼리 정면으로 부딪친다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "庚辛": {
+        "heaven": "庚",
+        "earth": "辛",
+        "reading": "경신",
+        "grade": "대흉",
+        "name": "白虎干格",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "먼 길을 떠나면 사고가 나고, 재물을 구하면 크게 흉하다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "庚壬": {
+        "heaven": "庚",
+        "earth": "壬",
+        "reading": "경임",
+        "grade": "대흉",
+        "name": "移蕩之格",
+        "alternateNames": [],
+        "tableNote": "小格",
+        "interpretation": "小格. 먼 길에서 길을 잃고 남녀 간 소식이 끊긴다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "庚癸": {
+        "heaven": "庚",
+        "earth": "癸",
+        "reading": "경계",
+        "grade": "대흉",
+        "name": "大格",
+        "alternateNames": [],
+        "tableNote": "大格",
+        "interpretation": "기다리던 사람은 오고 송사는 그치나, 출산은 모자가 함께 상하는 大凶.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "辛甲": {
+        "heaven": "辛",
+        "earth": "甲",
+        "reading": "신갑",
+        "grade": "흉",
+        "name": "困龍被傷",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "갇힌 용이 상한다. 관재 · 손재가 따르니 몸을 굽혀 분수를 지키면 무사하고, 함부로 움직이면 화를 부른다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "辛乙": {
+        "heaven": "辛",
+        "earth": "乙",
+        "reading": "신을",
+        "grade": "대흉",
+        "name": "白虎猖狂",
+        "alternateNames": [],
+        "tableNote": "虎猖狂",
+        "interpretation": "집안이 기울고 사람이 상한다. 출행하면 놀랄 일, 먼 길엔 재앙이 있다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "辛丙": {
+        "heaven": "辛",
+        "earth": "丙",
+        "reading": "신병",
+        "grade": "길",
+        "name": "干合孛師",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "吉門이면 길, 凶門이면 흉. 재물 때문에 송사가 생기기 쉽다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "辛丁": {
+        "heaven": "辛",
+        "earth": "丁",
+        "reading": "신정",
+        "grade": "길",
+        "name": "獄神得奇",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "장사하면 몇 배의 이익을 얻고, 갇힌 이는 사면을 받는다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "辛戊": {
+        "heaven": "辛",
+        "earth": "戊",
+        "reading": "신무",
+        "grade": "흉",
+        "name": "困龍被傷",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "관재 · 손재가 따른다. 굽히고 지키면 무사하나 망동하면 화가 커진다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "辛己": {
+        "heaven": "辛",
+        "earth": "己",
+        "reading": "신기",
+        "grade": "흉",
+        "name": "入獄自刑",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "아랫사람이 주인을 배반하고, 억울한 송사를 풀기 어렵다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "辛庚": {
+        "heaven": "辛",
+        "earth": "庚",
+        "reading": "신경",
+        "grade": "대흉",
+        "name": "白虎出力",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "칼날이 맞부딪쳐 주객이 서로 상한다. 물러서 양보하면 낫고 억지로 나아가면 피를 본다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "辛辛": {
+        "heaven": "辛",
+        "earth": "辛",
+        "reading": "신신",
+        "grade": "대흉",
+        "name": "伏吟天庭",
+        "alternateNames": [],
+        "tableNote": "干伏",
+        "interpretation": "공적인 일은 그르치고 사사로운 일에 매달린다. 송사는 스스로 죄를 뒤집어쓴다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "辛壬": {
+        "heaven": "辛",
+        "earth": "壬",
+        "reading": "신임",
+        "grade": "대흉",
+        "name": "凶蛇入獄",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "두 남자가 한 여자를 다투고 송사가 그치지 않는다. 먼저 움직이는 쪽이 이치를 잃는다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "辛癸": {
+        "heaven": "辛",
+        "earth": "癸",
+        "reading": "신계",
+        "grade": "대흉",
+        "name": "天牢華蓋",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "해와 달이 빛을 잃고 하늘 그물에 걸려, 움직임마다 어긋난다.",
+        "refs": [
+          "M10",
+          "M12"
+        ]
+      },
+      "壬甲": {
+        "heaven": "壬",
+        "earth": "甲",
+        "reading": "임갑",
+        "grade": "흉",
+        "name": "小蛇化龍",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "작은 뱀이 용이 된다. 남자는 출세하고 여자는 아이를 얻는다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "壬乙": {
+        "heaven": "壬",
+        "earth": "乙",
+        "reading": "임을",
+        "grade": "흉",
+        "name": "小蛇得勢",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "여자는 순하고 남자는 뜻을 편다. 출산 · 녹봉에 경사가 있다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "壬丙": {
+        "heaven": "壬",
+        "earth": "丙",
+        "reading": "임병",
+        "grade": "흉",
+        "name": "水蛇入火",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "관재 · 구금이 잇달아 끊이지 않는다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "壬丁": {
+        "heaven": "壬",
+        "earth": "丁",
+        "reading": "임정",
+        "grade": "길",
+        "name": "干合星奇",
+        "alternateNames": [
+          "干合蛇刑"
+        ],
+        "tableNote": null,
+        "interpretation": "문서에 얽히고 귀인은 분주하다. 남자에겐 길하고 여자에겐 흉하다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "壬戊": {
+        "heaven": "壬",
+        "earth": "戊",
+        "reading": "임무",
+        "grade": "길",
+        "name": "小蛇化龍",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "작은 것이 크게 자란다. 남자는 뜻을 이루고 여자는 출산에 경사가 있다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "壬己": {
+        "heaven": "壬",
+        "earth": "己",
+        "reading": "임기",
+        "grade": "흉",
+        "name": "反吟蛇刑",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "송사에 지고 큰 화가 닥친다. 순하게 지키면 길하고 함부로 움직이면 흉하다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "壬庚": {
+        "heaven": "壬",
+        "earth": "庚",
+        "reading": "임경",
+        "grade": "대흉",
+        "name": "太白擒蛇",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "쇠가 뱀을 붙잡는다. 송사가 공평하게 가려지고 옳고 그름이 바로 판가름 난다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "壬辛": {
+        "heaven": "壬",
+        "earth": "辛",
+        "reading": "임신",
+        "grade": "길",
+        "name": "淘洗珠玉",
+        "alternateNames": [
+          "螣蛇相纏"
+        ],
+        "tableNote": null,
+        "interpretation": "뱀이 서로 얽힌다. 吉門을 얻어도 편치 않고, 꾀하는 일은 남에게 속는다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "壬壬": {
+        "heaven": "壬",
+        "earth": "壬",
+        "reading": "임임",
+        "grade": "대흉",
+        "name": "蛇入地羅",
+        "alternateNames": [],
+        "tableNote": "干伏",
+        "interpretation": "밖의 사람에게 얽히고 안의 일은 쓸쓸하다. 吉門 · 吉星이어야 겨우 낭패를 면한다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "壬癸": {
+        "heaven": "壬",
+        "earth": "癸",
+        "reading": "임계",
+        "grade": "대흉",
+        "name": "幼女姦淫",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "집안의 추문이 밖으로 새어 나간다. 門이 길해도 星이 흉하면 복이 화로 바뀐다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "癸甲": {
+        "heaven": "癸",
+        "earth": "甲",
+        "reading": "계갑",
+        "grade": "길",
+        "name": "楊柳甘露",
+        "alternateNames": [
+          "天乙會合"
+        ],
+        "tableNote": null,
+        "interpretation": "하늘의 귀인이 만난다. 재물 · 혼인에 기쁨이 있고 좋은 사람의 도움으로 일이 이뤄진다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "癸乙": {
+        "heaven": "癸",
+        "earth": "乙",
+        "reading": "계을",
+        "grade": "흉",
+        "name": "華蓋逢星",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "귀인은 녹봉 · 지위를 얻고 보통 사람은 평안하다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "癸丙": {
+        "heaven": "癸",
+        "earth": "丙",
+        "reading": "계병",
+        "grade": "길",
+        "name": "華蓋孛師",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "귀천을 막론하고 불리하나, 윗사람에게만은 인정받는다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "癸丁": {
+        "heaven": "癸",
+        "earth": "丁",
+        "reading": "계정",
+        "grade": "대흉",
+        "name": "螣蛇夭矯",
+        "alternateNames": [],
+        "tableNote": "蛇夭矯",
+        "interpretation": "문서 · 관재 시비에 얽혀 불길 속처럼 피할 길이 없다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "癸戊": {
+        "heaven": "癸",
+        "earth": "戊",
+        "reading": "계무",
+        "grade": "길",
+        "name": "天乙會合",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "재물 · 혼인에 기쁨이 있고 귀인의 도움으로 일이 성사된다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "癸己": {
+        "heaven": "癸",
+        "earth": "己",
+        "reading": "계기",
+        "grade": "흉",
+        "name": "華蓋地戶",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "남녀 모두 소식이 막힌다. 몸을 숨기고 재난을 피하는 데에만 좋다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "癸庚": {
+        "heaven": "癸",
+        "earth": "庚",
+        "reading": "계경",
+        "grade": "대흉",
+        "name": "太白入網",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "힘으로 다투다 스스로 죄를 뒤집어쓴다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "癸辛": {
+        "heaven": "癸",
+        "earth": "辛",
+        "reading": "계신",
+        "grade": "대흉",
+        "name": "網蓋天牢",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "병과 송사를 보면 크게 흉하다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "癸壬": {
+        "heaven": "癸",
+        "earth": "壬",
+        "reading": "계임",
+        "grade": "대흉",
+        "name": "復見螣蛇",
+        "alternateNames": [],
+        "tableNote": null,
+        "interpretation": "혼인이 거듭 꼬이고, 뒤의 인연은 자식이 귀하다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      },
+      "癸癸": {
+        "heaven": "癸",
+        "earth": "癸",
+        "reading": "계계",
+        "grade": "대흉",
+        "name": "天網四張",
+        "alternateNames": [],
+        "tableNote": "干伏",
+        "interpretation": "길 떠난 이는 동행을 잃고 병 · 송사 모두 상한다.",
+        "refs": [
+          "M10",
+          "M13"
+        ]
+      }
+    },
+    "hexagrams": {
+      "乾乾": {
+        "upper": "乾",
+        "lower": "乾",
+        "nameKo": "건위천",
+        "nameHanja": "乾爲天",
+        "grade": "소흉",
+        "interpretation": "굳센 기운이 끝없이 이어진다. 꾸준히 밀고 가면 이루나, 서두르거나 교만하면 꺾인다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "乾兌": {
+        "upper": "乾",
+        "lower": "兌",
+        "nameKo": "천택리",
+        "nameHanja": "天澤履",
+        "grade": "소흉",
+        "interpretation": "호랑이 꼬리를 밟는 형국. 예를 지키고 몸을 낮추면 무사하고, 자만하면 화를 부른다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "乾離": {
+        "upper": "乾",
+        "lower": "離",
+        "nameKo": "천화동인",
+        "nameHanja": "天火同人",
+        "grade": "소길",
+        "interpretation": "뜻이 같은 사람과 힘을 모은다. 공정하게 협력하면 이루고, 사사로운 무리는 탈이 난다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "乾震": {
+        "upper": "乾",
+        "lower": "震",
+        "nameKo": "천뢰무망",
+        "nameHanja": "天雷无妄",
+        "grade": "소흉",
+        "interpretation": "거짓이 없어야 하는 때. 정직하면 무탈하나 뜻밖의 재앙이 있으니 함부로 나아가지 않는다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "乾巽": {
+        "upper": "乾",
+        "lower": "巽",
+        "nameKo": "천풍구",
+        "nameHanja": "天風姤",
+        "grade": "대흉",
+        "interpretation": "뜻밖의 만남. 우연한 인연 · 유혹을 경계하고 큰일보다 작은 일에 그친다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "乾坎": {
+        "upper": "乾",
+        "lower": "坎",
+        "nameKo": "천수송",
+        "nameHanja": "天水訟",
+        "grade": "대길",
+        "interpretation": "다툼과 송사. 끝까지 다투면 흉하니 중도에 멈추고 덕망 있는 이의 중재를 구한다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "乾艮": {
+        "upper": "乾",
+        "lower": "艮",
+        "nameKo": "천산둔",
+        "nameHanja": "天山遯",
+        "grade": "대길",
+        "interpretation": "물러나 숨는다. 기세가 기울 때 제때 몸을 빼면 화를 피한다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "乾坤": {
+        "upper": "乾",
+        "lower": "坤",
+        "nameKo": "천지비",
+        "nameHanja": "天地否",
+        "grade": "소흉",
+        "interpretation": "하늘과 땅이 통하지 않는다. 막힘이 극에 달한 때이니 물러서 때를 기다린다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "兌乾": {
+        "upper": "兌",
+        "lower": "乾",
+        "nameKo": "택천쾌",
+        "nameHanja": "澤天夬",
+        "grade": "대길",
+        "interpretation": "결단해 끊어 낸다. 문제를 과감히 정리하되, 힘으로만 밀면 반발을 산다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "兌兌": {
+        "upper": "兌",
+        "lower": "兌",
+        "nameKo": "태위택",
+        "nameHanja": "兌爲澤",
+        "grade": "대흉",
+        "interpretation": "기쁨이 겹친다. 즐거움은 짧고 말이 많아지니 아첨 · 구설을 경계한다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "兌離": {
+        "upper": "兌",
+        "lower": "離",
+        "nameKo": "택화혁",
+        "nameHanja": "澤火革",
+        "grade": "소길",
+        "interpretation": "바꾸고 고친다. 때와 신뢰를 얻은 개혁은 처음엔 어려워도 끝내 이룬다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "兌震": {
+        "upper": "兌",
+        "lower": "震",
+        "nameKo": "택뢰수",
+        "nameHanja": "澤雷隨",
+        "grade": "대흉",
+        "interpretation": "따라간다. 때와 흐름을 읽어 바른 쪽을 따르면 순조롭다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "兌巽": {
+        "upper": "兌",
+        "lower": "巽",
+        "nameKo": "택풍대과",
+        "nameHanja": "澤風大過",
+        "grade": "소흉",
+        "interpretation": "대들보가 휜다. 짐이 지나치게 무거우니 무리하지 말고 중심을 잡는다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "兌坎": {
+        "upper": "兌",
+        "lower": "坎",
+        "nameKo": "택수곤",
+        "nameHanja": "澤水困",
+        "grade": "대길",
+        "interpretation": "곤궁하다. 말이 먹히지 않는 때이니 바름을 지키며 견디면 벗어난다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "兌艮": {
+        "upper": "兌",
+        "lower": "艮",
+        "nameKo": "택산함",
+        "nameHanja": "澤山咸",
+        "grade": "대길",
+        "interpretation": "서로 느껴 통한다. 진심으로 감응해 도움을 얻고, 혼인 · 교제에 좋다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "兌坤": {
+        "upper": "兌",
+        "lower": "坤",
+        "nameKo": "택지췌",
+        "nameHanja": "澤地萃",
+        "grade": "소흉",
+        "interpretation": "사람과 재물이 모인다. 크게 모이는 때이나 다툼 · 도난 · 구설에 대비한다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "離乾": {
+        "upper": "離",
+        "lower": "乾",
+        "nameKo": "화천대유",
+        "nameHanja": "火天大有",
+        "grade": "대길",
+        "interpretation": "크게 가진다. 풍요와 성공의 때이니, 넘칠수록 겸손하게 쇠퇴에 대비한다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "離兌": {
+        "upper": "離",
+        "lower": "兌",
+        "nameKo": "화택규",
+        "nameHanja": "火澤睽",
+        "grade": "소흉",
+        "interpretation": "서로 어긋난다. 뜻이 갈려 큰일은 어렵고, 작은 일만 화합으로 이룬다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "離離": {
+        "upper": "離",
+        "lower": "離",
+        "nameKo": "리위화",
+        "nameHanja": "離爲火",
+        "grade": "소흉",
+        "interpretation": "밝음이 겹친다. 바른 것에 붙어 있으면 빛나나, 변화가 잦아 마음을 다잡아야 한다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "離震": {
+        "upper": "離",
+        "lower": "震",
+        "nameKo": "화뢰서합",
+        "nameHanja": "火雷噬嗑",
+        "grade": "소흉",
+        "interpretation": "씹어서 합한다. 가로막는 것을 노력과 공정한 판단으로 깨뜨린다. 송사 · 형벌의 상.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "離巽": {
+        "upper": "離",
+        "lower": "巽",
+        "nameKo": "화풍정",
+        "nameHanja": "火風鼎",
+        "grade": "소흉",
+        "interpretation": "솥에 새것을 익힌다. 낡은 것을 버리고 새것을 받아들여 안정을 얻는다. 협력 · 인연에 좋다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "離坎": {
+        "upper": "離",
+        "lower": "坎",
+        "nameKo": "화수미제",
+        "nameHanja": "火水未濟",
+        "grade": "소흉",
+        "interpretation": "아직 건너지 못했다. 일이 미완이니 서두르지 말고 차근차근 나아간다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "離艮": {
+        "upper": "離",
+        "lower": "艮",
+        "nameKo": "화산려",
+        "nameHanja": "火山旅",
+        "grade": "대길",
+        "interpretation": "나그네 길. 떠돌고 불안한 때라 작은 일만 이루니 현상 유지가 낫다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "離坤": {
+        "upper": "離",
+        "lower": "坤",
+        "nameKo": "화지진",
+        "nameHanja": "火地晉",
+        "grade": "소흉",
+        "interpretation": "해가 땅 위로 떠오른다. 나아가 인정받고 지위가 오른다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "震乾": {
+        "upper": "震",
+        "lower": "乾",
+        "nameKo": "뇌천대장",
+        "nameHanja": "雷天大壯",
+        "grade": "대길",
+        "interpretation": "힘이 크게 성하다. 기세가 넘쳐 과하면 그르치니 절제하고 바름을 지킨다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "震兌": {
+        "upper": "震",
+        "lower": "兌",
+        "nameKo": "뇌택귀매",
+        "nameHanja": "雷澤歸妹",
+        "grade": "대흉",
+        "interpretation": "순서를 어긴 혼인. 서두른 결합 · 부당한 관계는 흉하고 나아가면 불리하다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "震離": {
+        "upper": "震",
+        "lower": "離",
+        "nameKo": "뇌화풍",
+        "nameHanja": "雷火豊",
+        "grade": "소길",
+        "interpretation": "풍성함의 절정. 지금이 정점이니 작은 이득에 그치고 기울 때를 대비한다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "震震": {
+        "upper": "震",
+        "lower": "震",
+        "nameKo": "진위뢰",
+        "nameHanja": "震爲雷",
+        "grade": "대흉",
+        "interpretation": "우레가 거듭 친다. 갑작스러운 놀람 · 변동이 있으니 경거망동과 다툼을 삼간다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "震巽": {
+        "upper": "震",
+        "lower": "巽",
+        "nameKo": "뇌풍항",
+        "nameHanja": "雷風恒",
+        "grade": "소흉",
+        "interpretation": "오래 이어 간다. 한결같이 꾸준하면 오래가는 성과를 얻는다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "震坎": {
+        "upper": "震",
+        "lower": "坎",
+        "nameKo": "뇌수해",
+        "nameHanja": "雷水解",
+        "grade": "대길",
+        "interpretation": "얽힌 것이 풀린다. 어려움이 걷히는 때이니 남은 일은 빨리 매듭짓는다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "震艮": {
+        "upper": "震",
+        "lower": "艮",
+        "nameKo": "뇌산소과",
+        "nameHanja": "雷山小過",
+        "grade": "대길",
+        "interpretation": "조금 지나치다. 작은 일은 되고 큰일은 안 되니 낮추고 물러선다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "震坤": {
+        "upper": "震",
+        "lower": "坤",
+        "nameKo": "뇌지예",
+        "nameHanja": "雷地豫",
+        "grade": "소흉",
+        "interpretation": "기뻐하며 미리 대비한다. 고생 끝에 인정받으나 안일하면 그르친다.",
+        "refs": [
+          "M13",
+          "M14"
+        ]
+      },
+      "巽乾": {
+        "upper": "巽",
+        "lower": "乾",
+        "nameKo": "풍천소축",
+        "nameHanja": "風天小畜",
+        "grade": "소흉",
+        "interpretation": "조금 쌓는다. 막혀 크게 펴지 못하니 작은 일만 하고 큰일은 미룬다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "巽兌": {
+        "upper": "巽",
+        "lower": "兌",
+        "nameKo": "풍택중부",
+        "nameHanja": "風澤中孚",
+        "grade": "소흉",
+        "interpretation": "속에서 우러난 믿음. 성실과 신의로 어려운 상황도 뚫는다. 고집은 금물.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "巽離": {
+        "upper": "巽",
+        "lower": "離",
+        "nameKo": "풍화가인",
+        "nameHanja": "風火家人",
+        "grade": "소길",
+        "interpretation": "집안 사람. 가정 · 조직의 안을 바로 세우는 데 좋고, 새 일을 벌이기는 삼간다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "巽震": {
+        "upper": "巽",
+        "lower": "震",
+        "nameKo": "풍뢰익",
+        "nameHanja": "風雷益",
+        "grade": "소흉",
+        "interpretation": "더한다. 적극적으로 움직이면 이익이 있으나 변화에는 신중을 기한다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "巽巽": {
+        "upper": "巽",
+        "lower": "巽",
+        "nameKo": "손위풍",
+        "nameHanja": "巽爲風",
+        "grade": "대흉",
+        "interpretation": "바람이 거듭 분다. 변동이 잦으니 몸을 낮추고 믿을 만한 이를 따른다. 작은 성취.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "巽坎": {
+        "upper": "巽",
+        "lower": "坎",
+        "nameKo": "풍수환",
+        "nameHanja": "風水渙",
+        "grade": "대길",
+        "interpretation": "흩어진다. 어려움은 풀리나 사람 · 재물이 흩어지기 쉬우니 구심점을 세운다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "巽艮": {
+        "upper": "巽",
+        "lower": "艮",
+        "nameKo": "풍산점",
+        "nameHanja": "風山漸",
+        "grade": "대길",
+        "interpretation": "차츰 나아간다. 순서를 밟아 천천히 가면 이룬다. 혼인에 길하다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "巽坤": {
+        "upper": "巽",
+        "lower": "坤",
+        "nameKo": "풍지관",
+        "nameHanja": "風地觀",
+        "grade": "소흉",
+        "interpretation": "살펴본다. 정신 · 학문의 일에 좋고 물질적 결과는 불확실하니 관망한다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坎乾": {
+        "upper": "坎",
+        "lower": "乾",
+        "nameKo": "수천수",
+        "nameHanja": "水天需",
+        "grade": "대길",
+        "interpretation": "기다린다. 때를 기다리면 이루고 서두르면 실패한다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坎兌": {
+        "upper": "坎",
+        "lower": "兌",
+        "nameKo": "수택절",
+        "nameHanja": "水澤節",
+        "grade": "소흉",
+        "interpretation": "마디를 짓는다. 분수와 한도를 지키면 형통하고, 지나친 욕심도 지나친 절제도 탈이 된다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坎離": {
+        "upper": "坎",
+        "lower": "離",
+        "nameKo": "수화기제",
+        "nameHanja": "水火旣濟",
+        "grade": "소흉",
+        "interpretation": "이미 이루었다. 일은 성사되었으나 이후 기울기 쉬우니 지키는 데 힘쓴다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坎震": {
+        "upper": "坎",
+        "lower": "震",
+        "nameKo": "수뢰둔",
+        "nameHanja": "水雷屯",
+        "grade": "소흉",
+        "interpretation": "처음의 진통. 시작 단계의 어려움이니 조력자를 구하고 경솔히 움직이지 않는다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坎巽": {
+        "upper": "坎",
+        "lower": "巽",
+        "nameKo": "수풍정",
+        "nameHanja": "水風井",
+        "grade": "소흉",
+        "interpretation": "우물을 판다. 들인 공에 비해 얻음이 적을 수 있으니 꾸준하고 꼼꼼하게 한다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坎坎": {
+        "upper": "坎",
+        "lower": "坎",
+        "nameKo": "감위수",
+        "nameHanja": "坎爲水",
+        "grade": "소흉",
+        "interpretation": "험난함이 겹친다. 거듭되는 고난을 신의와 인내로 버텨 넘는다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坎艮": {
+        "upper": "坎",
+        "lower": "艮",
+        "nameKo": "수산건",
+        "nameHanja": "水山蹇",
+        "grade": "대길",
+        "interpretation": "절뚝이며 걷는다. 장애가 이어지니 바른 길을 지키며 도움을 구한다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坎坤": {
+        "upper": "坎",
+        "lower": "坤",
+        "nameKo": "수지비",
+        "nameHanja": "水地比",
+        "grade": "소흉",
+        "interpretation": "가까이 친해 돕는다. 협력과 화합으로 길하나, 머뭇거리면 기회를 놓친다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "艮乾": {
+        "upper": "艮",
+        "lower": "乾",
+        "nameKo": "산천대축",
+        "nameHanja": "山天大畜",
+        "grade": "대길",
+        "interpretation": "크게 쌓는다. 실력과 덕을 쌓은 뒤 움직이면 큰일을 이룬다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "艮兌": {
+        "upper": "艮",
+        "lower": "兌",
+        "nameKo": "산택손",
+        "nameHanja": "山澤損",
+        "grade": "소흉",
+        "interpretation": "덜어 낸다. 먼저 손해를 감수하고 베풀면 뒤에 이익이 돌아온다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "艮離": {
+        "upper": "艮",
+        "lower": "離",
+        "nameKo": "산화비",
+        "nameHanja": "山火賁",
+        "grade": "소길",
+        "interpretation": "꾸민다. 겉모양은 좋으나 실속이 적으니 작은 일에 그친다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "艮震": {
+        "upper": "艮",
+        "lower": "震",
+        "nameKo": "산뢰이",
+        "nameHanja": "山雷頤",
+        "grade": "소흉",
+        "interpretation": "기른다. 먹고 말하는 것을 삼가며 몸과 실력을 기른다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "艮巽": {
+        "upper": "艮",
+        "lower": "巽",
+        "nameKo": "산풍고",
+        "nameHanja": "山風蠱",
+        "grade": "소흉",
+        "interpretation": "썩은 것을 바로잡는다. 묵은 폐단을 정리하면 새로 일어설 수 있다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "艮坎": {
+        "upper": "艮",
+        "lower": "坎",
+        "nameKo": "산수몽",
+        "nameHanja": "山水蒙",
+        "grade": "대길",
+        "interpretation": "어리석음을 깨우친다. 배우고 스승을 구하는 데 좋고, 섣부른 판단은 금물.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "艮艮": {
+        "upper": "艮",
+        "lower": "艮",
+        "nameKo": "간위산",
+        "nameHanja": "艮爲山",
+        "grade": "소흉",
+        "interpretation": "그친다. 움직이면 막히니 멈추고 지키는 것이 이롭다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "艮坤": {
+        "upper": "艮",
+        "lower": "坤",
+        "nameKo": "산지박",
+        "nameHanja": "山地剝",
+        "grade": "대흉",
+        "interpretation": "깎여 나간다. 기반이 무너지는 때이니 움직이지 말고 손실을 막는다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坤乾": {
+        "upper": "坤",
+        "lower": "乾",
+        "nameKo": "지천태",
+        "nameHanja": "地天泰",
+        "grade": "대길",
+        "interpretation": "하늘과 땅이 통한다. 만사가 형통하는 태평의 때이니 기울 때를 미리 대비한다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坤兌": {
+        "upper": "坤",
+        "lower": "兌",
+        "nameKo": "지택림",
+        "nameHanja": "地澤臨",
+        "grade": "소흉",
+        "interpretation": "다가가 임한다. 기세가 오르는 때이나 오래가지 않으니 때를 놓치지 않는다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坤離": {
+        "upper": "坤",
+        "lower": "離",
+        "nameKo": "지화명이",
+        "nameHanja": "地火明夷",
+        "grade": "소길",
+        "interpretation": "밝음이 상한다. 재능을 감추고 몸을 낮춰 어려움을 견딘다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坤震": {
+        "upper": "坤",
+        "lower": "震",
+        "nameKo": "지뢰복",
+        "nameHanja": "地雷復",
+        "grade": "소흉",
+        "interpretation": "다시 돌아온다. 회복이 시작되니 서두르지 말고 차근차근 키운다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坤巽": {
+        "upper": "坤",
+        "lower": "巽",
+        "nameKo": "지풍승",
+        "nameHanja": "地風升",
+        "grade": "소흉",
+        "interpretation": "올라간다. 한 걸음씩 위로 올라 지위 · 사업이 커지고 귀인을 만난다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坤坎": {
+        "upper": "坤",
+        "lower": "坎",
+        "nameKo": "지수사",
+        "nameHanja": "地水師",
+        "grade": "대길",
+        "interpretation": "군대를 이끈다. 경쟁 · 조직을 이끄는 때이니 바르고 노련한 지휘라야 이긴다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坤艮": {
+        "upper": "坤",
+        "lower": "艮",
+        "nameKo": "지산겸",
+        "nameHanja": "地山謙",
+        "grade": "소흉",
+        "interpretation": "겸손하다. 스스로 낮출수록 높아지니 끝이 좋다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      },
+      "坤坤": {
+        "upper": "坤",
+        "lower": "坤",
+        "nameKo": "곤위지",
+        "nameHanja": "坤爲地",
+        "grade": "대흉",
+        "interpretation": "순한 땅. 앞장서기보다 따르며 받쳐 주면 이롭다.",
+        "refs": [
+          "M13",
+          "M15"
+        ]
+      }
+    },
+    "humanAffairs": {
+      "columns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rows": {
+        "直符": [
+          "길",
+          "길",
+          "길",
+          "길",
+          "평",
+          "길",
+          "길",
+          "길",
+          "길"
+        ],
+        "螣蛇": [
+          "평",
+          "평",
+          "평",
+          "평",
+          "흉",
+          "평",
+          "평",
+          "평",
+          "평"
+        ],
+        "太陰": [
+          "길",
+          "길",
+          "길",
+          "길",
+          "평",
+          "길",
+          "길",
+          "길",
+          "길"
+        ],
+        "六合": [
+          "길",
+          "길",
+          "길",
+          "길",
+          "평",
+          "길",
+          "길",
+          "길",
+          "길"
+        ],
+        "勾陳": [
+          "평",
+          "평",
+          "평",
+          "평",
+          "흉",
+          "평",
+          "평",
+          "평",
+          "평"
+        ],
+        "朱雀": [
+          "평",
+          "평",
+          "평",
+          "평",
+          "흉",
+          "평",
+          "평",
+          "평",
+          "평"
+        ],
+        "九地": [
+          "길",
+          "길",
+          "길",
+          "길",
+          "평",
+          "길",
+          "길",
+          "길",
+          "길"
+        ],
+        "九天": [
+          "길",
+          "길",
+          "길",
+          "길",
+          "평",
+          "길",
+          "길",
+          "길",
+          "길"
+        ]
+      },
+      "oppositeOfFiveUsesColumn": 5,
+      "refs": [
+        "M07",
+        "S05"
+      ]
+    }
+  },
+  "timeScales": [
+    {
+      "id": "運盤",
+      "ko": "운반",
+      "changeInterval": {
+        "value": 360,
+        "unit": "year"
+      },
+      "practicePeriod": {
+        "min": {
+          "value": 10800,
+          "unit": "year"
+        },
+        "minInclusive": true,
+        "max": {
+          "value": 129600,
+          "unit": "year"
+        },
+        "maxInclusive": false
+      },
+      "responseRange": {
+        "min": {
+          "value": 32400,
+          "unit": "year"
+        },
+        "max": {
+          "value": 388800,
+          "unit": "year"
+        }
+      },
+      "newBaseAtOrAfter": {
+        "value": 129600,
+        "unit": "year"
+      },
+      "refs": [
+        "M06"
+      ]
+    },
+    {
+      "id": "世盤",
+      "ko": "세반",
+      "changeInterval": {
+        "value": 30,
+        "unit": "year"
+      },
+      "practicePeriod": {
+        "min": {
+          "value": 360,
+          "unit": "year"
+        },
+        "minInclusive": true,
+        "max": {
+          "value": 10800,
+          "unit": "year"
+        },
+        "maxInclusive": false
+      },
+      "responseRange": {
+        "min": {
+          "value": 1080,
+          "unit": "year"
+        },
+        "max": {
+          "value": 32400,
+          "unit": "year"
+        }
+      },
+      "newBaseAtOrAfter": {
+        "value": 10800,
+        "unit": "year"
+      },
+      "refs": [
+        "M06"
+      ]
+    },
+    {
+      "id": "年盤",
+      "ko": "연반",
+      "changeInterval": {
+        "value": 1,
+        "unit": "year"
+      },
+      "practicePeriod": {
+        "min": {
+          "value": 30,
+          "unit": "year"
+        },
+        "minInclusive": true,
+        "max": {
+          "value": 360,
+          "unit": "year"
+        },
+        "maxInclusive": true
+      },
+      "responseRange": {
+        "min": {
+          "value": 90,
+          "unit": "year"
+        },
+        "max": {
+          "value": 1080,
+          "unit": "year"
+        }
+      },
+      "newBaseAtOrAfter": {
+        "value": 360,
+        "unit": "year"
+      },
+      "refs": [
+        "M06"
+      ]
+    },
+    {
+      "id": "月盤",
+      "ko": "월반",
+      "changeInterval": {
+        "value": 1,
+        "unit": "month"
+      },
+      "practicePeriod": {
+        "min": {
+          "value": 1,
+          "unit": "year"
+        },
+        "minInclusive": true,
+        "max": {
+          "value": 30,
+          "unit": "year"
+        },
+        "maxInclusive": false
+      },
+      "responseRange": {
+        "min": {
+          "value": 3,
+          "unit": "year"
+        },
+        "max": {
+          "value": 90,
+          "unit": "year"
+        }
+      },
+      "newBaseAtOrAfter": {
+        "value": 30,
+        "unit": "year"
+      },
+      "refs": [
+        "M06",
+        "S04"
+      ]
+    },
+    {
+      "id": "日盤",
+      "ko": "일반",
+      "changeInterval": {
+        "value": 1,
+        "unit": "day"
+      },
+      "practicePeriod": {
+        "min": {
+          "value": 1,
+          "unit": "month"
+        },
+        "minInclusive": true,
+        "max": {
+          "value": 1,
+          "unit": "year"
+        },
+        "maxInclusive": false
+      },
+      "responseRange": {
+        "min": {
+          "value": 3,
+          "unit": "month"
+        },
+        "max": {
+          "value": 3,
+          "unit": "year"
+        }
+      },
+      "newBaseAtOrAfter": {
+        "value": 1,
+        "unit": "year"
+      },
+      "refs": [
+        "M06",
+        "S04"
+      ]
+    },
+    {
+      "id": "時盤",
+      "ko": "시반",
+      "changeInterval": {
+        "value": 2,
+        "unit": "hour"
+      },
+      "practicePeriod": {
+        "min": {
+          "value": 1,
+          "unit": "day"
+        },
+        "minInclusive": true,
+        "max": {
+          "value": 1,
+          "unit": "month"
+        },
+        "maxInclusive": false
+      },
+      "responseRange": {
+        "min": {
+          "value": 3,
+          "unit": "day"
+        },
+        "max": {
+          "value": 3,
+          "unit": "month"
+        }
+      },
+      "newBaseAtOrAfter": {
+        "value": 1,
+        "unit": "month"
+      },
+      "refs": [
+        "M06",
+        "S04"
+      ]
+    },
+    {
+      "id": "分盤",
+      "ko": "분반",
+      "changeInterval": {
+        "value": 4,
+        "unit": "minute"
+      },
+      "practicePeriod": {
+        "min": {
+          "value": 2,
+          "unit": "hour"
+        },
+        "minInclusive": true,
+        "max": {
+          "value": 1,
+          "unit": "day"
+        },
+        "maxInclusive": false
+      },
+      "responseRange": {
+        "min": {
+          "value": 6,
+          "unit": "hour"
+        },
+        "max": {
+          "value": 3,
+          "unit": "day"
+        }
+      },
+      "newBaseAtOrAfter": {
+        "value": 1,
+        "unit": "day"
+      },
+      "refs": [
+        "M06",
+        "S04"
+      ]
+    },
+    {
+      "id": "刻盤",
+      "ko": "각반",
+      "changeInterval": {
+        "value": 20,
+        "unit": "second"
+      },
+      "practicePeriod": {
+        "min": {
+          "value": 4,
+          "unit": "minute"
+        },
+        "minInclusive": true,
+        "max": {
+          "value": 2,
+          "unit": "hour"
+        },
+        "maxInclusive": false
+      },
+      "responseRange": {
+        "min": {
+          "value": 12,
+          "unit": "minute"
+        },
+        "max": {
+          "value": 6,
+          "unit": "hour"
+        }
+      },
+      "newBaseAtOrAfter": {
+        "value": 2,
+        "unit": "hour"
+      },
+      "refs": [
+        "M06",
+        "S04"
+      ]
+    }
+  ],
+  "calendar": {
+    "model": "술식",
+    "yearStart": "동지",
+    "monthBoundary": "중기",
+    "monthExamples": [
+      "동지",
+      "대한",
+      "우수"
+    ],
+    "cycles": [
+      {
+        "mode": "양둔",
+        "start": "동지",
+        "end": "망종",
+        "terms": 12,
+        "order": "순행"
+      },
+      {
+        "mode": "음둔",
+        "start": "하지",
+        "end": "대설",
+        "terms": 12,
+        "order": "역행"
+      }
+    ],
+    "units": [
+      "元",
+      "會",
+      "運",
+      "世",
+      "年",
+      "月",
+      "日",
+      "時辰",
+      "分",
+      "刻"
+    ],
+    "ratiosToNext": [
+      12,
+      30,
+      12,
+      30,
+      12,
+      30,
+      12,
+      30,
+      12
+    ],
+    "lectureExample": {
+      "boundary": "18:30",
+      "basis": "이튿날 00:30에서 세 시진을 뺀 시각",
+      "before": "당일",
+      "after": "이튿날",
+      "equal": null
+    },
+    "notes": [
+      "법식에서는 음양·주역·달의 위상과 오전·오후에 배당한 육십갑자를 설명한다. 태음력 동지 기준과 달 길이의 차이는 미해결이다.",
+      "술식의 모형은 연 360일이다. 치윤법·절보법을 비교하고 갑자 재설정, 임신 반복과 하지 무렵 15~16일 보정을 언급한다. 전체 보정표는 없다.",
+      "포국할 때 날짜·시간 단위·음양둔·국수·순수를 기록한다. 천반의 갑이 숨은 곳에 직부를 놓고 지반의 둔갑 위치와 문·별의 정위를 대조한다. 직부는 체, 직사는 용이다."
+    ],
+    "refs": [
+      "M02",
+      "M06",
+      "S02"
+    ]
+  },
+  "reading": {
+    "order": [
+      "무극",
+      "태극",
+      "황극",
+      "격국"
+    ],
+    "requiredBoards": [
+      "天盤",
+      "地盤",
+      "人盤",
+      "八門盤"
+    ],
+    "mugeuk": "별도 산식 미제시",
+    "taegeuk": [
+      {
+        "name": "天文",
+        "ko": "천문",
+        "weight": 70,
+        "steps": [
+          "사용 궁의 천반과 지반 간으로 기의백격을 조회한다."
+        ]
+      },
+      {
+        "name": "地理",
+        "ko": "지리",
+        "weight": 20,
+        "steps": [
+          "구성의 본궁에 대응하는 선천괘를 상괘로 쓴다.",
+          "팔문의 본궁에 대응하는 선천괘를 하괘로 쓴다.",
+          "64괘에서 등급과 상의를 확인한다. 천금은 중궁이라 대응 괘가 없다."
+        ]
+      },
+      {
+        "name": "人事",
+        "ko": "인사",
+        "weight": 10,
+        "steps": [
+          "오황·암검은 자백 5열을 쓴다.",
+          "팔신 행과 자백 열로 인사 길흉표를 조회한다."
+        ]
+      }
+    ],
+    "hwanggeuk": [
+      {
+        "name": "地利",
+        "ko": "지리",
+        "weight": 70,
+        "steps": [
+          "인반 중궁수와 같은 번호의 궁을 팔문반에서 찾는다.",
+          "그 자리에 놓인 문의 본궁을 찾아 대응 선천괘를 하괘로 삼는다.",
+          "용사 방위를 상괘로 올려 64괘를 본다."
+        ]
+      },
+      {
+        "name": "人和",
+        "ko": "인화",
+        "weight": 20,
+        "upperBoard": {
+          "分盤": "時盤",
+          "時盤": "日盤",
+          "日盤": "月盤",
+          "月盤": "年盤"
+        },
+        "steps": [
+          "현재 인반 중궁수가 한 단계 위 판의 자백 어디에 있는지 찾는다.",
+          "그 궁의 방위가 인화 방위다. 오황·암검을 피하고 본명살·본명적살·세파도 가급적 피한다."
+        ]
+      },
+      {
+        "name": "天時",
+        "ko": "천시",
+        "weight": 10,
+        "steps": [
+          "인반 수를 purpleWhite의 humanStem으로 환산한다.",
+          "중궁에 해당하는 기호의 천반·지반 위치를 찾는다.",
+          "십간 정위도인 palaces의 fixedStems와 대조한 뒤 기의백격을 읽는다."
+        ]
+      }
+    ],
+    "selection": [
+      "목적과 완료 조건, 기준처, 판을 정한다.",
+      "오불우시와 24흉격 및 별도 기피 조건을 점검한다. 흉격이면 일반 후보에서 제외한다.",
+      "통과한 궁에서 16길격을 각각 검사하고 목적별 표와 대조한다.",
+      "흉격이 없고 길격도 없을 때 기의백격을 보조로 사용한다.",
+      "실제 방향·시간·행동과 이후 결과를 기록한다."
+    ],
+    "refs": [
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M16",
+      "M29",
+      "S01",
+      "S05",
+      "S06",
+      "S12"
+    ]
+  },
+  "patterns": {
+    "matching": {
+      "when": "같은 when의 필드는 모두 충족해야 한다. 배열 값은 그중 하나와 일치하면 된다. variants 중 하나라도 충족하면 해당 격이 성립한다. 여러 격이 동시에 성립할 수 있다.",
+      "fields": "heaven·earth는 천반·지반 간, gate는 팔문, spirit은 팔신, palace는 궁 번호, star는 천봉구성, board는 판, hourPillar는 시주다. 甲은 순수를 확인한 경우에만 대입한다.",
+      "dynamic": "값이 $로 시작하면 해당 입력 필드의 값과 비교한다. boardStem은 해당 판의 간이다. yearStem·monthStem·dayStem·hourStem은 연간·월간·일간·시간이다.",
+      "flags": "headAtCenter는 순수의 육의가 중궁에 있는지, favorablePurpleWhite는 자백 길성 여부다. 자료에 자백 길성의 단일 목록이 없어 별도 입력으로 둔다.",
+      "unknown": "필요한 값이 없으면 미확인으로 남긴다. 조건의 성립과 최종 방위 채택은 다르다."
+    },
+    "favorable": [
+      {
+        "number": 1,
+        "name": "天遁",
+        "ko": "천둔",
+        "variants": [
+          {
+            "name": "天遁",
+            "when": {
+              "heaven": "丙",
+              "earth": "戊",
+              "gate": "生門"
+            },
+            "meaning": "요령과 교제가 능숙하여 사업을 연달아 일으키고 새 재원을 개척한다.",
+            "ko": "천둔"
+          }
+        ],
+        "refs": [
+          "M16",
+          "S08"
+        ],
+        "group": "九遁",
+        "aliases": []
+      },
+      {
+        "number": 2,
+        "name": "地遁",
+        "ko": "지둔",
+        "variants": [
+          {
+            "name": "地遁",
+            "when": {
+              "heaven": "乙",
+              "earth": "己",
+              "gate": "開門"
+            },
+            "meaning": "안정과 편안함을 얻어 가정생활이 원만하다. 혼담이 성사된다.",
+            "ko": "지둔"
+          }
+        ],
+        "refs": [
+          "M16",
+          "S08"
+        ],
+        "group": "九遁",
+        "aliases": []
+      },
+      {
+        "number": 3,
+        "name": "人遁",
+        "ko": "인둔",
+        "variants": [
+          {
+            "name": "人遁",
+            "when": {
+              "heaven": "丁",
+              "gate": "休門",
+              "spirit": "太陰"
+            },
+            "meaning": "지식을 얻는 즐거움, 명성과 인망을 얻는다.",
+            "ko": "인둔"
+          }
+        ],
+        "refs": [
+          "M16",
+          "S08"
+        ],
+        "group": "九遁",
+        "aliases": []
+      },
+      {
+        "number": 4,
+        "name": "神遁",
+        "ko": "신둔",
+        "variants": [
+          {
+            "name": "神遁",
+            "when": {
+              "heaven": "丙",
+              "gate": "生門",
+              "spirit": "九天"
+            },
+            "meaning": "세력 · 권위 · 권력을 이용해 이익을 얻는다. 적은 자본으로 큰 이익.",
+            "ko": "신둔"
+          }
+        ],
+        "refs": [
+          "M16",
+          "S08"
+        ],
+        "group": "九遁",
+        "aliases": []
+      },
+      {
+        "number": 5,
+        "name": "鬼遁",
+        "ko": "귀둔",
+        "variants": [
+          {
+            "name": "鬼遁",
+            "when": {
+              "heaven": "丁",
+              "gate": "開門",
+              "spirit": "九地"
+            },
+            "meaning": "새로운 지식을 이해 · 흡수한다. 혁신적인 학문 · 기술의 아이디어가 풍부하다.",
+            "ko": "귀둔"
+          }
+        ],
+        "refs": [
+          "M16",
+          "S08"
+        ],
+        "group": "九遁",
+        "aliases": []
+      },
+      {
+        "number": 6,
+        "name": "龍遁",
+        "ko": "용둔",
+        "variants": [
+          {
+            "name": "龍遁",
+            "when": {
+              "heaven": "乙",
+              "gate": "休門",
+              "palace": 6
+            },
+            "meaning": "고요함과 평온함을 얻는다. 가정생활이 원만하다.",
+            "ko": "용둔"
+          }
+        ],
+        "refs": [
+          "M16",
+          "S08"
+        ],
+        "group": "九遁",
+        "aliases": []
+      },
+      {
+        "number": 7,
+        "name": "虎遁",
+        "ko": "호둔",
+        "variants": [
+          {
+            "name": "虎遁",
+            "when": {
+              "heaven": "乙",
+              "gate": "休門",
+              "palace": 8
+            },
+            "meaning": "고요함과 평온함을 얻는다. 가정생활이 원만하다.",
+            "ko": "호둔"
+          }
+        ],
+        "refs": [
+          "M16",
+          "S08"
+        ],
+        "group": "九遁",
+        "aliases": []
+      },
+      {
+        "number": 8,
+        "name": "風遁",
+        "ko": "풍둔",
+        "variants": [
+          {
+            "name": "風遁",
+            "when": {
+              "heaven": "乙",
+              "gate": "生門",
+              "palace": 4
+            },
+            "meaning": "가정생활이 행복하고 가운이 발전한다.",
+            "ko": "풍둔"
+          }
+        ],
+        "refs": [
+          "M16",
+          "S08"
+        ],
+        "group": "九遁",
+        "aliases": []
+      },
+      {
+        "number": 9,
+        "name": "雲遁",
+        "ko": "운둔",
+        "variants": [
+          {
+            "name": "雲遁",
+            "when": {
+              "heaven": "乙",
+              "gate": "開門",
+              "palace": 2
+            },
+            "meaning": "개방적인 행복감을 얻는다.",
+            "ko": "운둔"
+          }
+        ],
+        "refs": [
+          "M16",
+          "S08"
+        ],
+        "group": "九遁",
+        "aliases": []
+      },
+      {
+        "number": 10,
+        "name": "靑龍返首",
+        "ko": "청룡반수",
+        "variants": [
+          {
+            "name": "靑龍返首",
+            "when": {
+              "heaven": "甲",
+              "earth": "丙"
+            },
+            "meaning": "윗사람의 은혜를 입어 신분 · 지위가 상승한다.",
+            "ko": "청룡반수"
+          }
+        ],
+        "refs": [
+          "M16",
+          "S08"
+        ],
+        "group": "三大吉格",
+        "aliases": [
+          "靑龍回首",
+          "청룡회수"
+        ]
+      },
+      {
+        "number": 11,
+        "name": "飛鳥跌穴",
+        "ko": "비조질혈",
+        "variants": [
+          {
+            "name": "飛鳥跌穴",
+            "when": {
+              "heaven": "丙",
+              "earth": "甲"
+            },
+            "meaning": "넝쿨째 굴러온 호박 — 뜻밖의 행운으로 이익을 얻는다.",
+            "ko": "비조질혈"
+          }
+        ],
+        "refs": [
+          "M16",
+          "S08"
+        ],
+        "group": "三大吉格",
+        "aliases": []
+      },
+      {
+        "number": 12,
+        "name": "玉女守門",
+        "ko": "옥녀수문",
+        "variants": [
+          {
+            "name": "玉女守門",
+            "when": {
+              "heaven": "丁",
+              "gate": "休門"
+            },
+            "meaning": "지혜 · 학문 · 명성을 얻는다. 여성은 결혼으로 신분이 오른다. 地盤이 壬이면 (丁壬合) 더 좋은 격.",
+            "ko": "옥녀수문"
+          }
+        ],
+        "refs": [
+          "M16",
+          "S08"
+        ],
+        "group": "三大吉格",
+        "aliases": []
+      },
+      {
+        "number": 13,
+        "name": "三奇得使",
+        "ko": "삼기득사",
+        "variants": [
+          {
+            "name": "日奇得使",
+            "when": {
+              "heaven": "乙",
+              "earth": "己"
+            },
+            "meaning": "행복·안일·안정과 혼담 성사",
+            "aliases": [
+              "乙奇得使"
+            ],
+            "ko": "일기득사"
+          },
+          {
+            "name": "月奇得使",
+            "when": {
+              "heaven": "丙",
+              "earth": "戊"
+            },
+            "meaning": "재원 개척",
+            "aliases": [
+              "丙奇得使"
+            ],
+            "ko": "월기득사"
+          },
+          {
+            "name": "星奇得使",
+            "when": {
+              "heaven": "丁",
+              "earth": "壬"
+            },
+            "meaning": "학문·명성 및 시험 합격과 경쟁 우위",
+            "aliases": [
+              "丁奇得使"
+            ],
+            "ko": "성기득사"
+          }
+        ],
+        "refs": [
+          "M17",
+          "S08"
+        ],
+        "aliases": []
+      },
+      {
+        "number": 14,
+        "name": "三奇昇殿",
+        "ko": "삼기승전",
+        "variants": [
+          {
+            "name": "日奇昇殿",
+            "when": {
+              "heaven": "乙",
+              "palace": 3
+            },
+            "meaning": "행복·안일·안정",
+            "aliases": [
+              "乙奇昇殿"
+            ],
+            "ko": "일기승전"
+          },
+          {
+            "name": "月奇昇殿",
+            "when": {
+              "heaven": "丙",
+              "palace": 9
+            },
+            "meaning": "재원 개척",
+            "aliases": [
+              "丙奇昇殿"
+            ],
+            "ko": "월기승전"
+          },
+          {
+            "name": "星奇昇殿",
+            "when": {
+              "heaven": "丁",
+              "palace": 7
+            },
+            "meaning": "학문·명성",
+            "aliases": [
+              "丁奇昇殿"
+            ],
+            "ko": "성기승전"
+          }
+        ],
+        "refs": [
+          "M17",
+          "S08"
+        ],
+        "aliases": [
+          "貴人升殿"
+        ]
+      },
+      {
+        "number": 15,
+        "name": "三詐",
+        "ko": "삼사",
+        "variants": [
+          {
+            "name": "天詐",
+            "when": {
+              "heaven": [
+                "戊",
+                "己",
+                "庚",
+                "辛",
+                "壬",
+                "癸"
+              ],
+              "gate": [
+                "休門",
+                "生門",
+                "開門",
+                "景門"
+              ],
+              "spirit": [
+                "直符",
+                "太陰",
+                "六合",
+                "九地",
+                "九天"
+              ],
+              "favorablePurpleWhite": true
+            },
+            "meaning": "천시의 혜택",
+            "ko": "천사"
+          },
+          {
+            "name": "地詐",
+            "when": {
+              "heaven": [
+                "乙",
+                "丙",
+                "丁"
+              ],
+              "gate": [
+                "傷門",
+                "杜門",
+                "死門",
+                "驚門"
+              ],
+              "spirit": [
+                "直符",
+                "太陰",
+                "六合",
+                "九地",
+                "九天"
+              ],
+              "favorablePurpleWhite": true
+            },
+            "meaning": "지리의 혜택",
+            "ko": "지사"
+          },
+          {
+            "name": "人詐",
+            "when": {
+              "heaven": [
+                "乙",
+                "丙",
+                "丁"
+              ],
+              "gate": [
+                "休門",
+                "生門",
+                "開門",
+                "景門"
+              ],
+              "spirit": [
+                "螣蛇",
+                "勾陳",
+                "朱雀"
+              ],
+              "favorablePurpleWhite": true
+            },
+            "meaning": "인화의 혜택",
+            "ko": "인사"
+          }
+        ],
+        "refs": [
+          "M17",
+          "S08"
+        ],
+        "note": "길문 범위는 매뉴얼 2쪽의 넓은 정의로 景門을 포함했다. 고전의 삼사는 따로 분류한다."
+      },
+      {
+        "number": 16,
+        "name": "五假",
+        "ko": "오가",
+        "variants": [
+          {
+            "name": "神假",
+            "when": {
+              "gate": "驚門",
+              "spirit": "直符"
+            },
+            "meaning": "윗사람의 후원으로 불안 해소",
+            "classicalUse": "매장 · 은닉(伏藏) — 남이 알지 못함. 기도 · 추심(索債) · 교역에도 쓴다.",
+            "ko": "신가"
+          },
+          {
+            "name": "鬼假",
+            "when": {
+              "gate": "死門",
+              "spirit": "太陰"
+            },
+            "meaning": "구사일생",
+            "classicalUse": "초망천도(超亡薦度) · 조상(弔喪) · 매장 · 수영(修塋: 묘 손질) · 사기(邪氣) 제거.",
+            "ko": "귀가"
+          },
+          {
+            "name": "天假",
+            "when": {
+              "gate": "景門",
+              "spirit": "九天"
+            },
+            "meaning": "유력자의 도움으로 패소를 면함",
+            "classicalUse": "진정(陳情) · 상서헌책(上書獻策) · 알현 · 구관 · 간구(干求). 일을 드러내고 키우는 데 쓴다.",
+            "ko": "천가"
+          },
+          {
+            "name": "地假",
+            "when": {
+              "gate": "杜門",
+              "spirit": "九地"
+            },
+            "meaning": "비밀 폭로 방지",
+            "classicalUse": "잠복 · 매복 · 은신(藏形). 남모르게 꾸미는 일 · 사적 모의.",
+            "ko": "지가"
+          },
+          {
+            "name": "人假",
+            "when": {
+              "gate": "傷門",
+              "spirit": "六合"
+            },
+            "meaning": "교섭으로 분쟁 회피",
+            "classicalUse": "도망자 포착 · 숨은 도적 수색(捕捉逃亡 · 搜擒匿寇). 太白入熒(庚加丙)이 겹치면 반드시 잡는다.",
+            "ko": "인가"
+          }
+        ],
+        "refs": [
+          "M17",
+          "M18",
+          "S08"
+        ],
+        "invalidatedBy": [
+          "門迫",
+          "入墓",
+          "擊刑"
+        ]
+      }
+    ],
+    "adverse": [
+      {
+        "number": 1,
+        "name": "靑龍逃走",
+        "ko": "청룡도주",
+        "variants": [
+          {
+            "name": "靑龍逃走",
+            "when": {
+              "heaven": "乙",
+              "earth": "辛"
+            },
+            "meaning": "윗사람이나 소중한 사람을 잃거나 외면당한다.",
+            "ko": "청룡도주"
+          }
+        ],
+        "refs": [
+          "M18",
+          "S07"
+        ],
+        "classical": "노복이 재물을 들고 도주하고 육축이 상함(奴僕拐帶 · 六畜皆傷). 재물 손실 · 사업 파재, 거병하면 주객 모두 상하고 혼인은 이별(여자 쪽이 먼저 떠남).",
+        "aliases": []
+      },
+      {
+        "number": 2,
+        "name": "白虎猖狂",
+        "ko": "백호창광",
+        "variants": [
+          {
+            "name": "白虎猖狂",
+            "when": {
+              "heaven": "辛",
+              "earth": "乙"
+            },
+            "meaning": "나쁜 질병이나 교통사고를 당한다.",
+            "ko": "백호창광"
+          }
+        ],
+        "refs": [
+          "M18",
+          "S07"
+        ],
+        "classical": "가패인망(家敗人亡). 출입에 놀랄 일, 원행에 재앙, 혼인 · 수조(修造) 대흉. 客兵이 맹렬해 主가 대패하며 혼인 파탄은 남자 쪽 원인.",
+        "aliases": []
+      },
+      {
+        "number": 3,
+        "name": "熒惑入白",
+        "ko": "형혹입백",
+        "variants": [
+          {
+            "name": "熒惑入白",
+            "when": {
+              "heaven": "丙",
+              "earth": "庚"
+            },
+            "meaning": "무리한 방법으로, 얻어야 할 이익을 남에게 빼앗긴다.",
+            "ko": "형혹입백"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "classical": "도적은 스스로 물러감(賊卽去) — 지키는 쪽(主)엔 이로우나 나아가 치는 일엔 불리. 가문 · 사업장이 허물어지고 재물이 샘(門戶破敗).",
+        "aliases": [
+          "熒入白"
+        ]
+      },
+      {
+        "number": 4,
+        "name": "太白入熒",
+        "ko": "태백입형",
+        "variants": [
+          {
+            "name": "太白入熒",
+            "when": {
+              "heaven": "庚",
+              "earth": "丙"
+            },
+            "meaning": "무리한 방법으로 남의 이익을 망쳐 버린다.",
+            "ko": "태백입형"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "classical": "도적이 반드시 옴(賊卽來). 客은 이익, 主는 파재(爲客進利 · 爲主破財) — 습격 · 도난 · 침탈에 대비해 굳게 지킨다.",
+        "aliases": [
+          "白入熒",
+          "賊格"
+        ]
+      },
+      {
+        "number": 5,
+        "name": "螣蛇夭矯",
+        "ko": "등사요교",
+        "variants": [
+          {
+            "name": "螣蛇夭矯",
+            "when": {
+              "heaven": "癸",
+              "earth": "丁"
+            },
+            "meaning": "누명을 쓴다.",
+            "ko": "등사요교"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "classical": "허경불녕(虛驚不寧) — 헛된 놀람이 끊이지 않음. 문서 · 관사 시비에 얽혀 「불에 타도 달아날 수 없는(火焚難逃)」 상. 가만히 지키면 길.",
+        "aliases": [
+          "螣蛇妖嬌"
+        ]
+      },
+      {
+        "number": 6,
+        "name": "飛宮格",
+        "ko": "비궁격",
+        "variants": [
+          {
+            "name": "飛宮格",
+            "when": {
+              "heaven": "甲",
+              "earth": "庚"
+            },
+            "meaning": "집안의 가장이 집에 돌아올 수 없게 된다.",
+            "ko": "비궁격"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "classical": "대흉, 특히 먼저 움직이는 客에 불리. 출전하면 대장이 사로잡히고 장사는 파재 — 장소를 옮겨야 한다.",
+        "aliases": []
+      },
+      {
+        "number": 7,
+        "name": "伏宮格",
+        "ko": "복궁격",
+        "variants": [
+          {
+            "name": "伏宮格",
+            "when": {
+              "heaven": "庚",
+              "earth": "甲"
+            },
+            "meaning": "집안의 가장이 죽는다.",
+            "ko": "복궁격"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "classical": "主將이 꺾이는 대흉, 주객 모두 불리. 찾는 사람은 없고 기다리는 사람은 오지 않으며 길에서 도적 · 사고. 「이 자리가 나쁘다」 — 장소(문)를 바꿔야 한다.",
+        "aliases": []
+      },
+      {
+        "number": 8,
+        "name": "飛干格",
+        "ko": "비간격",
+        "variants": [
+          {
+            "name": "飛干格",
+            "when": {
+              "heaven": "$boardStem",
+              "earth": "庚"
+            },
+            "meaning": "일가의 가장이 집에 있을 수 없게 된다.",
+            "ko": "비간격"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "classical": "주객이 함께 상함. 「이 사람이 나쁘다」 — 거래 상대 · 동업자에게 암산(暗算)당함을 경계(고전은 日干加庚 기준).",
+        "aliases": []
+      },
+      {
+        "number": 9,
+        "name": "刑格",
+        "ko": "형격",
+        "variants": [
+          {
+            "name": "刑格",
+            "when": {
+              "heaven": "庚",
+              "earth": "己"
+            },
+            "meaning": "이성 문제로 지위를 잃는다. 형벌을 받는다.",
+            "ko": "형격"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "classical": "관사로 중형을 받음. 송사 · 관재 금기, 구모(求謀)하면 파재, 출행하면 질병.",
+        "aliases": []
+      },
+      {
+        "number": 10,
+        "name": "戰格",
+        "ko": "전격",
+        "variants": [
+          {
+            "name": "戰格",
+            "when": {
+              "heaven": "庚",
+              "earth": "庚"
+            },
+            "meaning": "분쟁 · 칼부림 · 수술 등 일생에 한 번 있을 큰 피를 본다.",
+            "ko": "전격"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "classical": "관재횡화(官災橫禍), 형제 · 동료가 우레처럼 서로 침(兄弟雷攻). 합작은 반드시 깨지고, 가만히 있지 못하는 伏吟이라 먼저 움직이는 쪽(客)이 이긴다.",
+        "aliases": []
+      },
+      {
+        "number": 11,
+        "name": "小格",
+        "ko": "소격",
+        "variants": [
+          {
+            "name": "小格",
+            "when": {
+              "heaven": "庚",
+              "earth": "壬"
+            },
+            "meaning": "늘 손실이 있고 일을 점점 망친다.",
+            "ko": "소격"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "classical": "원행하면 길을 잃음(失迷道路). 남녀 간 소식 불통, 구모하면 파재 · 득병, 일 · 직장의 잦은 변동.",
+        "aliases": [
+          "伏格",
+          "上格",
+          "太白退位"
+        ]
+      },
+      {
+        "number": 12,
+        "name": "大格",
+        "ko": "대격",
+        "variants": [
+          {
+            "name": "大格",
+            "when": {
+              "heaven": "庚",
+              "earth": "癸"
+            },
+            "meaning": "서서히 잠식되어 파재한다.",
+            "ko": "대격"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "classical": "백사 개흉. 기다리는 사람은 오지 않고 관사는 그치지 않음. 출행하면 교통사고(車破馬死), 출산은 모자 모두 상함. 범인 체포에만 쓴다.",
+        "aliases": []
+      },
+      {
+        "number": 13,
+        "name": "年格",
+        "ko": "연격",
+        "variants": [
+          {
+            "name": "年格",
+            "when": {
+              "heaven": "庚",
+              "earth": "$yearStem",
+              "board": [
+                "年盤",
+                "月盤",
+                "日盤",
+                "時盤"
+              ]
+            },
+            "meaning": "집안의 명예 실추",
+            "ko": "연격"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "aliases": []
+      },
+      {
+        "number": 14,
+        "name": "月格",
+        "ko": "월격",
+        "variants": [
+          {
+            "name": "月格",
+            "when": {
+              "heaven": "庚",
+              "earth": "$monthStem",
+              "board": [
+                "月盤",
+                "日盤",
+                "時盤"
+              ]
+            },
+            "meaning": "부모 자식 관계 악화",
+            "ko": "월격"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "aliases": []
+      },
+      {
+        "number": 15,
+        "name": "日格",
+        "ko": "일격",
+        "variants": [
+          {
+            "name": "日格",
+            "when": {
+              "heaven": "庚",
+              "earth": "$dayStem",
+              "board": [
+                "日盤",
+                "時盤"
+              ]
+            },
+            "meaning": "부부 관계 악화",
+            "ko": "일격"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "aliases": [
+          "伏干格"
+        ]
+      },
+      {
+        "number": 16,
+        "name": "時格",
+        "ko": "시격",
+        "variants": [
+          {
+            "name": "時格",
+            "when": {
+              "heaven": "庚",
+              "earth": "$hourStem",
+              "board": [
+                "時盤"
+              ]
+            },
+            "meaning": "부하·자식과의 관계 악화",
+            "ko": "시격"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "aliases": []
+      },
+      {
+        "number": 17,
+        "name": "悖格",
+        "ko": "폐격",
+        "variants": [
+          {
+            "name": "悖格",
+            "when": {
+              "heaven": "丙",
+              "earth": "$hourStem"
+            },
+            "meaning": "상하 질서를 어지럽혀 윗사람의 도움을 받을 수 없으니 자수성가해야 한다.",
+            "ko": "폐격"
+          }
+        ],
+        "refs": [
+          "M19",
+          "S07"
+        ],
+        "aliases": [
+          "符勃格",
+          "패격"
+        ],
+        "note": "폐격은 교재의 표기다."
+      },
+      {
+        "number": 18,
+        "name": "天羅地網",
+        "ko": "천라지망",
+        "variants": [
+          {
+            "name": "天羅",
+            "when": {
+              "heaven": "癸",
+              "earth": "$boardStem",
+              "board": [
+                "年盤",
+                "月盤",
+                "日盤",
+                "時盤"
+              ],
+              "headAtCenter": true
+            },
+            "meaning": "움직이지 못하고 기회를 놓친다.",
+            "ko": "천라"
+          },
+          {
+            "name": "地網",
+            "when": {
+              "heaven": "壬",
+              "earth": "$boardStem",
+              "board": [
+                "年盤",
+                "月盤",
+                "日盤",
+                "時盤"
+              ],
+              "headAtCenter": true
+            },
+            "meaning": "재능과 조건을 발휘하기 어렵다.",
+            "ko": "지망"
+          }
+        ],
+        "refs": [
+          "M20",
+          "S07"
+        ],
+        "aliases": [
+          "天網四張",
+          "地網羅張"
+        ]
+      },
+      {
+        "number": 19,
+        "name": "干墓",
+        "ko": "간묘",
+        "variants": [
+          {
+            "name": "乙墓",
+            "when": {
+              "heaven": "乙",
+              "palace": 2,
+              "hourPillar": "乙未"
+            },
+            "meaning": "안정성을 잃는다.",
+            "ko": "을묘"
+          },
+          {
+            "name": "丙墓",
+            "when": {
+              "heaven": "丙",
+              "palace": 6,
+              "hourPillar": "丙戌"
+            },
+            "meaning": "이점 · 이득을 잃는다.",
+            "ko": "병묘"
+          },
+          {
+            "name": "戊墓",
+            "when": {
+              "heaven": "戊",
+              "palace": 6,
+              "hourPillar": "戊戌"
+            },
+            "meaning": "유연성을 잃는다.",
+            "ko": "무묘"
+          },
+          {
+            "name": "辛墓",
+            "when": {
+              "heaven": "辛",
+              "palace": 8,
+              "hourPillar": "辛丑"
+            },
+            "meaning": "성실함을 잃는다.",
+            "ko": "신묘"
+          },
+          {
+            "name": "壬墓",
+            "when": {
+              "heaven": "壬",
+              "palace": 4,
+              "hourPillar": "壬辰"
+            },
+            "meaning": "경쟁력을 잃는다. 경쟁에 지고 잘못된 선택을 한다.",
+            "ko": "임묘"
+          }
+        ],
+        "refs": [
+          "M20",
+          "S07"
+        ]
+      },
+      {
+        "number": 20,
+        "name": "干伏",
+        "ko": "간복",
+        "variants": [
+          {
+            "name": "日伏(乙)",
+            "when": {
+              "heaven": "乙",
+              "earth": "乙"
+            },
+            "meaning": "안일함에 빠진다. 가정 우선 · 안전 · 안정 지향이 지나쳐 아무것도 하지 않는다.",
+            "ko": "일복"
+          },
+          {
+            "name": "月伏(丙)",
+            "when": {
+              "heaven": "丙",
+              "earth": "丙"
+            },
+            "meaning": "힘으로 억지로 밀어붙인다. 이익 우선이 지나쳐 수전노가 된다.",
+            "ko": "월복"
+          },
+          {
+            "name": "戊伏",
+            "when": {
+              "heaven": "戊",
+              "earth": "戊"
+            },
+            "meaning": "팔방미인으로 요령을 너무 피워 아무것도 이루지 못한다.",
+            "ko": "무복"
+          },
+          {
+            "name": "己伏",
+            "when": {
+              "heaven": "己",
+              "earth": "己"
+            },
+            "meaning": "색정에 빠져 하라는 대로 하며 시달린다.",
+            "ko": "기복"
+          },
+          {
+            "name": "辛伏",
+            "when": {
+              "heaven": "辛",
+              "earth": "辛"
+            },
+            "meaning": "좋아하는 것만 하는, 전문 분야 밖은 모르는 외골수가 된다.",
+            "ko": "신복"
+          },
+          {
+            "name": "壬伏",
+            "when": {
+              "heaven": "壬",
+              "earth": "壬"
+            },
+            "meaning": "불필요하게 싸우고 싶어 한다.",
+            "ko": "임복"
+          },
+          {
+            "name": "癸伏",
+            "when": {
+              "heaven": "癸",
+              "earth": "癸"
+            },
+            "meaning": "움직이기 싫어해 엉덩이가 무겁다.",
+            "ko": "계복"
+          }
+        ],
+        "refs": [
+          "M20",
+          "S07"
+        ]
+      },
+      {
+        "number": 21,
+        "name": "儀反",
+        "ko": "의반",
+        "variants": [
+          {
+            "name": "戊反",
+            "when": {
+              "heaven": "戊",
+              "earth": "辛"
+            },
+            "meaning": "융통성 · 요령이 없고 교제에 서투르다.",
+            "ko": "무반"
+          },
+          {
+            "name": "己反",
+            "when": {
+              "heaven": "己",
+              "earth": "壬"
+            },
+            "meaning": "유연성이 부족해 불필요한 분쟁을 일으킨다.",
+            "ko": "기반"
+          },
+          {
+            "name": "辛反",
+            "when": {
+              "heaven": "辛",
+              "earth": "戊"
+            },
+            "meaning": "요령만 피운다.",
+            "ko": "신반"
+          },
+          {
+            "name": "壬反",
+            "when": {
+              "heaven": "壬",
+              "earth": "己"
+            },
+            "meaning": "무엇이든 분쟁을 피하고 정에 약하다.",
+            "ko": "임반"
+          },
+          {
+            "name": "癸反",
+            "when": {
+              "heaven": "癸",
+              "earth": "庚"
+            },
+            "meaning": "끈기나 침착함이 없어 일을 추진하지 못한다.",
+            "ko": "계반"
+          }
+        ],
+        "refs": [
+          "M20",
+          "S07"
+        ],
+        "note": "壬反·癸反은 원자료의 순서를 해석한 매뉴얼 표기를 따른다."
+      },
+      {
+        "number": 22,
+        "name": "六儀擊刑",
+        "ko": "육의격형",
+        "variants": [
+          {
+            "name": "戊刑",
+            "when": {
+              "heaven": "戊",
+              "palace": 3
+            },
+            "meaning": "교제 관계가 나쁘고 늘 상대를 화나게 한다.",
+            "ko": "무형"
+          },
+          {
+            "name": "己刑",
+            "when": {
+              "heaven": "己",
+              "palace": 2
+            },
+            "meaning": "애정 관계를 망친다. 은혜를 원수로 갚는다.",
+            "ko": "기형"
+          },
+          {
+            "name": "庚刑",
+            "when": {
+              "heaven": "庚",
+              "palace": 8
+            },
+            "meaning": "남을 괴롭히거나 괴롭힘을 당한다.",
+            "ko": "경형"
+          },
+          {
+            "name": "辛刑",
+            "when": {
+              "heaven": "辛",
+              "palace": 9
+            },
+            "meaning": "제 손으로 제 목을 조른다. 수업에 진척이 없다.",
+            "ko": "신형"
+          },
+          {
+            "name": "壬刑",
+            "when": {
+              "heaven": "壬",
+              "palace": 4
+            },
+            "meaning": "고독해진다. 승패 경쟁에서 진다.",
+            "ko": "임형"
+          },
+          {
+            "name": "癸刑",
+            "when": {
+              "heaven": "癸",
+              "palace": 4
+            },
+            "meaning": "남을 괴롭히거나 괴롭힘을 당한다. 집중할 수 없다.",
+            "ko": "계형"
+          }
+        ],
+        "refs": [
+          "M20",
+          "S07"
+        ]
+      },
+      {
+        "number": 23,
+        "name": "門伏",
+        "ko": "문복",
+        "variants": [
+          {
+            "name": "休伏",
+            "when": {
+              "gate": "休門",
+              "palace": 1,
+              "star": "天蓬"
+            },
+            "meaning": "현상 유지만 바라 아무것도 하지 않는다.",
+            "ko": "휴복"
+          },
+          {
+            "name": "生伏",
+            "when": {
+              "gate": "生門",
+              "palace": 8,
+              "star": "天任"
+            },
+            "meaning": "무턱대고 새 일을 벌여 수습하지 못한다.",
+            "ko": "생복"
+          },
+          {
+            "name": "傷伏",
+            "when": {
+              "gate": "傷門",
+              "palace": 3,
+              "star": "天沖"
+            },
+            "meaning": "이익을 다투다 손해를 본다.",
+            "ko": "상복"
+          },
+          {
+            "name": "杜伏",
+            "when": {
+              "gate": "杜門",
+              "palace": 4,
+              "star": "天輔"
+            },
+            "meaning": "늘 남에게 말 못할 비밀이 있다.",
+            "ko": "두복"
+          },
+          {
+            "name": "景伏",
+            "when": {
+              "gate": "景門",
+              "palace": 9,
+              "star": "天英"
+            },
+            "meaning": "뭐든 호화롭게 하고 싶어 한다.",
+            "ko": "경복"
+          },
+          {
+            "name": "死伏",
+            "when": {
+              "gate": "死門",
+              "palace": 2,
+              "star": "天芮"
+            },
+            "meaning": "결단력이 없고 태도가 분명치 못하다.",
+            "ko": "사복"
+          },
+          {
+            "name": "驚伏",
+            "when": {
+              "gate": "驚門",
+              "palace": 7,
+              "star": "天柱"
+            },
+            "meaning": "겁이 많고 늘 신경과민이다.",
+            "ko": "경복"
+          },
+          {
+            "name": "開伏",
+            "when": {
+              "gate": "開門",
+              "palace": 6,
+              "star": "天心"
+            },
+            "meaning": "너무 개방적이라 비밀을 지키지 못한다.",
+            "ko": "개복"
+          }
+        ],
+        "refs": [
+          "M20",
+          "S07"
+        ]
+      },
+      {
+        "number": 24,
+        "name": "門反",
+        "ko": "문반",
+        "variants": [
+          {
+            "name": "休反",
+            "when": {
+              "gate": "休門",
+              "palace": 9,
+              "star": "天英"
+            },
+            "meaning": "무엇이든 손을 대어 평온하지 못하다.",
+            "ko": "휴반"
+          },
+          {
+            "name": "生反",
+            "when": {
+              "gate": "生門",
+              "palace": 2,
+              "star": "天芮"
+            },
+            "meaning": "새로운 일은 아무것도 하지 않는다.",
+            "ko": "생반"
+          },
+          {
+            "name": "傷反",
+            "when": {
+              "gate": "傷門",
+              "palace": 7,
+              "star": "天柱"
+            },
+            "meaning": "몸을 너무 사려 상처 입는 일을 두려워한다.",
+            "ko": "상반"
+          },
+          {
+            "name": "杜反",
+            "when": {
+              "gate": "杜門",
+              "palace": 6,
+              "star": "天心"
+            },
+            "meaning": "밝혀지기 싫은 비밀이 탄로 난다.",
+            "ko": "두반"
+          },
+          {
+            "name": "景反",
+            "when": {
+              "gate": "景門",
+              "palace": 1,
+              "star": "天蓬"
+            },
+            "meaning": "연출이나 꾸밈이 전혀 없다.",
+            "ko": "경반"
+          },
+          {
+            "name": "死反",
+            "when": {
+              "gate": "死門",
+              "palace": 8,
+              "star": "天任"
+            },
+            "meaning": "침착하지 못하고 같은 상태를 유지하지 못한다.",
+            "ko": "사반"
+          },
+          {
+            "name": "驚反",
+            "when": {
+              "gate": "驚門",
+              "palace": 3,
+              "star": "天沖"
+            },
+            "meaning": "신중함 · 세심함 · 섬세함이 없다.",
+            "ko": "경반"
+          },
+          {
+            "name": "開反",
+            "when": {
+              "gate": "開門",
+              "palace": 4,
+              "star": "天輔"
+            },
+            "meaning": "비밀주의로 무엇이든 감춘다.",
+            "ko": "개반"
+          }
+        ],
+        "refs": [
+          "M21",
+          "S07"
+        ]
+      }
+    ],
+    "classicalOnly": {
+      "inForty": false,
+      "heaven": [
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "gate": [
+        "休門",
+        "生門",
+        "開門"
+      ],
+      "items": [
+        {
+          "name": "眞詐",
+          "spirit": "太陰",
+          "uses": "시은·은둔·기도·기밀 사무"
+        },
+        {
+          "name": "重詐",
+          "spirit": "九地",
+          "uses": "채용·구재·임관·승진·출사·매복"
+        },
+        {
+          "name": "休詐",
+          "spirit": "六合",
+          "uses": "합약·치병·구사·기양"
+        }
+      ],
+      "note": "고전의 오가는 천간과 팔신이 다를 수 있다. 판정에는 진전의 조합을 쓴다.",
+      "refs": [
+        "M17",
+        "M18",
+        "S08"
+      ]
+    },
+    "additionalExclusions": [
+      {
+        "name": "朱雀投江",
+        "ko": "주작투강",
+        "variants": [
+          {
+            "name": "朱雀投江",
+            "when": {
+              "heaven": "丁",
+              "earth": "癸"
+            },
+            "meaning": "시험·성적과 문서 오류에 유의"
+          }
+        ],
+        "refs": [
+          "M21",
+          "S07"
+        ]
+      },
+      {
+        "name": "三奇入墓",
+        "ko": "삼기입묘",
+        "variants": [
+          {
+            "name": "乙奇入墓",
+            "when": {
+              "heaven": "乙",
+              "palace": 2
+            },
+            "meaning": "길사 불성"
+          },
+          {
+            "name": "丙奇入墓",
+            "when": {
+              "heaven": "丙",
+              "palace": 6
+            },
+            "meaning": "길사 불성"
+          },
+          {
+            "name": "丁奇入墓",
+            "when": {
+              "heaven": "丁",
+              "palace": 6
+            },
+            "meaning": "길사 불성"
+          }
+        ],
+        "alternateView": {
+          "heaven": "丁",
+          "palace": 8
+        },
+        "refs": [
+          "M21",
+          "M29",
+          "S07"
+        ]
+      },
+      {
+        "name": "五不遇時",
+        "ko": "오불우시",
+        "condition": "같은 음양끼리 시간의 천간이 일간을 극한다. 삼기득사라도 제외한다.",
+        "comparisons": [
+          {
+            "board": "日盤",
+            "attacker": "hourStem",
+            "target": "dayStem"
+          },
+          {
+            "board": "時盤",
+            "attacker": "hourStem",
+            "target": "dayStem"
+          },
+          {
+            "board": "分盤",
+            "attacker": "keStem",
+            "target": "minuteStem"
+          }
+        ],
+        "example": {
+          "dayStem": "甲",
+          "hourPillar": "庚午"
+        },
+        "note": "각간→분간은 분반 사용 시 적용한다. 전체 상극 대응표는 미제시다.",
+        "refs": [
+          "M21",
+          "M29",
+          "S07"
+        ]
+      }
+    ],
+    "substitutes": {
+      "onlyWhen": "삼기가 없을 때",
+      "replaces": {
+        "戊": [
+          "甲",
+          "丙"
+        ],
+        "己": [
+          "乙",
+          "丁"
+        ]
+      },
+      "allowedGates": [
+        "休門",
+        "生門",
+        "開門"
+      ],
+      "allowedSpirits": [
+        "直符",
+        "太陰",
+        "六合",
+        "九地",
+        "九天"
+      ],
+      "items": [
+        {
+          "name": "靑龍返首",
+          "combination": "戊 + 丙 + 九天 / 九地",
+          "meaning": "대길 · 구재, 만사형통 · 구재 화합"
+        },
+        {
+          "name": "神遁",
+          "combination": "戊 + 乙丙丁壬 + 生門 + 九天",
+          "meaning": "제사 · 기도 · 구복 · 符呪(주술)"
+        },
+        {
+          "name": "天遁",
+          "combination": "戊(雙戊) + 生門 + 九天",
+          "meaning": "은둔 · 상서 · 구재 · 피흉"
+        },
+        {
+          "name": "龍遁",
+          "combination": "己 + 休門 + 九天",
+          "meaning": "수리(水利) · 기우 · 구우 · 잠행"
+        },
+        {
+          "name": "虎遁",
+          "combination": "己 + 休門 + 九地",
+          "meaning": "산림 · 매복 · 은거 · 험지 이용"
+        },
+        {
+          "name": "風遁",
+          "combination": "己 + 生門 + 六合",
+          "meaning": "풍세 · 화공 · 전파 · 속행"
+        },
+        {
+          "name": "雲遁",
+          "combination": "己 + 開門 + 太陰",
+          "meaning": "구름 · 안개 은신 · 출행"
+        },
+        {
+          "name": "人遁",
+          "combination": "己 + 休門 + 太陰",
+          "meaning": "화합 · 혼인 · 청탁 · 은밀한 일"
+        },
+        {
+          "name": "鬼遁",
+          "combination": "己(乙丁戊) + 開 / 休門 + 九地",
+          "meaning": "정탐 · 방해 · 기습 · 비밀"
+        }
+      ],
+      "refs": [
+        "M21",
+        "S08"
+      ]
+    },
+    "specialGeng": {
+      "generalSelection": false,
+      "items": [
+        {
+          "pair": "庚甲",
+          "name": "伏宮",
+          "meaning": "경살(警殺)",
+          "gates": [
+            "死門"
+          ],
+          "gateNote": "死門 (4연)",
+          "mode": "坐山"
+        },
+        {
+          "pair": "庚丙",
+          "name": "橫柴燒直柱",
+          "meaning": "강행(强行)",
+          "gates": [
+            "驚門",
+            "杜門",
+            "開門"
+          ],
+          "gateNote": "驚 · 杜 · 開",
+          "mode": "겸용"
+        },
+        {
+          "pair": "庚丁",
+          "name": "碩鑽",
+          "meaning": "두뇌 강화 · 교육",
+          "gates": [
+            "休門",
+            "生門",
+            "開門",
+            "景門"
+          ],
+          "gateNote": "休 · 生 · 開 · 景",
+          "mode": "坐山"
+        },
+        {
+          "pair": "庚戊",
+          "name": "大夫",
+          "meaning": "치병(治病)",
+          "gates": [
+            "生門"
+          ],
+          "gateNote": "生門",
+          "mode": "겸용"
+        },
+        {
+          "pair": "庚己",
+          "name": "鳳求凰",
+          "meaning": "구애(求愛)",
+          "gates": [
+            "開門"
+          ],
+          "gateNote": "開門",
+          "mode": "겸용"
+        },
+        {
+          "pair": "庚庚",
+          "name": "離間",
+          "meaning": "우정 단절 · 이간",
+          "gates": [
+            "杜門"
+          ],
+          "gateNote": "杜門",
+          "mode": "坐山"
+        }
+      ],
+      "refs": [
+        "M22"
+      ]
+    }
+  },
+  "purposes": {
+    "primary": [
+      {
+        "purpose": "求財",
+        "alias": "入庫聚寶",
+        "stem": "丙",
+        "stemInPrimaryTable": "丙",
+        "gate": "生門",
+        "spirit": "九天",
+        "meaning": "재물 · 사업 번창, 영업 성황",
+        "refs": [
+          "M03",
+          "M23",
+          "S09"
+        ]
+      },
+      {
+        "purpose": "求知",
+        "alias": "生仙産聖",
+        "stem": "丁",
+        "stemInPrimaryTable": "丁",
+        "gate": "休門",
+        "spirit": "太陰",
+        "meaning": "학업 · 시험 · 지혜, 자녀 총명",
+        "refs": [
+          "M03",
+          "M23",
+          "S09"
+        ]
+      },
+      {
+        "purpose": "求官",
+        "alias": null,
+        "stem": "甲",
+        "stemInPrimaryTable": "甲",
+        "gate": "景門",
+        "spirit": "直符",
+        "meaning": "승진 · 관직 · 명예, 귀인 조력",
+        "refs": [
+          "M03",
+          "M23",
+          "S09"
+        ]
+      },
+      {
+        "purpose": "求安",
+        "alias": null,
+        "stem": "乙",
+        "stemInPrimaryTable": null,
+        "gate": "開門",
+        "spirit": "九地",
+        "meaning": "평안 · 화해 · 혼인, 근심 해소",
+        "refs": [
+          "M03",
+          "M23",
+          "S09"
+        ]
+      },
+      {
+        "purpose": "求信",
+        "alias": null,
+        "stem": "戊",
+        "stemInPrimaryTable": null,
+        "gate": null,
+        "spirit": "六合",
+        "meaning": "신용 · 계약 · 중개 · 화합",
+        "refs": [
+          "M03",
+          "M23",
+          "S09"
+        ]
+      }
+    ],
+    "profiles": [
+      {
+        "id": "career",
+        "category": "목적별 방위",
+        "title": "관직",
+        "context": "官職 · 승진 · 명예",
+        "refs": [
+          "M23",
+          "S09"
+        ],
+        "patterns": [
+          "靑龍返首",
+          "飛鳥跌穴",
+          "月奇得使",
+          "天遁",
+          "月奇昇殿",
+          "神遁",
+          "人遁",
+          "鬼遁"
+        ],
+        "listedPairs": [],
+        "notes": [],
+        "tiers": {
+          "gates": [
+            [
+              "景門",
+              "生門",
+              "開門"
+            ]
+          ],
+          "spirits": [
+            [
+              "直符",
+              "九地",
+              "九天"
+            ]
+          ],
+          "stars": [
+            [
+              "天輔",
+              "天心",
+              "天任"
+            ]
+          ],
+          "purpleWhite": [
+            [
+              1,
+              6,
+              8,
+              9
+            ]
+          ]
+        },
+        "avoid": {
+          "stars": [
+            "天禽"
+          ],
+          "factors": [
+            "五黃殺",
+            "暗劍殺"
+          ]
+        }
+      },
+      {
+        "id": "wealth",
+        "category": "목적별 방위",
+        "title": "재물",
+        "context": "財物 · 사업 · 영업",
+        "refs": [
+          "M23",
+          "S09"
+        ],
+        "patterns": [
+          "飛鳥跌穴",
+          "靑龍返首",
+          "月奇得使",
+          "月奇昇殿",
+          "天遁",
+          "神遁"
+        ],
+        "listedPairs": [],
+        "notes": [],
+        "tiers": {
+          "gates": [
+            [
+              "生門"
+            ],
+            [
+              "開門",
+              "景門"
+            ]
+          ],
+          "spirits": [
+            [
+              "直符"
+            ],
+            [
+              "太陰",
+              "六合",
+              "九天"
+            ]
+          ],
+          "stars": [],
+          "purpleWhite": []
+        },
+        "avoid": {
+          "stars": [
+            "天禽"
+          ],
+          "factors": [
+            "五黃殺",
+            "暗劍殺"
+          ]
+        }
+      },
+      {
+        "id": "study",
+        "category": "목적별 방위",
+        "title": "학업 · 시험 준비",
+        "context": "日盤 등 일반 운용",
+        "refs": [
+          "M23",
+          "S09"
+        ],
+        "patterns": [
+          "玉女守門",
+          "人遁",
+          "鬼遁",
+          "日奇得使",
+          "星奇得使"
+        ],
+        "listedPairs": [],
+        "notes": [
+          "시험을 준비하는 경우와 시험을 앞둔 경우의 조합이 다르다."
+        ],
+        "tiers": {
+          "gates": [
+            [
+              "休門",
+              "生門",
+              "開門",
+              "景門"
+            ]
+          ],
+          "spirits": [
+            [
+              "朱雀",
+              "直符",
+              "九天"
+            ]
+          ],
+          "stars": [
+            [
+              "天沖",
+              "天輔",
+              "天心",
+              "天英"
+            ]
+          ],
+          "purpleWhite": [
+            [
+              9
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        "avoid": {
+          "stars": [
+            "天禽"
+          ],
+          "factors": [
+            "五黃殺",
+            "暗劍殺"
+          ]
+        }
+      },
+      {
+        "id": "exam",
+        "category": "목적별 방위",
+        "title": "학업 · 시험 대비",
+        "context": "時盤 운용",
+        "refs": [
+          "M23",
+          "S09"
+        ],
+        "patterns": [
+          "玉女守門",
+          "人遁",
+          "鬼遁",
+          "星奇得使",
+          "飛鳥跌穴"
+        ],
+        "listedPairs": [],
+        "notes": [],
+        "tiers": {
+          "gates": [
+            [
+              "休門",
+              "景門"
+            ],
+            [
+              "開門",
+              "生門"
+            ]
+          ],
+          "spirits": [
+            [
+              "朱雀"
+            ],
+            [
+              "直符",
+              "九天",
+              "太陰",
+              "六合"
+            ]
+          ],
+          "stars": [
+            [
+              "天英"
+            ],
+            [
+              "天沖",
+              "天輔",
+              "天心"
+            ]
+          ],
+          "purpleWhite": [
+            [
+              9
+            ],
+            [
+              4,
+              6,
+              1
+            ]
+          ]
+        },
+        "avoid": {
+          "stars": [
+            "天禽"
+          ],
+          "factors": [
+            "五黃殺",
+            "暗劍殺"
+          ]
+        }
+      },
+      {
+        "id": "stability",
+        "category": "목적별 방위",
+        "title": "안정",
+        "context": "安定 · 평화무사",
+        "refs": [
+          "M24",
+          "S09"
+        ],
+        "patterns": [
+          "日奇得使",
+          "地遁",
+          "龍遁",
+          "虎遁",
+          "風遁",
+          "雲遁",
+          "日奇昇殿",
+          "人遁"
+        ],
+        "listedPairs": [],
+        "notes": [],
+        "tiers": {
+          "gates": [
+            [
+              "生門",
+              "開門",
+              "休門"
+            ]
+          ],
+          "spirits": [
+            [
+              "直符",
+              "太陰",
+              "六合",
+              "九地"
+            ]
+          ],
+          "stars": [
+            [
+              "天心",
+              "天柱",
+              "天英"
+            ]
+          ],
+          "purpleWhite": [
+            [
+              1,
+              6,
+              8
+            ]
+          ]
+        },
+        "avoid": {
+          "stars": [
+            "天禽"
+          ],
+          "factors": [
+            "五黃殺",
+            "暗劍殺"
+          ]
+        }
+      },
+      {
+        "id": "recovery",
+        "category": "목적별 방위",
+        "title": "치유",
+        "context": "治癒 · 요양 · 수술",
+        "refs": [
+          "M24",
+          "S09"
+        ],
+        "patterns": [
+          "日奇得使",
+          "地遁",
+          "龍遁",
+          "虎遁",
+          "風遁",
+          "雲遁"
+        ],
+        "listedPairs": [
+          "甲癸",
+          "乙甲",
+          "乙丙",
+          "乙丁",
+          "乙戊",
+          "乙己",
+          "乙壬",
+          "戊乙",
+          "戊丙",
+          "戊丁",
+          "戊壬",
+          "庚丁"
+        ],
+        "notes": [
+          "가벼운 질병 · 빠른 효과 → 時盤 / 만성병 · 중증 · 수술 후 보양과 요양 → 日盤. 수술이면 傷門도 쓸 수 있으나 死門 · 驚門은 절대 피한다."
+        ],
+        "tiers": {
+          "gates": [
+            [
+              "休門"
+            ],
+            [
+              "生門",
+              "開門"
+            ]
+          ],
+          "spirits": [
+            [
+              "直符",
+              "九地",
+              "九天",
+              "六合",
+              "太陰"
+            ]
+          ],
+          "stars": [],
+          "purpleWhite": []
+        },
+        "avoid": {
+          "stars": [
+            "天禽"
+          ],
+          "factors": [
+            "五黃殺",
+            "暗劍殺"
+          ]
+        },
+        "surgery": {
+          "additionalGate": "傷門",
+          "avoid": [
+            "死門",
+            "驚門"
+          ]
+        }
+      },
+      {
+        "id": "marriage_male",
+        "category": "목적별 방위",
+        "title": "결혼 · 남성용",
+        "context": "좋은 인연을 만나기 위함",
+        "refs": [
+          "M24",
+          "S09"
+        ],
+        "patterns": [
+          "飛鳥跌穴",
+          "靑龍返首",
+          "天遁",
+          "神遁",
+          "月奇昇殿",
+          "月奇得使"
+        ],
+        "listedPairs": [
+          "甲甲",
+          "甲乙",
+          "甲丁",
+          "甲己",
+          "甲癸",
+          "丙乙",
+          "丙丁",
+          "丙己",
+          "丙辛",
+          "戊己",
+          "戊丙",
+          "戊丁",
+          "戊壬"
+        ],
+        "notes": [
+          "※ 天地 조합 중 戊己는 奇儀百格 도표상 凶 — 원문 그대로 두되 확인이 필요하다."
+        ],
+        "tiers": {
+          "gates": [
+            [
+              "開門"
+            ],
+            [
+              "休門",
+              "生門",
+              "景門"
+            ]
+          ],
+          "spirits": [
+            [
+              "直符",
+              "九天"
+            ]
+          ],
+          "stars": [
+            [
+              "天蓬"
+            ],
+            [
+              "天輔",
+              "天心",
+              "天任",
+              "天英"
+            ]
+          ],
+          "purpleWhite": [
+            [
+              7,
+              3,
+              1,
+              8,
+              9
+            ]
+          ]
+        },
+        "avoid": {
+          "stars": [],
+          "factors": []
+        },
+        "reviewPairs": [
+          "戊己"
+        ]
+      },
+      {
+        "id": "marriage_female",
+        "category": "목적별 방위",
+        "title": "결혼 · 여성용",
+        "context": "좋은 인연을 만나기 위함",
+        "refs": [
+          "M24",
+          "S09"
+        ],
+        "patterns": [
+          "玉女守門",
+          "地遁",
+          "人遁",
+          "鬼遁",
+          "星奇昇殿",
+          "星奇得使"
+        ],
+        "listedPairs": [
+          "乙甲",
+          "乙丁",
+          "乙戊",
+          "乙壬",
+          "己乙",
+          "己戊",
+          "壬丁",
+          "壬戊",
+          "壬辛"
+        ],
+        "notes": [],
+        "tiers": {
+          "gates": [
+            [
+              "開門"
+            ],
+            [
+              "休門",
+              "生門",
+              "景門"
+            ]
+          ],
+          "spirits": [
+            [
+              "九地",
+              "六合",
+              "太陰"
+            ]
+          ],
+          "stars": [
+            [
+              "天蓬"
+            ],
+            [
+              "天輔",
+              "天心",
+              "天任",
+              "天英"
+            ]
+          ],
+          "purpleWhite": [
+            [
+              7,
+              3,
+              1,
+              8,
+              9
+            ]
+          ]
+        },
+        "avoid": {
+          "stars": [],
+          "factors": []
+        }
+      },
+      {
+        "id": "move_career",
+        "category": "이사",
+        "title": "관직",
+        "context": "공무원 · 대기업 간부 등 지위 · 권세 중심",
+        "refs": [
+          "M24",
+          "S11"
+        ],
+        "useProfile": "career"
+      },
+      {
+        "id": "move_stability",
+        "category": "이사",
+        "title": "안정",
+        "context": "특별한 목적 없이 평화무사를 바랄 때",
+        "refs": [
+          "M24",
+          "S11"
+        ],
+        "useProfile": "stability"
+      },
+      {
+        "id": "move_business",
+        "category": "이사",
+        "title": "풍요",
+        "context": "사업가 · 소상공인 · 무역상 등 사업체 운용",
+        "refs": [
+          "M24",
+          "S11"
+        ],
+        "patterns": [
+          "靑龍返首",
+          "飛鳥跌穴",
+          "月奇得使",
+          "天遁",
+          "月奇昇殿",
+          "神遁",
+          "鬼遁"
+        ],
+        "listedPairs": [],
+        "notes": [],
+        "tiers": {
+          "gates": [
+            [
+              "生門",
+              "開門",
+              "休門",
+              "景門"
+            ]
+          ],
+          "spirits": [
+            [
+              "直符",
+              "九天"
+            ],
+            [
+              "太陰",
+              "六合",
+              "九地"
+            ]
+          ],
+          "stars": [
+            [
+              "天柱",
+              "天輔",
+              "天英"
+            ]
+          ],
+          "purpleWhite": [
+            [
+              1,
+              6,
+              8,
+              9
+            ]
+          ]
+        },
+        "avoid": {
+          "stars": [
+            "天禽"
+          ],
+          "factors": [
+            "五黃殺",
+            "暗劍殺"
+          ]
+        }
+      },
+      {
+        "id": "move_arts",
+        "category": "이사",
+        "title": "학업",
+        "context": "프리랜서 · 작가 · 미술가 등",
+        "refs": [
+          "M24",
+          "S11"
+        ],
+        "patterns": [
+          "星奇得使",
+          "星奇昇殿",
+          "人遁",
+          "玉女守門"
+        ],
+        "listedPairs": [],
+        "notes": [],
+        "tiers": {
+          "gates": [
+            [
+              "開門",
+              "休門",
+              "生門",
+              "景門"
+            ]
+          ],
+          "spirits": [
+            [
+              "朱雀",
+              "九天"
+            ],
+            [
+              "太陰",
+              "六合",
+              "九地",
+              "直符"
+            ]
+          ],
+          "stars": [
+            [
+              "天心",
+              "天英"
+            ]
+          ],
+          "purpleWhite": [
+            [
+              9,
+              6
+            ],
+            [
+              4,
+              1,
+              8
+            ]
+          ]
+        },
+        "avoid": {
+          "stars": [
+            "天禽"
+          ],
+          "factors": [
+            "五黃殺",
+            "暗劍殺"
+          ]
+        }
+      }
+    ]
+  },
+  "specialApplications": {
+    "generalSelection": false,
+    "scope": "매뉴얼 21항의 의례와 특수 조합이다. 태극공법을 전제로 하며, 일부 흉격을 쓰는 예외를 일반 방위 선별에 적용하지 않는다. 월반은 장기 기반, 시반은 단기에 대응한다. 기본 매개물은 진택 나경이다.",
+    "refs": [
+      "M25",
+      "M26",
+      "M27",
+      "M28",
+      "S09"
+    ],
+    "categories": [
+      {
+        "id": 1,
+        "name": "사업·재물",
+        "researchOnly": false,
+        "itemCount": 4
+      },
+      {
+        "id": 2,
+        "name": "질병 치유",
+        "researchOnly": false,
+        "itemCount": 2
+      },
+      {
+        "id": 3,
+        "name": "대인관계",
+        "researchOnly": false,
+        "itemCount": 4
+      },
+      {
+        "id": 4,
+        "name": "연애",
+        "researchOnly": false,
+        "itemCount": 3
+      },
+      {
+        "id": 5,
+        "name": "작품 활동·제품 제작",
+        "researchOnly": false,
+        "itemCount": 8
+      },
+      {
+        "id": 6,
+        "name": "농수산·축산",
+        "researchOnly": false,
+        "itemCount": 3
+      },
+      {
+        "id": 7,
+        "name": "수행·내적 평화",
+        "researchOnly": false,
+        "itemCount": 5
+      },
+      {
+        "id": 8,
+        "name": "주살(呪殺)",
+        "researchOnly": true,
+        "itemCount": 8
+      },
+      {
+        "id": 9,
+        "name": "정기(丁奇)의 활용",
+        "researchOnly": false,
+        "itemCount": 7
+      }
+    ],
+    "items": [
+      {
+        "id": "A01",
+        "category": 1,
+        "purpose": "재물을 구하는 일 재물운 향상",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤",
+            "context": "대상 미정"
+          },
+          {
+            "mode": "입향",
+            "board": "月盤",
+            "context": "특정 대상"
+          }
+        ],
+        "combination": "飛鳥跌穴 · 天遁 · 神遁 · 月奇得使 타깃이 없으면 좌산, 있으면 입향",
+        "materialsAndMethod": "진택 나경",
+        "sourceInterpretation": "재물운 향상. 공효를 빨리 일으키려면 나경을 붉은 종이에 싸서 묻는다.",
+        "refs": [
+          "M25"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A02",
+        "category": 1,
+        "purpose": "장사 번영 사업체 · 매장",
+        "options": [
+          {
+            "mode": "입향",
+            "board": "時盤"
+          }
+        ],
+        "combination": "飛鳥跌穴",
+        "materialsAndMethod": "판매 제품 → 붉은 종이 상자 무형 상품은 팸플릿 · 소개서 · 교재를 붉은 종이 봉투에",
+        "sourceInterpretation": "단기 매출 증대. 장기간 공효를 일으키는 데에는 맞지 않는다.",
+        "refs": [
+          "M25"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A03",
+        "category": 1,
+        "purpose": "돈을 빌릴 때 대출 · 투자 유치",
+        "options": [
+          {
+            "mode": "입향",
+            "board": "時盤"
+          }
+        ],
+        "combination": "飛鳥跌穴",
+        "materialsAndMethod": "한지로 된 옛 방식 서책",
+        "sourceInterpretation": "사업자금 · 신용 대출, 투자 유치. 대상이 정해져 있으면 行軍三奇法으로 그 時盤의 승패를 함께 본다.",
+        "refs": [
+          "M25"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A04",
+        "category": 1,
+        "purpose": "관직을 구할 때 취업 · 윗선 후원",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤",
+            "context": "일반 구직"
+          },
+          {
+            "mode": "입향",
+            "board": "時盤",
+            "context": "윗선 후원"
+          }
+        ],
+        "combination": "靑龍回首(返首)가 나오는 때 막연한 구직은 좌산 月, 윗선의 도움은 입향 時",
+        "materialsAndMethod": "진택 나경 또는 취업 분야 서적 · 빈 노트 등 책자",
+        "sourceInterpretation": "일자리 · 윗사람의 도움.",
+        "refs": [
+          "M25"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A05",
+        "category": 2,
+        "purpose": "질병 치유 만성 · 급성",
+        "options": [
+          {
+            "mode": "입향",
+            "board": "月盤",
+            "context": "만성"
+          },
+          {
+            "mode": "입향",
+            "board": "時盤",
+            "context": "급성"
+          }
+        ],
+        "combination": "천반 戊의 길격 + 반드시 生門 二十四凶格이 아니어야 한다",
+        "materialsAndMethod": "만성: 진택 나경 급성: 제웅(짚 인형)",
+        "sourceInterpretation": "만성병은 입향 月, 급성 질환은 입향 時.",
+        "refs": [
+          "M25"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A06",
+        "category": 2,
+        "purpose": "보약의 효과 보약 · 식이요법",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "庚加乙 + 休門",
+        "materialsAndMethod": "진택 나경",
+        "sourceInterpretation": "약 · 식이요법의 효과를 잘 받게 한다.",
+        "refs": [
+          "M25"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A07",
+        "category": 3,
+        "purpose": "귀인 접대 · 로비 접대 · 청탁",
+        "options": [
+          {
+            "mode": "입향",
+            "board": "時盤"
+          }
+        ],
+        "combination": "천반 戊 + 三吉門 중 하나",
+        "materialsAndMethod": "빈 봉투",
+        "sourceInterpretation": "조작 시간에 行軍三奇法으로 승패를 잘 살핀다.",
+        "refs": [
+          "M25"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A08",
+        "category": 3,
+        "purpose": "타인과의 교제 친분 쌓기",
+        "options": [
+          {
+            "mode": "입향",
+            "board": "月盤",
+            "context": "특정인"
+          },
+          {
+            "mode": "좌산",
+            "board": "月盤",
+            "context": "포괄적 교제"
+          }
+        ],
+        "combination": "천반 戊 + 三吉門 중 하나 특정인은 입향 月, 업계 사람 등 포괄적이면 좌산 月",
+        "materialsAndMethod": "진택 나경",
+        "sourceInterpretation": "서로 교류할 자원이 있는 관계에서 효과가 크다. 신분 차가 지나치거나 받기만 하는 관계는 어렵다.",
+        "refs": [
+          "M25"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A09",
+        "category": 3,
+        "purpose": "성실한 직원 채용",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "천반 戊 + 三吉門 중 하나",
+        "materialsAndMethod": "진택 나경",
+        "sourceInterpretation": "성실한 직원을 얻는다(주로 남자 직원 채용).",
+        "refs": [
+          "M25"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A10",
+        "category": 3,
+        "purpose": "여성 직원이 말을 안 들을 때",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          },
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "천반 己 + 休門 · 杜門",
+        "materialsAndMethod": "종이 인형(안쪽에 직원의 사주) 잘게 자른 짚",
+        "sourceInterpretation": "직원이 성실해지고 고용주의 말을 잘 따른다.",
+        "refs": [
+          "M26"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A11",
+        "category": 4,
+        "purpose": "연애운을 높임",
+        "options": [
+          {
+            "mode": "입향",
+            "board": "時盤"
+          },
+          {
+            "mode": "입향",
+            "board": "月盤"
+          }
+        ],
+        "combination": "천반 己 + 開門 · 生門 杜門은 차선 — 사내연애 등 비밀 연애",
+        "materialsAndMethod": "時盤: 붉은 실 月盤: 9층 나경",
+        "sourceInterpretation": "時盤은 속효가 강하다 — 소개팅 등 응기 시기에 맞춰 조작한다.",
+        "refs": [
+          "M26"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A12",
+        "category": 4,
+        "purpose": "남녀간의 인연",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤",
+            "context": "대상 미정"
+          },
+          {
+            "mode": "입향",
+            "board": "月盤",
+            "context": "특정 대상"
+          }
+        ],
+        "combination": "乙加己 또는 乙加戊 + 景門 대상이 없으면 좌산 月, 특정 대상이면 입향 月",
+        "materialsAndMethod": "종이 인형(사주) + 자석 자연히 떨어진 꽃잎 붉은 포에 싸서 감춰 둔다",
+        "sourceInterpretation": "좋은 인연을 맺는다.",
+        "refs": [
+          "M26"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A13",
+        "category": 4,
+        "purpose": "건강한 성생활",
+        "options": [
+          {
+            "mode": null,
+            "board": "月盤"
+          }
+        ],
+        "combination": "천반 己 + 生門 休門도 되나 生門이 더 좋다",
+        "materialsAndMethod": "진택 나경 太極攻法이면 단기 조작도 가능(물품이 달라짐)",
+        "sourceInterpretation": "정기가 소진될 때 작동하는 액살을 막아 피로를 덜어 준다.",
+        "refs": [
+          "M26"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A14",
+        "category": 5,
+        "purpose": "소설 · 그림 등 창작 시나리오 등 작품 전반",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          },
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "천반 己 + 休門 · 景門 장기적으로 창의성을 높이려면 좌산 月",
+        "materialsAndMethod": "원문에 물품 언급 없음 — 기본은 진택 나경",
+        "sourceInterpretation": "창작력이 오른다.",
+        "refs": [
+          "M26"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A15",
+        "category": 5,
+        "purpose": "연기력 향상",
+        "options": [
+          {
+            "mode": "입향",
+            "board": "時盤",
+            "context": "공연 전 이동"
+          },
+          {
+            "mode": "좌산",
+            "board": "時盤",
+            "context": "공연장"
+          },
+          {
+            "mode": "좌산",
+            "board": "月盤",
+            "context": "장기 연기력"
+          }
+        ],
+        "combination": "천반 己 + 景門(최적) · 開門 · 生門 공연 전 이동 → 입향 時, 공연장에서 → 좌산 時, 연기력 자체 → 좌산 月",
+        "materialsAndMethod": "月盤: 진택 나경 時盤: 붉은 종이",
+        "sourceInterpretation": "時盤은 주술적 의미가 커서 주의가 필요하다.",
+        "refs": [
+          "M26"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A16",
+        "category": 5,
+        "purpose": "금속 공예 · 귀금속 세공",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "時盤",
+            "context": "단기 제작"
+          },
+          {
+            "mode": "좌산",
+            "board": "月盤",
+            "context": "장기 구상·제작"
+          }
+        ],
+        "combination": "庚加丁 + 開門 위험한 조합 — 구성을 반드시 지킨다",
+        "materialsAndMethod": "月盤: 9층 나경 時盤: 쇠못",
+        "sourceInterpretation": "완성도 높은 작품. 빨리 나와야 하면 時盤, 장기 구상 · 제작은 月盤.",
+        "refs": [
+          "M26"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A17",
+        "category": 5,
+        "purpose": "요리 실력 향상",
+        "options": [
+          {
+            "mode": "입향",
+            "board": "時盤"
+          },
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "천반 己 + 景門 · 六合",
+        "materialsAndMethod": "황색 종이",
+        "sourceInterpretation": "요리 실력, 특별한 날의 조리 솜씨.",
+        "refs": [
+          "M26"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A18",
+        "category": 5,
+        "purpose": "고급 레스토랑 경영 고급 식품 매장 포함",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          },
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "癸加丁 + 休門",
+        "materialsAndMethod": "진택 나경",
+        "sourceInterpretation": "고급 식품 매장, 완제품 음식을 다루는 곳에도 쓴다.",
+        "refs": [
+          "M26"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A19",
+        "category": 5,
+        "purpose": "디저트를 잘 만들기 베이커리",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "壬加辛 + 休門 · 開門 고온에 굽는 쿠키류는 景門, 지반은 辛 외에 丁도 가능",
+        "materialsAndMethod": "마른 나뭇가지 + 짚 쿠키류는 나뭇가지 대신 마른 풀",
+        "sourceInterpretation": "디저트 사업의 솜씨와 완성도.",
+        "refs": [
+          "M26"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A20",
+        "category": 5,
+        "purpose": "신약 개발",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          },
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "庚加壬 + 生門 開門도 되나 차선",
+        "materialsAndMethod": "月盤: 진택 나경 時盤: 감초 + 대추",
+        "sourceInterpretation": "효과 높은 약이 나오게 한다.",
+        "refs": [
+          "M26"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A21",
+        "category": 5,
+        "purpose": "승부운 경합 · 대회 · 경쟁입찰",
+        "options": [
+          {
+            "mode": "입향",
+            "board": "時盤"
+          }
+        ],
+        "combination": "壬加丁 + 生門",
+        "materialsAndMethod": "깃털 또는 말린 들풀",
+        "sourceInterpretation": "승부에 강해진다. 도박에도 쓰나 주객 판별을 세심하게 한다.",
+        "refs": [
+          "M26"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A22",
+        "category": 6,
+        "purpose": "목축업 번성 소 · 닭 · 돼지 등",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "庚加乙 + 休門 · 杜門",
+        "materialsAndMethod": "진택 나경 + 잘게 자른 짚",
+        "sourceInterpretation": "기르는 가축이 건강하게 잘 자란다.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A23",
+        "category": 6,
+        "purpose": "도축을 잘 하기",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "천반 癸 + 傷門 · 死門",
+        "materialsAndMethod": "백지(白紙)",
+        "sourceInterpretation": "가축을 깔끔하게 정리한다.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A24",
+        "category": 6,
+        "purpose": "농사를 잘 짓기",
+        "options": [
+          {
+            "mode": "입향",
+            "board": "月盤"
+          },
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "천반 辛 + 休門이 되는 길격",
+        "materialsAndMethod": "진택 나경",
+        "sourceInterpretation": "병충해 없이 잘 자란다. 소규모 특용작물에 맞고 대규모 농사에는 맞지 않는다.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A25",
+        "category": 7,
+        "purpose": "교육 학습 능률",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "辛加壬 + 休門 · 生門",
+        "materialsAndMethod": "그룹: 진택 나경 + 한지 노트 특정인: 진택 나경 + 종이 인형",
+        "sourceInterpretation": "학업에 전념하지 못하는 학생의 학습 능률을 높인다.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A26",
+        "category": 7,
+        "purpose": "정신적 평화 명상",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "辛加壬 + 休門",
+        "materialsAndMethod": "진택 나경 또는 옛 방식으로 제본한 서책 노트",
+        "sourceInterpretation": "명상의 성취와 내적 평화.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A27",
+        "category": 7,
+        "purpose": "안정 · 액운 제거 요양 · 치료 · 좋은 의사",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤",
+            "context": "요양·액난 방어"
+          },
+          {
+            "mode": "좌산",
+            "board": "時盤",
+            "context": "장기 치료"
+          },
+          {
+            "mode": "입향",
+            "board": "時盤",
+            "context": "좋은 의사"
+          }
+        ],
+        "combination": "요양 · 액난 방어: 龍遁 · 虎遁 · 風遁 · 雲遁 질병 치료: 乙加戊 또는 乙加己 + 生門",
+        "materialsAndMethod": "진택 나경 치료는 잘게 썬 짚을 돌 같은 무거운 물건으로 눌러 묻는다",
+        "sourceInterpretation": "요양 · 막연한 액운은 좌산 月, 장기 치료는 좌산 時, 좋은 의사를 만나려면 입향 時.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A28",
+        "category": 7,
+        "purpose": "기공 수행 양생법 포함",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          },
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "천반 戊 + 休門",
+        "materialsAndMethod": "月盤: 진택 나경 時盤: 9층 작은 나경",
+        "sourceInterpretation": "수행 성취를 빠르게 한다. 폐관 · 전심 수행을 앞두면 좌산 時.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A29",
+        "category": 7,
+        "purpose": "부적 · 주문 수행",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          },
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "辛加壬 + 休門",
+        "materialsAndMethod": "진택 나경 2회 이상 조작. 3회부터는 종이 인형 + 흰쌀",
+        "sourceInterpretation": "영적 세계의 도움을 얻고 액살로부터 보호받는다.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A30",
+        "category": 8,
+        "purpose": "적을 죽이기 위해",
+        "options": [],
+        "combination": "飛宮 · 伏宮 · 飛干 · 伏干格",
+        "materialsAndMethod": "나경 또는 종이 인형",
+        "sourceInterpretation": "매우 위험한 조작 — 『眞傳』도 대략의 소개에 그친다.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": true,
+        "warning": "원문에서 학문적 연구용으로 한정한 항목이다. 일반 추천에서 제외한다.",
+        "optionsSpecified": false
+      },
+      {
+        "id": "A31",
+        "category": 8,
+        "purpose": "이혼 · 연인 관계를 깨뜨림",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          },
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "傷門 · 驚門 戰格 · 刑格 · 大格 · 小格",
+        "materialsAndMethod": "철판 또는 나무를 태운 재",
+        "sourceInterpretation": "관계의 형태에 따라 적용이 달라진다.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": true,
+        "warning": "원문에서 학문적 연구용으로 한정한 항목이다. 일반 추천에서 제외한다.",
+        "optionsSpecified": true
+      },
+      {
+        "id": "A32",
+        "category": 8,
+        "purpose": "타락시키기 예민 · 게으름",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "辛加乙 또는 辛加己 + 景門 · 杜門",
+        "materialsAndMethod": "진택 나경 + 종이 인형의 술",
+        "sourceInterpretation": "성격이 예민해지고 게을러지게 한다.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": true,
+        "warning": "원문에서 학문적 연구용으로 한정한 항목이다. 일반 추천에서 제외한다.",
+        "optionsSpecified": true
+      },
+      {
+        "id": "A33",
+        "category": 8,
+        "purpose": "누명을 씌우기",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "癸加丁 + 杜門",
+        "materialsAndMethod": "짚 또는 종이",
+        "sourceInterpretation": "대상이 사는 장소에서 행해야 하며 각별한 주의가 필요하다.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": true,
+        "warning": "원문에서 학문적 연구용으로 한정한 항목이다. 일반 추천에서 제외한다.",
+        "optionsSpecified": true
+      },
+      {
+        "id": "A34",
+        "category": 8,
+        "purpose": "재앙을 내리기",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "천반 癸 + 傷門 · 杜門",
+        "materialsAndMethod": "대량의 폐지",
+        "sourceInterpretation": "위험한 조작.",
+        "refs": [
+          "M27"
+        ],
+        "researchOnly": true,
+        "warning": "원문에서 학문적 연구용으로 한정한 항목이다. 일반 추천에서 제외한다.",
+        "optionsSpecified": true
+      },
+      {
+        "id": "A35",
+        "category": 8,
+        "purpose": "결계 형성 영적 공격 · 살풍 방어",
+        "options": [
+          {
+            "mode": "입향",
+            "board": "時盤"
+          },
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "壬加丁 + 生門 급하면 開門으로 대체 가능(주의)",
+        "materialsAndMethod": "마른 나뭇가지만",
+        "sourceInterpretation": "선제 공격했으면 입향, 수비라면 좌산.",
+        "refs": [
+          "M28"
+        ],
+        "researchOnly": true,
+        "warning": "원문에서 학문적 연구용으로 한정한 항목이다. 일반 추천에서 제외한다.",
+        "optionsSpecified": true
+      },
+      {
+        "id": "A36",
+        "category": 8,
+        "purpose": "주술 용품 제작",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "壬加庚 + 驚門",
+        "materialsAndMethod": "마른 나뭇가지",
+        "sourceInterpretation": "제작하는 장소에 조작한다.",
+        "refs": [
+          "M28"
+        ],
+        "researchOnly": true,
+        "warning": "원문에서 학문적 연구용으로 한정한 항목이다. 일반 추천에서 제외한다.",
+        "optionsSpecified": true
+      },
+      {
+        "id": "A37",
+        "category": 8,
+        "purpose": "수명 보호 위험 지역 · 목숨 건 직업",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "庚加戊 時盤은 쓰지 않는 것이 좋다",
+        "materialsAndMethod": "진택 나경",
+        "sourceInterpretation": "수명을 보전한다. 질병이 있거나 허약하면 쓰지 않고, 기력이 쇠진했으면 회복한 뒤 쓴다.",
+        "refs": [
+          "M28"
+        ],
+        "researchOnly": true,
+        "warning": "원문에서 학문적 연구용으로 한정한 항목이다. 일반 추천에서 제외한다.",
+        "optionsSpecified": true
+      },
+      {
+        "id": "A38",
+        "category": 9,
+        "purpose": "연구 · 공부 · 지능 향상 평소 지력 · 학업 · 연구",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "人遁",
+        "materialsAndMethod": "특별한 목적 없음: 진택 나경 연구 성과 · 학업 성취: 진택 나경 + 말린 과일 또는 금속 (철)",
+        "sourceInterpretation": "지력이 오르고 학문적 성취 · 연구가 잘 된다.",
+        "refs": [
+          "M28"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A39",
+        "category": 9,
+        "purpose": "특정 연구 · 학업 성취 연구 대상이 정해졌을 때",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "日盤"
+          }
+        ],
+        "combination": "鬼遁",
+        "materialsAndMethod": "진택 나경 + 백색 깃털 또는 나무껍질",
+        "sourceInterpretation": "구체적인 연구 성과 · 학업 성취.",
+        "refs": [
+          "M28"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A40",
+        "category": 9,
+        "purpose": "인기 · 명성 획득 스캔들 제거 · 유명세 확립",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "玉女守門(최선) → 星奇得使 (차용)",
+        "materialsAndMethod": "진택 나경 + 休門 말린 과일 · 生門 말린 식물 뿌리 開門 잘 말린 나무껍질 · 景門 말린 꽃",
+        "sourceInterpretation": "인기와 명성을 얻고 스캔들을 지운다. 함께 묻는 재료는 쓰는 八門에 따라 다르다.",
+        "refs": [
+          "M28"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A41",
+        "category": 9,
+        "purpose": "창조적 작품 건축 · 저술 · 조각",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤"
+          }
+        ],
+        "combination": "鬼遁 人遁 · 星奇得使도 가능",
+        "materialsAndMethod": "나무껍질 또는 말린 과일",
+        "sourceInterpretation": "저술 · 발명 · 예술 활동에서 창조적 작품이 탄생한다(진택 나경이 기본).",
+        "refs": [
+          "M28"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A42",
+        "category": 9,
+        "purpose": "창조적 작품 그림 · 공예품",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "日盤"
+          }
+        ],
+        "combination": "鬼遁 人遁 · 星奇得使도 가능",
+        "materialsAndMethod": "흰색 또는 검은색 깃털",
+        "sourceInterpretation": "그림 · 공예 작품의 완성도.",
+        "refs": [
+          "M28"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A43",
+        "category": 9,
+        "purpose": "창조적 작품 서예 · 짧은 이야기 · 웹툰",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "時盤"
+          }
+        ],
+        "combination": "鬼遁 人遁 · 星奇得使도 가능",
+        "materialsAndMethod": "빙수(氷水) — 한 번 얼었다 녹은 찬물",
+        "sourceInterpretation": "가볍게 보는 작품 · 만화의 창작.",
+        "refs": [
+          "M28"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      },
+      {
+        "id": "A44",
+        "category": 9,
+        "purpose": "선거 당선 · 시험 합격 공부 능률 · 시험 직전",
+        "options": [
+          {
+            "mode": "좌산",
+            "board": "月盤",
+            "context": "공부 능률"
+          },
+          {
+            "mode": "좌산",
+            "board": "時盤",
+            "context": "시험 직전"
+          }
+        ],
+        "combination": "人遁 다음으로 星奇得使 · 玉女守門",
+        "materialsAndMethod": "月盤: 진택 나경 + 말린 과일 또는 작은 금속(철) 時盤: 빙수(氷水)",
+        "sourceInterpretation": "공부 능률은 좌산 月, 당장 눈앞의 시험은 좌산 時.",
+        "refs": [
+          "M28"
+        ],
+        "researchOnly": false,
+        "optionsSpecified": true
+      }
+    ]
+  },
+  "fieldGuide": {
+    "modes": [
+      {
+        "name": "입향",
+        "scope": "생활 중심 밖의 선택한 방위로 이동한다.",
+        "sectorsInLecture": 12
+      },
+      {
+        "name": "좌산",
+        "scope": "거주지나 활동 공간 안에서 배치·수리·정돈으로 변화를 준다.",
+        "sectorsInLecture": 8
+      }
+    ],
+    "travel": {
+      "base": "실제로 잠자는 장소와 판별 태극 성립 기간을 확인한다.",
+      "distance": "평소 생활권보다 먼 곳을 고른다. 낯섦은 수업의 보조 기준이다.",
+      "departure": "첫 교통수단을 타는 순간을 쓴다. 가까우면 현관을 나설 때, 아파트는 단지 밖, 빌라는 건물 밖으로 나오는 시점이다. 행정구역을 벗어나면 완전히 떠난 것으로 본다.",
+      "arrival": "마지막 교통편에서 도달한 곳으로 잡는다. 환승지·하차 지점·숙박지를 구분한다.",
+      "duration": "이동 시간 자체의 비중은 작다. 시반의 강의 예시는 24시간 이상 체류하면서 3~4시간 이상의 수면을 포함한다. 2박 3일은 예시다.",
+      "rain": "전승에서는 우천 시 천지반이 뒤집힌다고 설명한다."
+    },
+    "house": {
+      "terms": {
+        "좌": "집이 등지는 방향",
+        "향": "집이 바라보는 방향",
+        "문향": "출입문 방향",
+        "격발": "정해진 때에 변화를 시작하는 일"
+      },
+      "lecture": [
+        "아파트의 향은 베란다 쪽으로 보며 모서리는 제외한다.",
+        "집의 좌와 출입문을 따로 보거나 두 기준을 모두 만족하는 방위를 찾는다.",
+        "문에서 바람을 일으키거나 무게 있는 물건을 배치하는 예가 있다. 설치 시각과 유지 기간을 따로 기록한다."
+      ]
+    },
+    "recordFields": [
+      "목적",
+      "완료 기준",
+      "기준처",
+      "실제 숙박지",
+      "입향·좌산",
+      "사용 판",
+      "상위 판",
+      "계획 방위",
+      "실제 방위",
+      "출발 시각",
+      "도착 시각",
+      "체류 기간",
+      "천반",
+      "지반",
+      "팔문",
+      "팔신",
+      "궁",
+      "구성",
+      "자백",
+      "오불우시",
+      "흉격 검토",
+      "길격 근거",
+      "태극 판단",
+      "황극 판단",
+      "실행 내역",
+      "날짜별 결과"
+    ],
+    "refs": [
+      "M06",
+      "M25",
+      "M29",
+      "S04",
+      "S10",
+      "S11",
+      "S12"
+    ]
+  },
+  "examples": [
+    {
+      "id": "star_gate",
+      "type": "매뉴얼 예시",
+      "inputs": {
+        "star": "天英",
+        "gate": "開門"
+      },
+      "expected": {
+        "starHome": 9,
+        "gateHome": 6,
+        "hexagramKey": "乾艮",
+        "name": "천산둔",
+        "grade": "대길"
+      },
+      "refs": [
+        "M07",
+        "M13",
+        "M14",
+        "S05"
+      ]
+    },
+    {
+      "id": "upper_board",
+      "type": "매뉴얼 예시",
+      "inputs": {
+        "board": "時盤",
+        "center": 4,
+        "upperBoard": "日盤",
+        "upperCenter": 8,
+        "upperPositionOfFour": 1
+      },
+      "expected": {
+        "harmonyPalace": 1,
+        "direction": "북"
+      },
+      "note": "인화 항목의 결론이다.",
+      "refs": [
+        "M08",
+        "S06"
+      ]
+    },
+    {
+      "id": "base_change",
+      "type": "강의 예시",
+      "inputs": {
+        "monthsAtNewHome": 11
+      },
+      "expected": {
+        "reached": [
+          "時盤"
+        ],
+        "notYetReached": [
+          "日盤"
+        ]
+      },
+      "refs": [
+        "M06",
+        "S04"
+      ]
+    },
+    {
+      "id": "house",
+      "type": "강의 예시",
+      "inputs": {
+        "house": "子坐午向",
+        "entrance": "卯方"
+      },
+      "expected": {
+        "back": "북",
+        "facing": "남",
+        "entrance": "동",
+        "dailySeated": "북",
+        "hourlyEntrance": "동"
+      },
+      "refs": [
+        "S11"
+      ]
+    },
+    {
+      "id": "south",
+      "type": "강의 실수담을 바탕으로 한 가상 연습",
+      "purpose": "새 거래처의 첫 유상 주문",
+      "inputs": {
+        "heaven": "丙",
+        "earth": "戊",
+        "gate": "生門",
+        "spirit": "九天",
+        "palace": 9
+      },
+      "expected": {
+        "matchedVariants": [
+          "月奇得使",
+          "月奇昇殿",
+          "天遁",
+          "神遁"
+        ],
+        "notMatched": [
+          "飛鳥跌穴",
+          "靑龍返首"
+        ],
+        "overall": "판정 보류"
+      },
+      "missing": [
+        "일간·시간",
+        "순수",
+        "구성",
+        "상위 판 자백",
+        "다른 궁 배치"
+      ],
+      "actualPalace": 4,
+      "note": "남쪽 이9궁의 월기승전을 실제 방문한 남동쪽 손4궁에 적용할 수 없다. 발주와 잔금 수령도 별개로 기록한다.",
+      "refs": [
+        "M16",
+        "M17",
+        "S12"
+      ]
+    }
+  ],
+  "reviewNotes": [
+    {
+      "topic": "丙壬",
+      "note": "백격표의 기본값은 흉이다. 구재에 한해 길이라는 해석이 있으나 삼기의 지반 기피 목록에도 해당한다. 두 조건의 우선순위는 미확정이다.",
+      "refs": [
+        "M04",
+        "M05",
+        "M10",
+        "M11",
+        "S06"
+      ]
+    },
+    {
+      "topic": "丁己",
+      "note": "십간 조합에는 유화가로로 실려 있으나 백격표는 흉이고 상세명은 火入勾陳이다.",
+      "refs": [
+        "M04",
+        "M05",
+        "M10",
+        "M11",
+        "S06"
+      ]
+    },
+    {
+      "topic": "甲己",
+      "note": "십간 조합의 근제송토와 상세 풀이의 貴人入獄을 구분한다.",
+      "refs": [
+        "M04",
+        "M11"
+      ]
+    },
+    {
+      "topic": "辛丁",
+      "note": "백격표는 길이지만 辛의 조합 목록에는 없다.",
+      "refs": [
+        "M04",
+        "M05",
+        "M10",
+        "M12",
+        "S06"
+      ]
+    },
+    {
+      "topic": "戊己",
+      "note": "남성 결혼표에 있으나 백격표는 흉이다. 자동 추천에 앞서 검토가 필요하다.",
+      "refs": [
+        "M10",
+        "M12",
+        "M24",
+        "S06"
+      ]
+    },
+    {
+      "topic": "干伏",
+      "note": "10쪽의 대각선 설명과 달리 甲甲은 표에서 대길이다. 간복은 20쪽에 열거된 일곱 쌍만 포함한다. 丁丁은 대길, 庚庚은 전격이다.",
+      "refs": [
+        "M10",
+        "M20",
+        "S07"
+      ]
+    },
+    {
+      "topic": "자백",
+      "note": "인화와 여러 목적표는 오황·암검을 피한다. 9쪽은 다른 격국이 길하면 영향이 작다고 설명한다. 예외를 기본 제외 규칙과 분리한다.",
+      "refs": [
+        "M08",
+        "M09",
+        "M23",
+        "M24",
+        "S06"
+      ]
+    },
+    {
+      "topic": "기간",
+      "note": "강의 필기의 일반 응기 3일~3개월은 표의 시반에 해당한다. 시반 태극은 1개월, 일반 태극은 1년으로 표를 따른다. 강의의 1~1.5개월 간격 반복은 응기와 다른 조언이다.",
+      "refs": [
+        "M06",
+        "S04"
+      ]
+    },
+    {
+      "topic": "연반 상한",
+      "note": "연반의 360년 이하는 원문 그대로다. 세반 하한과 연반 태극 기준도 360년이므로 경계에서 겹친다.",
+      "refs": [
+        "M06"
+      ]
+    },
+    {
+      "topic": "목적별 구분",
+      "note": "23쪽 대표표에서 求安·求信의 천간은 빈칸이다. stem에는 3쪽의 乙·戊를 연결했다. 求知는 대표표와 3쪽의 丁을 따른다. 재물의 대표 정신은 九天이나 세부표의 첫 후보는 直符다.",
+      "refs": [
+        "M03",
+        "M23",
+        "S09"
+      ]
+    },
+    {
+      "topic": "대용격",
+      "note": "대용 천둔의 雙戊는 일반 간복 조건과 겹친다. 고전 조합이나 대용 조합이 일반 흉격을 자동 해소한다고 가정하지 않는다.",
+      "refs": [
+        "M20",
+        "M21",
+        "S08"
+      ]
+    },
+    {
+      "topic": "미확정 사항",
+      "note": "입향 12구역의 경계, 단체 대표 이동의 적용 범위, 시반과 각반 병용, 분반 설치 사례의 24시간 유지 조건은 단일 규칙으로 확정하지 않았다.",
+      "refs": [
+        "S10",
+        "S11"
+      ]
+    }
+  ],
+  "studyGuide": [
+    {
+      "refs": [
+        "S01"
+      ],
+      "topic": "전체 흐름",
+      "title": "진전기문둔갑 조작법 핵심 요약",
+      "summary": "목적을 실제로 확인 가능한 사건으로 좁힌다. 포국은 배치, 해단은 해석, 조작은 목적에 맞춰 이동하거나 공간을 바꾸는 과정이다. 용사는 하려는 일, 응기는 결과가 나타난다고 보는 때다. 태극의 첫 조회와 격국 선별의 최종 보조 조회에 모두 기의백격을 쓴다.",
+      "relatedPaths": [
+        "reading",
+        "fieldGuide"
+      ],
+      "citedInSummary": "요결 6·16·23·29쪽 / 강의 메모 204~228·254~261·296~303·402~427행"
+    },
+    {
+      "refs": [
+        "S02"
+      ],
+      "topic": "역법과 식반",
+      "title": "진전력과 포국의 출발점",
+      "summary": "동지와 중기, 음양둔, 국수와 순수를 먼저 확인한다. 갑자 재설정과 보정의 세칙은 일부만 소개된다. 주객을 나눌 때는 누가 주체이고 누가 움직이는지 기록한다.",
+      "relatedPaths": [
+        "calendar",
+        "symbols.stems"
+      ],
+      "citedInSummary": "요결 2·6~8쪽 / 강의 메모 5~54·85~146·155~166·204~210·427행"
+    },
+    {
+      "refs": [
+        "S03"
+      ],
+      "topic": "기본 기호",
+      "title": "목적을 천간·문·신으로 옮기기",
+      "summary": "천간은 목적, 문은 일의 성격, 신은 드러나는 모습과 연결한다. 강약과 길흉을 나눈다. 주작은 흉장이면서 시험 직전에는 문서·정보 측면에서 우선한다.",
+      "relatedPaths": [
+        "symbols",
+        "purposes"
+      ],
+      "citedInSummary": "요결 2~5·9·17·23쪽 / 강의 메모 108~146·233~252·316~322행"
+    },
+    {
+      "refs": [
+        "S04"
+      ],
+      "topic": "기준처와 기간",
+      "title": "시간 단위와 태극장",
+      "summary": "변화 간격, 조작 기간, 응기, 태극 성립을 구분한다. 여러 지역에서 두세 달씩 자면 시반의 출발 기준처가 바뀔 수 있다.",
+      "relatedPaths": [
+        "timeScales",
+        "examples"
+      ],
+      "citedInSummary": "요결 6·25·29쪽 / 강의 메모 52~82·219~230·364~397·406~413행"
+    },
+    {
+      "refs": [
+        "S05"
+      ],
+      "topic": "해단의 구조",
+      "title": "태극과 황극을 읽는 순서",
+      "summary": "태극은 한 궁 안의 조합을, 황극은 중궁·방위·윗판 관계를 살핀다. 각각 체와 용으로 설명한다. 태극의 천문과 황극의 천시, 地理와 地利를 구분한다.",
+      "relatedPaths": [
+        "reading",
+        "lookups"
+      ],
+      "citedInSummary": "요결 6~9·13~15쪽 / 강의 메모 378~384·421행"
+    },
+    {
+      "refs": [
+        "S06"
+      ],
+      "topic": "판독 실습",
+      "title": "황극과 두 가지 대조표",
+      "summary": "기의백격은 천반 열과 지반 행, 64괘는 상괘 행과 하괘 열을 읽는다. 등급과 상의가 다르면 표의 등급을 두고 설명은 별도로 읽는다.",
+      "relatedPaths": [
+        "lookups",
+        "reviewNotes"
+      ],
+      "citedInSummary": "요결 5·7~15·23~24쪽 / 강의 메모 378~384행"
+    },
+    {
+      "refs": [
+        "S07"
+      ],
+      "topic": "먼저 거를 조건",
+      "title": "24흉격과 오불우시",
+      "summary": "시간의 문제인 오불우시부터 확인한다. 간묘는 궁과 시를, 문복·문반은 문과 궁과 별을 함께 확인한다. 연·월·일·시격은 넷, 천라지망은 하나로 센다.",
+      "relatedPaths": [
+        "patterns.adverse",
+        "patterns.additionalExclusions"
+      ],
+      "citedInSummary": "요결 16·18~21·29쪽 / 강의 메모 254~261·296~300·384행"
+    },
+    {
+      "refs": [
+        "S08"
+      ],
+      "topic": "통과한 궁의 비교",
+      "title": "16길격의 구조와 대용법",
+      "summary": "득사는 지반의 짝, 승전은 궁을 본다. 구둔 > 오가 > 삼사는 강의에서 세 부류만 비교한 순서다. 무기결은 삼기 부재 시에만 적용한다.",
+      "relatedPaths": [
+        "patterns.favorable",
+        "patterns.substitutes"
+      ],
+      "citedInSummary": "요결 5·16~18·21~22쪽 / 강의 메모 113~116·254~261·316~322행"
+    },
+    {
+      "refs": [
+        "S09"
+      ],
+      "topic": "정문·정신과 응용",
+      "title": "목적별로 달라지는 선택",
+      "summary": "자금·신뢰·경쟁은 각각 丙·戊·壬으로 나뉜다. 착수와 발표, 시험 준비와 직전의 기준을 달리 본다. 소규모 특용작물의 예를 대규모 농장에 확대하지 않는다.",
+      "relatedPaths": [
+        "purposes",
+        "specialApplications"
+      ],
+      "citedInSummary": "요결 3~5·17·23~28쪽 / 강의 메모 233~252·296~322·411~415행"
+    },
+    {
+      "refs": [
+        "S10"
+      ],
+      "topic": "공간과 이동",
+      "title": "입향·좌산과 취기 여행",
+      "summary": "입향과 좌산은 공간을, 판은 시간을 정한다. 출발지를 기준으로 일상권과 최종 도착지·숙박지·체류 시간을 대조한다.",
+      "relatedPaths": [
+        "fieldGuide",
+        "timeScales"
+      ],
+      "citedInSummary": "요결 6·25·29쪽 / 강의 메모 64~82·219~230·254~258·267~284·305~324·386~388·422행"
+    },
+    {
+      "refs": [
+        "S11"
+      ],
+      "topic": "좌향과 격발",
+      "title": "가택조작과 이사에서의 기준점",
+      "summary": "좌·향·문향과 실제 이동 방향을 나누고, 설치를 시작하는 격발 시점과 유지 기간을 따로 기록한다. 일반으로 날짜를 잡고 분반 4분 안에 설치하는 수업 사례가 있다.",
+      "relatedPaths": [
+        "fieldGuide",
+        "purposes.profiles",
+        "examples"
+      ],
+      "citedInSummary": "요결 6·23~25·29쪽 / 강의 메모 68~82·326~375·390~409행"
+    },
+    {
+      "refs": [
+        "S12"
+      ],
+      "topic": "종합 연습",
+      "title": "남쪽 방위 사례로 끝까지 복습하기",
+      "summary": "계획은 남쪽, 실제 이동은 남동쪽이었던 강의 사례에 가상 조건을 더했다. 성립한 길격과 검토하지 못한 조건을 구분한다. 다른 시반으로 보완했다는 경험담은 일률적인 상쇄 공식으로 쓰지 않는다.",
+      "relatedPaths": [
+        "examples",
+        "fieldGuide"
+      ],
+      "citedInSummary": "요결 5~8·16~21·23~29쪽 / 강의 메모 254~261·287~303·316~324·402~415행"
+    }
+  ]
+}

@@ -1,11 +1,22 @@
 import type { TaiyiInput } from '../types/taiyi';
 
+export interface SanshiSnapshot {
+  category: string;
+  compositeScore: number;
+  overallVerdict: string;
+  taiyiVerdict: string;
+  qimenVerdict: string;
+  yukimVerdict: string;
+  actualOutcome?: string;
+}
+
 export interface SavedConsultation {
   id: string;
   title: string;
   savedAt: string;
   summary: string;
   input: TaiyiInput;
+  sanshi?: SanshiSnapshot;
 }
 
 const STORAGE_KEY = 'mtas_saved_consultations_v1';
@@ -60,4 +71,42 @@ export function importConsultationsJson(jsonText: string): SavedConsultation[] {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
   }
   return merged;
+}
+
+export function updateConsultationOutcome(id: string, actualOutcome: string): SavedConsultation[] {
+  const next = loadConsultations().map((c) =>
+    c.id === id
+      ? {
+          ...c,
+          sanshi: c.sanshi ? { ...c.sanshi, actualOutcome } : undefined,
+        }
+      : c
+  );
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    }
+  } catch {
+    // ignore
+  }
+  return next;
+}
+
+export function exportConsultationsCsv(items: SavedConsultation[]): string {
+  const header = ['id', 'savedAt', 'title', 'category', 'compositeScore', 'overallVerdict', 'taiyi', 'qimen', 'yukim', 'actualOutcome', 'summary'];
+  const escape = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = items.map((c) => [
+    c.id,
+    c.savedAt,
+    c.title,
+    c.sanshi?.category ?? '',
+    c.sanshi?.compositeScore ?? '',
+    c.sanshi?.overallVerdict ?? '',
+    c.sanshi?.taiyiVerdict ?? '',
+    c.sanshi?.qimenVerdict ?? '',
+    c.sanshi?.yukimVerdict ?? '',
+    c.sanshi?.actualOutcome ?? '',
+    c.summary,
+  ].map(escape).join(','));
+  return [header.join(','), ...rows].join('\n');
 }
