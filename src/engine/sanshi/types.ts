@@ -52,7 +52,11 @@ export interface SanshiInput {
   /** 상담 질문 */
   question?: string;
   /** 출생일시 (선천명/원국 분석용, 선택) */
-  subjectBirth?: SanshiDateTime & { gender?: 'male' | 'female' };
+  subjectBirth?: SanshiDateTime & {
+    gender?: 'male' | 'female';
+    calendarType?: 'solar' | 'lunar';
+    isLeapMonth?: boolean;
+  };
   /** 점사일시 (육임 점시·현시점 포국용) */
   consultationTime: SanshiDateTime;
   /** 분석대상일시 (사계·택일·미래 시점 검토용, 미지정 시 consultationTime 사용) */

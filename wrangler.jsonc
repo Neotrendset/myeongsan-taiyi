@@ -1,9 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "myeongsan-taiyi",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-01-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "myeongsan-sanshi-db",
+      "database_id": "4ca0f2cf-3f52-44aa-a8dd-fd492fe71ada"
+    }
+  ]
 }

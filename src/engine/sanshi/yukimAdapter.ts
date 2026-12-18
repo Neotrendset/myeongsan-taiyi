@@ -1,4 +1,4 @@
-import { getCalendarInfo } from '../../calendar';
+import { getCalendarInfo, lunarToSolar } from '../../calendar';
 import { getFullPillars, getSolarLongitude, getWoljangBySolarLongitude } from '../yukim-core/engine/calendar.js';
 import { plotYukim } from '../yukim-core/engine/yukim.js';
 import type { ArtVerdict, NormalizedArtAssessment, SanshiInput, YukimAdapterOutput } from './types';
@@ -33,15 +33,16 @@ export function runYukimAdapter(sanshiInput: SanshiInput): YukimAdapterOutput {
   );
   const woljangInfo = getWoljangBySolarLongitude(getSolarLongitude(utc));
 
-  // 출생일시가 지정된 경우 생년 지지(년명)를 산출해 변체문에 전달
-  const nyeonmyeong = sanshiInput.subjectBirth
-    ? getFullPillars(
-        sanshiInput.subjectBirth.year,
-        sanshiInput.subjectBirth.month,
-        sanshiInput.subjectBirth.day,
-        sanshiInput.subjectBirth.hour
-      ).year.branch.hanja
-    : null;
+  // 출생일시가 지정된 경우 생년 지지(년명)를 산출해 변체문에 전달 (음력 시 양력 변환)
+  let nyeonmyeong: string | null = null;
+  if (sanshiInput.subjectBirth) {
+    const sb = sanshiInput.subjectBirth;
+    const solarBirth =
+      sb.calendarType === 'lunar'
+        ? lunarToSolar(sb.year, sb.month, sb.day, Boolean(sb.isLeapMonth))
+        : { year: sb.year, month: sb.month, day: sb.day };
+    nyeonmyeong = getFullPillars(solarBirth.year, solarBirth.month, solarBirth.day, sb.hour).year.branch.hanja;
+  }
 
   const plotResult = plotYukim({
     yearGanzhi: cal.yearPillar.hanja,

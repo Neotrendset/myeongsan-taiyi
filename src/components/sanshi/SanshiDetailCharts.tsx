@@ -452,31 +452,50 @@ export const SanshiDirectionTable: React.FC<{ rows: SanshiDirectionRow[] }> = ({
   </div>
 );
 
-export const SanshiTimingScannerTable: React.FC<{ days: SanshiTimingDayResult[] }> = ({ days }) => (
-  <div style={{ overflowX: 'auto' }}>
-    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
-      <thead>
-        <tr style={{ background: '#f1f5f9', borderBottom: '2px solid #cbd5e1', textAlign: 'left' }}>
-          <th style={{ padding: '7px 8px' }}>일자</th>
-          <th style={{ padding: '7px 8px', textAlign: 'center' }}>일진</th>
-          <th style={{ padding: '7px 8px', textAlign: 'center' }}>태을·기문·육임</th>
-          <th style={{ padding: '7px 8px' }}>조합 판정</th>
-          <th style={{ padding: '7px 8px', textAlign: 'center' }}>통합점수</th>
-        </tr>
-      </thead>
-      <tbody>
-        {days.map((d) => (
-          <tr key={d.dateStr} style={{ borderBottom: '1px solid #e2e8f0' }}>
-            <td style={{ padding: '7px 8px', fontWeight: 700 }}>{d.dateStr}</td>
-            <td style={{ padding: '7px 8px', textAlign: 'center' }}>{d.dayGanzhi}</td>
-            <td style={{ padding: '7px 8px', textAlign: 'center' }}>{d.taiyiVerdict} · {d.qimenVerdict} · {d.yukimVerdict}</td>
-            <td style={{ padding: '7px 8px' }}>{d.combinationCode} ({d.overallVerdict})</td>
-            <td style={{ padding: '7px 8px', textAlign: 'center', fontWeight: 800, color: d.compositeScore >= 65 ? '#15803d' : d.compositeScore < 45 ? '#dc2626' : '#0f172a' }}>
-              {d.compositeScore}점
-            </td>
+export const SanshiTimingScannerTable: React.FC<{ days: SanshiTimingDayResult[] }> = ({ days }) => {
+  const topDates = new Set(
+    [...days]
+      .sort((a, b) => b.compositeScore - a.compositeScore)
+      .slice(0, 3)
+      .map((d) => d.dateStr)
+  );
+
+  return (
+    <div style={{ overflowX: 'auto' }}>
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
+        <thead>
+          <tr style={{ background: '#f1f5f9', borderBottom: '2px solid #cbd5e1', textAlign: 'left' }}>
+            <th style={{ padding: '7px 8px' }}>일자</th>
+            <th style={{ padding: '7px 8px', textAlign: 'center' }}>일진</th>
+            <th style={{ padding: '7px 8px', textAlign: 'center' }}>태을·기문·육임</th>
+            <th style={{ padding: '7px 8px' }}>조합 판정</th>
+            <th style={{ padding: '7px 8px', textAlign: 'center' }}>통합점수</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-);
+        </thead>
+        <tbody>
+          {days.map((d) => {
+            const isTop = topDates.has(d.dateStr);
+            return (
+              <tr key={d.dateStr} style={{ borderBottom: '1px solid #e2e8f0', background: isTop ? '#f0fdf4' : undefined }}>
+                <td style={{ padding: '7px 8px', fontWeight: 700 }}>
+                  {d.dateStr}{' '}
+                  {isTop && (
+                    <span style={{ background: '#dcfce7', color: '#166534', fontSize: '0.7rem', padding: '1px 6px', borderRadius: '999px', marginLeft: '4px' }}>
+                      추천 길일
+                    </span>
+                  )}
+                </td>
+                <td style={{ padding: '7px 8px', textAlign: 'center' }}>{d.dayGanzhi}</td>
+                <td style={{ padding: '7px 8px', textAlign: 'center' }}>{d.taiyiVerdict} · {d.qimenVerdict} · {d.yukimVerdict}</td>
+                <td style={{ padding: '7px 8px' }}>{d.combinationCode} ({d.overallVerdict})</td>
+                <td style={{ padding: '7px 8px', textAlign: 'center', fontWeight: 800, color: d.compositeScore >= 65 ? '#15803d' : d.compositeScore < 45 ? '#dc2626' : '#0f172a' }}>
+                  {d.compositeScore}점
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+};

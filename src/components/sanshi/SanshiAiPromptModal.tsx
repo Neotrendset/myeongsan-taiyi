@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Check, Copy, Download, Sparkles, X } from 'lucide-react';
+import { Check, Copy, Download, Sparkles, Wand2, X } from 'lucide-react';
 import { buildSanshiAiPrompt, type AiPromptAudience } from '../../engine/sanshi/aiPrompt';
 import type { SanshiIntegratedAnalysis } from '../../engine/sanshi/types';
+import { requestAiInterpretation } from '../../storage/sanshiCloudApi';
 
 interface SanshiAiPromptModalProps {
   analysis: SanshiIntegratedAnalysis;
@@ -16,11 +17,26 @@ export const SanshiAiPromptModal: React.FC<SanshiAiPromptModalProps> = ({
 }) => {
   const [audience, setAudience] = useState<AiPromptAudience>('client');
   const [copied, setCopied] = useState(false);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiResult, setAiResult] = useState<{ text: string; model?: string } | null>(null);
+  const [aiError, setAiError] = useState<string | null>(null);
 
   const generatedPrompt = useMemo(
     () => buildSanshiAiPrompt(analysis, question, audience),
     [analysis, question, audience]
   );
+
+  const handleGenerateAi = async () => {
+    setAiLoading(true);
+    setAiError(null);
+    const res = await requestAiInterpretation(generatedPrompt);
+    setAiLoading(false);
+    if (res.ok && res.text) {
+      setAiResult({ text: res.text, model: res.model });
+    } else {
+      setAiError(res.error || 'AI 해설 생성에 실패했습니다.');
+    }
+  };
 
   const handleCopy = async () => {
     try {
@@ -96,7 +112,11 @@ export const SanshiAiPromptModal: React.FC<SanshiAiPromptModalProps> = ({
             </button>
           </div>
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-            <button type="button" className="btn-primary" onClick={handleCopy}>
+            <button type="button" className="btn-primary" onClick={handleGenerateAi} disabled={aiLoading}>
+              <Wand2 size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+              {aiLoading ? 'AI 해설 생성 중...' : '서버 AI 해설 생성'}
+            </button>
+            <button type="button" className="btn-secondary" onClick={handleCopy}>
               {copied ? <Check size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} /> : <Copy size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />}
               {copied ? '복사 완료' : '프롬프트 복사'}
             </button>
@@ -110,6 +130,21 @@ export const SanshiAiPromptModal: React.FC<SanshiAiPromptModalProps> = ({
             </button>
           </div>
         </div>
+
+        {aiError && (
+          <div style={{ marginBottom: '10px', padding: '8px 12px', borderRadius: '6px', background: '#fff7ed', border: '1px solid #fed7aa', color: '#c2410c', fontSize: '0.82rem' }}>
+            {aiError} (프롬프트 복사를 이용해 외부 AI에 붙여넣어 바로 사용하실 수 있습니다.)
+          </div>
+        )}
+
+        {aiResult && (
+          <div style={{ marginBottom: '12px', padding: '14px', borderRadius: '8px', background: '#f0fdf4', border: '1px solid #bbf7d0', fontSize: '0.86rem', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>
+            <div style={{ fontWeight: 700, color: '#166534', marginBottom: '6px' }}>
+              AI 종합 해설 결과 ({aiResult.model})
+            </div>
+            {aiResult.text}
+          </div>
+        )}
 
         <textarea
           readOnly

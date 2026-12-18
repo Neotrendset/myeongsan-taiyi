@@ -178,6 +178,8 @@ export function analyzeSanshiV2(input: SanshiInput): SanshiIntegratedAnalysis {
     const destinyChart = calculateTaiyiChart({
       ...input.taiyiBase,
       mode: 'destiny',
+      calendarType: input.subjectBirth.calendarType ?? 'solar',
+      isLeapMonth: Boolean(input.subjectBirth.isLeapMonth),
       year: input.subjectBirth.year,
       month: input.subjectBirth.month,
       day: input.subjectBirth.day,

@@ -236,4 +236,41 @@ describe('삼식 통합 엔진 (기문명리 실엔진 연동) 검증', () => {
     expect(customRes.weights.qimen).toBe(0.1);
     expect(customRes.weights.yukim).toBe(0.1);
   });
+
+  it('음력 출생일시 변환, 14일 응기 스캔, 자시 경계(23:00 vs 00:00) 일관성이 동작해야 한다', () => {
+    const lunarBirthRes = analyzeSanshiV2({
+      taiyiBase: SAMPLE_INPUT,
+      category: 'lifetime',
+      subjectBirth: {
+        year: 1972,
+        month: 2,
+        day: 21,
+        hour: 18,
+        minute: 0,
+        gender: 'male',
+        calendarType: 'lunar',
+        isLeapMonth: false,
+      },
+      consultationTime: { year: 2026, month: 12, day: 18, hour: 9, minute: 30 },
+    });
+    expect(lunarBirthRes.subjectDestinySummary).toBeTruthy();
+
+    const scan14 = scanSanshiTimingWindow(
+      {
+        taiyiBase: SAMPLE_INPUT,
+        category: 'timing',
+        consultationTime: { year: 2026, month: 12, day: 18, hour: 9, minute: 30 },
+      },
+      14
+    );
+    expect(scan14).toHaveLength(14);
+
+    // 23:15에 자시경계 23:00 적용 시 다음날 자시(일진 동기화) 확인
+    const zi2300 = analyzeSanshiV2({
+      taiyiBase: { ...SAMPLE_INPUT, dayBoundary: '23:00' },
+      category: 'short_term',
+      consultationTime: { year: 2026, month: 12, day: 18, hour: 23, minute: 15 },
+    });
+    expect(zi2300.taiyi.chart.calendar.dayPillar.hanja).toBe(zi2300.yukim.dayGanzhi);
+  });
 });

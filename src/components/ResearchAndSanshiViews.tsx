@@ -9,6 +9,12 @@ import { analyzeSanshiV2, SANSHI_CATEGORY_WEIGHTS } from '../engine/sanshi/integ
 import type { ConsultationCategory, SanshiDateTime } from '../engine/sanshi/types';
 import type { BoardType, CalendarMode as QimenCalendarMode } from '../engine/qimen-core/types';
 import { exportConsultationsCsv, loadConsultations, saveConsultation, updateConsultationOutcome } from '../storage/consultationHistory';
+import {
+  checkSanshiCloudHealth,
+  fetchCloudCases,
+  syncCaseToCloud,
+  syncOutcomeToCloud,
+} from '../storage/sanshiCloudApi';
 import type { HanjaDisplay, TaiyiInput } from '../types/taiyi';
 import {
   DomainComparisonMatrix,
@@ -302,6 +308,8 @@ export const SanshiIntegrationView: React.FC<{
     setHanjaMode(input.hanjaDisplay);
   }, [input.hanjaDisplay]);
   const [useSubjectBirth, setUseSubjectBirth] = useState(false);
+  const [birthCalendar, setBirthCalendar] = useState<'solar' | 'lunar'>('solar');
+  const [birthLeap, setBirthLeap] = useState(false);
   const [birthDate, setBirthDate] = useState('1972-04-04');
   const [birthHour, setBirthHour] = useState(18);
   const [useSeparateTarget, setUseSeparateTarget] = useState(false);
@@ -311,13 +319,33 @@ export const SanshiIntegrationView: React.FC<{
   const [targetHour, setTargetHour] = useState(input.hour);
   const [showDetailCharts, setShowDetailCharts] = useState(true);
   const [showTimingScan, setShowTimingScan] = useState(false);
+  const [timingDays, setTimingDays] = useState<7 | 14 | 30>(7);
   const [showWeightLab, setShowWeightLab] = useState(false);
   const [useCustomWeights, setUseCustomWeights] = useState(false);
   const [customW, setCustomW] = useState({ taiyi: 35, qimen: 35, yukim: 30 });
   const [showReportModal, setShowReportModal] = useState(false);
   const [showAiPromptModal, setShowAiPromptModal] = useState(false);
   const [savedList, setSavedList] = useState(() => loadConsultations().filter((c) => Boolean(c.sanshi)));
+  const [cloudReady, setCloudReady] = useState(false);
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    checkSanshiCloudHealth().then(async (health) => {
+      if (!active || !health?.hasD1) return;
+      setCloudReady(true);
+      const cloudCases = await fetchCloudCases();
+      if (!active || cloudCases.length === 0) return;
+      setSavedList((prev) => {
+        const seen = new Set(prev.map((p) => p.id));
+        const merged = [...prev, ...cloudCases.filter((c) => !seen.has(c.id))];
+        return merged.slice(0, 500);
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const outcomeStats = useMemo(() => {
     const total = savedList.length;
@@ -349,7 +377,16 @@ export const SanshiIntegrationView: React.FC<{
       question: input.question,
       subjectBirth:
         useSubjectBirth && by && bm && bd
-          ? { year: by, month: bm, day: bd, hour: birthHour, minute: 0, gender: input.gender }
+          ? {
+              year: by,
+              month: bm,
+              day: bd,
+              hour: birthHour,
+              minute: 0,
+              gender: input.gender,
+              calendarType: birthCalendar,
+              isLeapMonth: birthLeap,
+            }
           : undefined,
       consultationTime: {
         year: input.year,
@@ -368,16 +405,16 @@ export const SanshiIntegrationView: React.FC<{
       },
       customWeights: useCustomWeights ? customW : undefined,
     };
-  }, [input, category, qimenCalendarMode, qimenBoardType, useSubjectBirth, birthDate, birthHour, useSeparateTarget, targetDate, targetHour, useCustomWeights, customW]);
+  }, [input, category, qimenCalendarMode, qimenBoardType, useSubjectBirth, birthCalendar, birthLeap, birthDate, birthHour, useSeparateTarget, targetDate, targetHour, useCustomWeights, customW]);
 
   const result = useMemo(() => analyzeSanshiV2(sanshiRequest), [sanshiRequest]);
   const directionRows = useMemo(() => buildSanshiDirectionComparison(result), [result]);
   const timingRows = useMemo(
-    () => (showTimingScan ? scanSanshiTimingWindow(sanshiRequest, 7) : []),
-    [showTimingScan, sanshiRequest]
+    () => (showTimingScan ? scanSanshiTimingWindow(sanshiRequest, timingDays) : []),
+    [showTimingScan, sanshiRequest, timingDays]
   );
 
-  const handleSaveSanshi = () => {
+  const handleSaveSanshi = async () => {
     const next = saveConsultation({
       title: input.question?.trim() || `${result.weights.label} 삼식 통합 상담`,
       summary: result.synthesis,
@@ -392,13 +429,17 @@ export const SanshiIntegrationView: React.FC<{
       },
     });
     setSavedList(next.filter((c) => Boolean(c.sanshi)));
-    setSaveNotice('삼식 통합 상담 결과를 이력에 저장했습니다.');
+    const synced = next[0] && cloudReady ? await syncCaseToCloud(next[0]) : false;
+    setSaveNotice(synced ? '로컬 및 Cloudflare D1 클라우드에 저장했습니다.' : '삼식 통합 상담 결과를 이력에 저장했습니다.');
     setTimeout(() => setSaveNotice(null), 3000);
   };
 
-  const handleOutcomeChange = (id: string, outcome: string) => {
+  const handleOutcomeChange = async (id: string, outcome: string) => {
     const next = updateConsultationOutcome(id, outcome);
     setSavedList(next.filter((c) => Boolean(c.sanshi)));
+    if (cloudReady) {
+      await syncOutcomeToCloud(id, outcome);
+    }
   };
 
   const handleExportCsv = () => {
@@ -614,7 +655,22 @@ export const SanshiIntegrationView: React.FC<{
               <span>출생일시 반영 (인도명법·육임 변체문)</span>
             </label>
             {useSubjectBirth && (
-              <span style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+              <span style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+                <select
+                  className="form-select"
+                  style={{ width: 'auto' }}
+                  value={birthCalendar}
+                  onChange={(e) => setBirthCalendar(e.target.value as 'solar' | 'lunar')}
+                >
+                  <option value="solar">양력</option>
+                  <option value="lunar">음력</option>
+                </select>
+                {birthCalendar === 'lunar' && (
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <input type="checkbox" checked={birthLeap} onChange={(e) => setBirthLeap(e.target.checked)} />
+                    <span>윤달</span>
+                  </label>
+                )}
                 <input type="date" className="form-input" style={{ width: 'auto' }} value={birthDate} onChange={(e) => setBirthDate(e.target.value)} />
                 <input type="number" min={0} max={23} className="form-input" style={{ width: '70px' }} value={birthHour} onChange={(e) => setBirthHour(Number(e.target.value))} />시
               </span>
@@ -761,7 +817,7 @@ export const SanshiIntegrationView: React.FC<{
             </button>
             <button type="button" className="btn-secondary" onClick={() => setShowTimingScan((prev) => !prev)}>
               <CalendarClock size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
-              {showTimingScan ? '7일 응기 스캔 닫기' : '향후 7일 응기·택일 스캔'}
+              {showTimingScan ? '응기 스캔 닫기' : `향후 ${timingDays}일 응기·택일 스캔`}
             </button>
             <button type="button" className="btn-secondary" onClick={() => setShowDetailCharts((prev) => !prev)}>
               <Eye size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
@@ -802,7 +858,22 @@ export const SanshiIntegrationView: React.FC<{
 
         {showTimingScan && (
           <div style={{ marginBottom: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
-            <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>향후 7일 삼식(三式) 응기·택일 비교</div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
+              <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>향후 {timingDays}일 삼식(三式) 응기·택일 비교</span>
+              <div style={{ display: 'flex', gap: '4px' }}>
+                {([7, 14, 30] as const).map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    className={timingDays === d ? 'btn-primary' : 'btn-secondary'}
+                    style={{ padding: '3px 10px', fontSize: '0.76rem' }}
+                    onClick={() => setTimingDays(d)}
+                  >
+                    {d}일
+                  </button>
+                ))}
+              </div>
+            </div>
             <SanshiTimingScannerTable days={timingRows} />
           </div>
         )}
