@@ -413,6 +413,10 @@ body {
     padding: 12px;
     border-radius: 10px;
   }
+  .form-input,
+  .form-select {
+    font-size: 16px;
+  }
   .chart-panel {
     order: -1;
   }

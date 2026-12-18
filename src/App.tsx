@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { BookmarkPlus, ChevronDown, ChevronUp, Info, RotateCcw, Sparkles, Trash2 } from 'lucide-react';
 import { BottomAnalysisTabs, RightComparisonPanel } from './components/AnalysisPanels';
 import { GlossaryDrawer, TermLink } from './components/GlossaryShared';
+import { NumericField } from './components/NumericField';
 import { TaiyiChartSvg, type LocationInspection } from './components/TaiyiChartSvg';
 import { calculateTaiyiChart } from './engine';
 import { deleteConsultation, importConsultationsJson, loadConsultations, saveConsultation, type SavedConsultation } from './storage/consultationHistory';
@@ -109,11 +110,6 @@ export function App() {
   };
   const [savedConsultations, setSavedConsultations] = useState<SavedConsultation[]>(() => loadConsultations());
   const [saveTitle, setSaveTitle] = useState('');
-  const [yearDraft, setYearDraft] = useState<string>(String(INITIAL_INPUT.year));
-
-  useEffect(() => {
-    setYearDraft(String(input.year));
-  }, [input.year]);
 
   const chart = useMemo(() => calculateTaiyiChart(input), [input]);
 
@@ -298,48 +294,32 @@ export function App() {
                   <div className="form-row-3">
                     <div className="form-group">
                       <label className="form-label">{input.mode === 'destiny' ? '출생 연도 (예: 1972, 2005)' : '연도'}</label>
-                      <input
-                        type="number"
+                      <NumericField
+                        value={input.year}
                         min={1}
                         max={2999}
-                        className="form-input"
-                        value={yearDraft}
-                        onChange={(e) => {
-                          const raw = e.target.value;
-                          setYearDraft(raw);
-                          const parsed = parseInt(raw, 10);
-                          if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= 2999) {
-                            setInput((p) => ({ ...p, year: parsed }));
-                          }
-                        }}
-                        onBlur={() => {
-                          const parsed = parseInt(yearDraft, 10);
-                          if (Number.isNaN(parsed) || parsed < 1 || parsed > 2999) {
-                            setYearDraft(String(input.year));
-                          }
-                        }}
+                        ariaLabel="연도"
+                        onCommit={(year) => setInput((p) => ({ ...p, year }))}
                       />
                     </div>
                     <div className="form-group">
                       <label className="form-label">월</label>
-                      <input
-                        type="number"
+                      <NumericField
+                        value={input.month}
                         min={1}
                         max={12}
-                        className="form-input"
-                        value={input.month}
-                        onChange={(e) => setInput((p) => ({ ...p, month: Math.min(12, Math.max(1, Number(e.target.value) || 1)) }))}
+                        ariaLabel="월"
+                        onCommit={(month) => setInput((p) => ({ ...p, month }))}
                       />
                     </div>
                     <div className="form-group">
                       <label className="form-label">일</label>
-                      <input
-                        type="number"
+                      <NumericField
+                        value={input.day}
                         min={1}
                         max={31}
-                        className="form-input"
-                        value={input.day}
-                        onChange={(e) => setInput((p) => ({ ...p, day: Math.min(31, Math.max(1, Number(e.target.value) || 1)) }))}
+                        ariaLabel="일"
+                        onCommit={(day) => setInput((p) => ({ ...p, day }))}
                       />
                     </div>
                   </div>
@@ -347,24 +327,22 @@ export function App() {
                   <div className="form-row">
                     <div className="form-group">
                       <label className="form-label">시 (0~23)</label>
-                      <input
-                        type="number"
+                      <NumericField
+                        value={input.hour}
                         min={0}
                         max={23}
-                        className="form-input"
-                        value={input.hour}
-                        onChange={(e) => setInput((p) => ({ ...p, hour: Math.min(23, Math.max(0, Number(e.target.value) || 0)) }))}
+                        ariaLabel="시"
+                        onCommit={(hour) => setInput((p) => ({ ...p, hour }))}
                       />
                     </div>
                     <div className="form-group">
                       <label className="form-label">분 (0~59)</label>
-                      <input
-                        type="number"
+                      <NumericField
+                        value={input.minute}
                         min={0}
                         max={59}
-                        className="form-input"
-                        value={input.minute}
-                        onChange={(e) => setInput((p) => ({ ...p, minute: Math.min(59, Math.max(0, Number(e.target.value) || 0)) }))}
+                        ariaLabel="분"
+                        onCommit={(minute) => setInput((p) => ({ ...p, minute }))}
                       />
                     </div>
                   </div>
@@ -799,7 +777,7 @@ export function App() {
                 onToggleSwap={() => setInput((p) => ({ ...p, swapHostGuest: !p.swapHostGuest }))}
                 onUpdateLabels={(hostLabel, guestLabel) => setInput((p) => ({ ...p, hostLabel, guestLabel }))}
                 onSelectTrace={setSelectedTrace}
-                onOpenTerm={setDrawerTermId}
+                onOpenTerm={openGlossaryTerm}
               />
             </div>
 

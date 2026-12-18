@@ -2,6 +2,7 @@ import React from 'react';
 import { ExternalLink, HelpCircle, X } from 'lucide-react';
 import glossaryData from '../../data/glossary.json';
 import {
+  DESTINY_GLOSSARY_ENTRIES,
   QIMEN_100_PATTERN_ENTRIES,
   QIMEN_CORE_ENTRIES,
   YUKIM_CORE_ENTRIES,
@@ -28,6 +29,7 @@ const TAIYI_ENTRIES: GlossaryEntry[] = (glossaryData as GlossaryEntry[]).map((e)
 
 export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
   ...TAIYI_ENTRIES,
+  ...DESTINY_GLOSSARY_ENTRIES,
   ...QIMEN_CORE_ENTRIES,
   ...QIMEN_100_PATTERN_ENTRIES,
   ...YUKIM_CORE_ENTRIES,

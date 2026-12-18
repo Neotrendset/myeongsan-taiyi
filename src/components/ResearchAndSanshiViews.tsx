@@ -24,6 +24,7 @@ import {
   SanshiTimingScannerTable,
   YukimLessonAndTransmissions,
 } from './sanshi/SanshiDetailCharts';
+import { NumericField } from './NumericField';
 import { TermLink } from './GlossaryShared';
 import { SanshiAiPromptModal } from './sanshi/SanshiAiPromptModal';
 import { SanshiReportModal } from './sanshi/SanshiReportModal';
@@ -485,8 +486,8 @@ export const SanshiIntegrationView: React.FC<{
               border: '1px solid #fecaca',
             }}
           >
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(220px, 2fr) auto auto auto auto', gap: '8px', alignItems: 'end' }}>
-              <div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'end' }}>
+              <div style={{ flex: '1 1 220px', minWidth: '200px' }}>
                 <label className="form-label">상담 질문 (입력 시 분야 자동 추천)</label>
                 <input
                   type="text"
@@ -510,26 +511,24 @@ export const SanshiIntegrationView: React.FC<{
               </div>
               <div>
                 <label className="form-label">시(0~23)</label>
-                <input
-                  type="number"
+                <NumericField
+                  value={input.hour}
                   min={0}
                   max={23}
-                  className="form-input"
                   style={{ width: '68px' }}
-                  value={input.hour}
-                  onChange={(e) => onChangeInput({ hour: Math.max(0, Math.min(23, Number(e.target.value))) })}
+                  ariaLabel="점사 시"
+                  onCommit={(hour) => onChangeInput({ hour })}
                 />
               </div>
               <div>
                 <label className="form-label">분(0~59)</label>
-                <input
-                  type="number"
+                <NumericField
+                  value={input.minute}
                   min={0}
                   max={59}
-                  className="form-input"
                   style={{ width: '68px' }}
-                  value={input.minute}
-                  onChange={(e) => onChangeInput({ minute: Math.max(0, Math.min(59, Number(e.target.value))) })}
+                  ariaLabel="점사 분"
+                  onCommit={(minute) => onChangeInput({ minute })}
                 />
               </div>
               <button
@@ -672,7 +671,7 @@ export const SanshiIntegrationView: React.FC<{
                   </label>
                 )}
                 <input type="date" className="form-input" style={{ width: 'auto' }} value={birthDate} onChange={(e) => setBirthDate(e.target.value)} />
-                <input type="number" min={0} max={23} className="form-input" style={{ width: '70px' }} value={birthHour} onChange={(e) => setBirthHour(Number(e.target.value))} />시
+                <NumericField value={birthHour} min={0} max={23} style={{ width: '70px' }} ariaLabel="출생 시" onCommit={setBirthHour} />시
               </span>
             )}
 
@@ -683,7 +682,7 @@ export const SanshiIntegrationView: React.FC<{
             {useSeparateTarget && (
               <span style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
                 <input type="date" className="form-input" style={{ width: 'auto' }} value={targetDate} onChange={(e) => setTargetDate(e.target.value)} />
-                <input type="number" min={0} max={23} className="form-input" style={{ width: '70px' }} value={targetHour} onChange={(e) => setTargetHour(Number(e.target.value))} />시
+                <NumericField value={targetHour} min={0} max={23} style={{ width: '70px' }} ariaLabel="분석대상 시" onCommit={setTargetHour} />시
               </span>
             )}
           </div>
