@@ -150,7 +150,13 @@ export const QimenNinePalaceGrid: React.FC<{
               <div style={{ marginTop: '5px', paddingTop: '5px', borderTop: '1px dashed rgba(148,163,184,0.45)', fontSize: '0.73rem', color: '#334155' }}>
                 {dir.stemPairName && (
                   <div>
-                    <strong>백격:</strong> {dir.stemPairName}{dir.stemPairGrade ? ` (${dir.stemPairGrade})` : ''}
+                    <strong>백격:</strong>{' '}
+                    {onOpenTerm ? (
+                      <TermLink termId={pairId} label={dir.stemPairName} onOpenTerm={onOpenTerm} />
+                    ) : (
+                      dir.stemPairName
+                    )}
+                    {dir.stemPairGrade ? ` (${dir.stemPairGrade})` : ''}
                     {dir.hexagramName ? ` · ${dir.hexagramName}` : ''}
                   </div>
                 )}

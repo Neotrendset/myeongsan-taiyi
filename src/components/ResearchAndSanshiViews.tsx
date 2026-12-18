@@ -782,6 +782,16 @@ export const SanshiIntegrationView: React.FC<{
             <div style={{ fontSize: '0.84rem', lineHeight: 1.6 }}>
               <div><strong><TermLink termId="qimen_samgi_yukeui" label="국수" onOpenTerm={openTerm} />:</strong> {qimen.board.dun} {qimen.board.guksu}국 (<TermLink termId="qimen_iphyang_jwasan" label={qimen.optionsUsed.boardType === 'iphyang' ? '입향' : '좌산'} onOpenTerm={openTerm} /> · 순수 {qimen.board.leaderGanzhi})</div>
               <div><strong><TermLink termId="qimen_jikbu_jiksa" label="최길방위" onOpenTerm={openTerm} />:</strong> {qimen.bestDirection.directionKo}({qimen.bestDirection.trigram}{qimen.bestDirection.palace}궁 · {qimen.bestDirection.grade} {qimen.bestDirection.score}점)</div>
+              {qimen.bestDirection.stemPairName && (
+                <div>
+                  <strong>최길 백격:</strong>{' '}
+                  <TermLink
+                    termId={`qimen_100_${qimen.board.palaces[qimen.bestDirection.palace].heaven.replace('(甲)', '').trim().slice(0, 1)}_${qimen.board.palaces[qimen.bestDirection.palace].earth.replace('(甲)', '').trim().slice(0, 1)}`}
+                    label={`${qimen.bestDirection.stemPairName}${qimen.bestDirection.stemPairGrade ? ` (${qimen.bestDirection.stemPairGrade})` : ''}`}
+                    onOpenTerm={openTerm}
+                  />
+                </div>
+              )}
               <div><strong>최흉방위:</strong> {qimen.worstDirection.directionKo}({qimen.worstDirection.trigram}{qimen.worstDirection.palace}궁 · {qimen.worstDirection.grade} {qimen.worstDirection.score}점)</div>
               <div><strong><TermLink termId="qimen_obulwusi_jeolro" label="시진" onOpenTerm={openTerm} />:</strong> {qimen.hourTiming.badges.map((b) => b.label).join(', ') || '특이사항 없음'}</div>
             </div>
