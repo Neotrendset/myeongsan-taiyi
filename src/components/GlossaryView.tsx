@@ -1,18 +1,37 @@
-import React, { useMemo, useState } from 'react';
-import { BookOpenText, Search } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, BookOpenText, Search } from 'lucide-react';
 import { getGlossaryEntry, GLOSSARY_ENTRIES, type GlossaryArt } from './GlossaryShared';
 
 interface GlossaryViewProps {
   highlightedTermId?: string | null;
+  returnLabel?: string | null;
+  onReturnBack?: () => void;
 }
 
 const ART_FILTERS: Array<'전체' | GlossaryArt> = ['전체', '태을수', '기문명리', '기문 백격', '육임신과'];
 
-export const GlossaryView: React.FC<GlossaryViewProps> = ({ highlightedTermId }) => {
+export const GlossaryView: React.FC<GlossaryViewProps> = ({
+  highlightedTermId,
+  returnLabel,
+  onReturnBack,
+}) => {
   const [query, setQuery] = useState('');
   const [artFilter, setArtFilter] = useState<'전체' | GlossaryArt>('전체');
   const [category, setCategory] = useState('전체');
   const [selectedId, setSelectedId] = useState<string | null>(highlightedTermId ?? null);
+  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    if (highlightedTermId) {
+      setSelectedId(highlightedTermId);
+      setArtFilter('전체');
+      setCategory('전체');
+      setQuery('');
+      setTimeout(() => {
+        cardRefs.current[highlightedTermId]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+  }, [highlightedTermId]);
 
   const categories = useMemo(() => {
     const base = artFilter === '전체' ? GLOSSARY_ENTRIES : GLOSSARY_ENTRIES.filter((e) => e.art === artFilter);
@@ -37,11 +56,17 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ highlightedTermId })
 
   return (
     <div className="card">
-      <div className="card-title">
+      <div className="card-title" style={{ flexWrap: 'wrap', gap: '8px' }}>
         <span>
           <BookOpenText size={18} style={{ verticalAlign: '-3px', marginRight: '6px' }} />
           삼식(三式) 통합 용어사전 · 태을 · 기문(백격 포함) · 육임 ({filtered.length} / {GLOSSARY_ENTRIES.length}항목)
         </span>
+        {onReturnBack && (
+          <button type="button" className="btn-primary" style={{ padding: '6px 12px', fontSize: '0.82rem' }} onClick={onReturnBack}>
+            <ArrowLeft size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+            {returnLabel ? `${returnLabel}으로 돌아가기` : '이전 화면으로 돌아가기'}
+          </button>
+        )}
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
@@ -95,6 +120,9 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ highlightedTermId })
           return (
             <div
               key={entry.id}
+              ref={(el) => {
+                cardRefs.current[entry.id] = el;
+              }}
               onClick={() => setSelectedId(entry.id)}
               style={{
                 padding: '14px',

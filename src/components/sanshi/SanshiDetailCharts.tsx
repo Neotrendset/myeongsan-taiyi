@@ -1,4 +1,5 @@
 import React from 'react';
+import { TermLink } from '../GlossaryShared';
 import {
   formatChar,
   formatGanzhi,
@@ -61,9 +62,18 @@ export const DomainComparisonMatrix: React.FC<{ rows: DomainComparisonRow[] }> =
   </div>
 );
 
-export const QimenNinePalaceGrid: React.FC<{ qimen: QimenAdapterOutput; hanjaMode?: HanjaDisplay }> = ({
+function cleanStem(token: string): string {
+  return token.replace('(甲)', '').trim().slice(0, 1);
+}
+
+export const QimenNinePalaceGrid: React.FC<{
+  qimen: QimenAdapterOutput;
+  hanjaMode?: HanjaDisplay;
+  onOpenTerm?: (termId: string) => void;
+}> = ({
   qimen,
   hanjaMode = 'both',
+  onOpenTerm,
 }) => (
   <div>
     <div style={{ fontSize: '0.82rem', color: '#475569', marginBottom: '8px' }}>
@@ -75,6 +85,7 @@ export const QimenNinePalaceGrid: React.FC<{ qimen: QimenAdapterOutput; hanjaMod
         const dir = qimen.directions[pId];
         const isBest = pId === qimen.bestDirection.palace;
         const isWorst = pId === qimen.worstDirection.palace;
+        const pairId = `qimen_100_${cleanStem(p.heaven)}_${cleanStem(p.earth)}`;
         return (
           <div
             key={pId}
@@ -91,9 +102,24 @@ export const QimenNinePalaceGrid: React.FC<{ qimen: QimenAdapterOutput; hanjaMod
               <span>{formatChar(p.trigram, hanjaMode)}{pId}궁 ({p.directionKo})</span>
               {dir && <span style={{ color: dir.colorHex }}>{dir.grade} {dir.score}</span>}
             </div>
-            <div>팔신: <strong>{formatQimenToken(p.spirit, hanjaMode)}</strong> · 구성: {formatQimenToken(p.star, hanjaMode)}</div>
-            <div>팔문: <strong>{formatQimenToken(p.gate, hanjaMode)}</strong></div>
-            <div>천반 {formatQimenToken(p.heaven, hanjaMode)} / 지반 {formatQimenToken(p.earth, hanjaMode)}</div>
+            <div>
+              {onOpenTerm ? <TermLink termId="qimen_eight_spirits" label="팔신" onOpenTerm={onOpenTerm} /> : '팔신'}: <strong>{formatQimenToken(p.spirit, hanjaMode)}</strong> ·{' '}
+              {onOpenTerm ? <TermLink termId="qimen_nine_stars" label="구성" onOpenTerm={onOpenTerm} /> : '구성'}: {formatQimenToken(p.star, hanjaMode)}
+            </div>
+            <div>
+              {onOpenTerm ? <TermLink termId="qimen_eight_gates" label="팔문" onOpenTerm={onOpenTerm} /> : '팔문'}: <strong>{formatQimenToken(p.gate, hanjaMode)}</strong>
+            </div>
+            <div>
+              {onOpenTerm ? (
+                <TermLink
+                  termId={pairId}
+                  label={`천반 ${formatQimenToken(p.heaven, hanjaMode)} / 지반 ${formatQimenToken(p.earth, hanjaMode)}`}
+                  onOpenTerm={onOpenTerm}
+                />
+              ) : (
+                <>천반 {formatQimenToken(p.heaven, hanjaMode)} / 지반 {formatQimenToken(p.earth, hanjaMode)}</>
+              )}
+            </div>
           </div>
         );
       })}
@@ -117,7 +143,8 @@ const LESSON_HEADERS: Array<{ kr: string; hanja: string }> = [
 export const YukimLessonAndTransmissions: React.FC<{
   yukim: YukimAdapterOutput;
   hanjaMode?: HanjaDisplay;
-}> = ({ yukim, hanjaMode = 'both' }) => {
+  onOpenTerm?: (termId: string) => void;
+}> = ({ yukim, hanjaMode = 'both', onOpenTerm }) => {
   const plot = yukim.plotResult;
   if (!plot) return null;
 
@@ -184,7 +211,13 @@ export const YukimLessonAndTransmissions: React.FC<{
               >
                 <div style={{ color: '#6d28d9', fontWeight: 700, fontSize: '0.95rem' }}>{dunganLabel}</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <span style={{ color: '#1d4ed8', fontWeight: 700, minWidth: '28px', textAlign: 'right' }}>{upperGen}</span>
+                  <span style={{ color: '#1d4ed8', fontWeight: 700, minWidth: '28px', textAlign: 'right' }}>
+                    {onOpenTerm ? (
+                      <TermLink termId={`yukim_gen_${t.general.order}`} label={upperGen} onOpenTerm={onOpenTerm} />
+                    ) : (
+                      upperGen
+                    )}
+                  </span>
                   <span style={{ color: '#0f172a', fontWeight: 800, fontSize: '1.08rem', minWidth: '28px', textAlign: 'center' }}>
                     {formatChar(t.branch, hanjaMode)}
                   </span>

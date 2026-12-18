@@ -17,6 +17,7 @@ import {
   SanshiTimingScannerTable,
   YukimLessonAndTransmissions,
 } from './sanshi/SanshiDetailCharts';
+import { TermLink } from './GlossaryShared';
 import { SanshiAiPromptModal } from './sanshi/SanshiAiPromptModal';
 import { SanshiReportModal } from './sanshi/SanshiReportModal';
 
@@ -286,7 +287,11 @@ function toDateInputValue(dt: SanshiDateTime): string {
   return `${dt.year}-${String(dt.month).padStart(2, '0')}-${String(dt.day).padStart(2, '0')}`;
 }
 
-export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }) => {
+export const SanshiIntegrationView: React.FC<{
+  input: TaiyiInput;
+  onOpenTerm?: (termId: string) => void;
+}> = ({ input, onOpenTerm }) => {
+  const openTerm = onOpenTerm ?? (() => {});
   const [category, setCategory] = useState<ConsultationCategory>('business_start');
   const [qimenCalendarMode, setQimenCalendarMode] = useState<QimenCalendarMode>('civil');
   const [qimenBoardType, setQimenBoardType] = useState<BoardType>('iphyang');
@@ -536,9 +541,9 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
             </div>
             <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--font-serif)' }}>태을수 (太乙數)</h4>
             <div style={{ fontSize: '0.84rem', lineHeight: 1.6 }}>
-              <div><strong>국수:</strong> {taiyiChart.dun === 'yang' ? '양둔' : '음둔'} {taiyiChart.bureau}국 · 태을 {taiyiChart.taiyiPalace}궁</div>
-              <div><strong>주객:</strong> 주산 {taiyiChart.counts.hostCount}({taiyiChart.counts.hostHarmony}) vs 객산 {taiyiChart.counts.guestCount}({taiyiChart.counts.guestHarmony})</div>
-              <div><strong>직문:</strong> {taiyiChart.gates.directGateName}({taiyiChart.gates.directGateNature})</div>
+              <div><strong><TermLink termId="bureau_72" label="국수" onOpenTerm={openTerm} />:</strong> {taiyiChart.dun === 'yang' ? '양둔' : '음둔'} {taiyiChart.bureau}국 · <TermLink termId="taiyi" label={`태을 ${taiyiChart.taiyiPalace}궁`} onOpenTerm={openTerm} /></div>
+              <div><strong><TermLink termId="host_guest" label="주객" onOpenTerm={openTerm} />:</strong> <TermLink termId="host_count" label={`주산 ${taiyiChart.counts.hostCount}`} onOpenTerm={openTerm} />({taiyiChart.counts.hostHarmony}) vs <TermLink termId="guest_count" label={`객산 ${taiyiChart.counts.guestCount}`} onOpenTerm={openTerm} />({taiyiChart.counts.guestHarmony})</div>
+              <div><strong><TermLink termId="eight_gates" label="직문" onOpenTerm={openTerm} />:</strong> {taiyiChart.gates.directGateName}({taiyiChart.gates.directGateNature})</div>
             </div>
           </div>
 
@@ -550,10 +555,10 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
             </div>
             <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--font-serif)' }}>기문명리 (奇門遁甲)</h4>
             <div style={{ fontSize: '0.84rem', lineHeight: 1.6 }}>
-              <div><strong>국수:</strong> {qimen.board.dun} {qimen.board.guksu}국 ({qimen.optionsUsed.boardType === 'iphyang' ? '입향' : '좌산'} · 순수 {qimen.board.leaderGanzhi})</div>
-              <div><strong>최길방위:</strong> {qimen.bestDirection.directionKo}({qimen.bestDirection.trigram}{qimen.bestDirection.palace}궁 · {qimen.bestDirection.grade} {qimen.bestDirection.score}점)</div>
+              <div><strong><TermLink termId="qimen_samgi_yukeui" label="국수" onOpenTerm={openTerm} />:</strong> {qimen.board.dun} {qimen.board.guksu}국 (<TermLink termId="qimen_iphyang_jwasan" label={qimen.optionsUsed.boardType === 'iphyang' ? '입향' : '좌산'} onOpenTerm={openTerm} /> · 순수 {qimen.board.leaderGanzhi})</div>
+              <div><strong><TermLink termId="qimen_jikbu_jiksa" label="최길방위" onOpenTerm={openTerm} />:</strong> {qimen.bestDirection.directionKo}({qimen.bestDirection.trigram}{qimen.bestDirection.palace}궁 · {qimen.bestDirection.grade} {qimen.bestDirection.score}점)</div>
               <div><strong>최흉방위:</strong> {qimen.worstDirection.directionKo}({qimen.worstDirection.trigram}{qimen.worstDirection.palace}궁 · {qimen.worstDirection.grade} {qimen.worstDirection.score}점)</div>
-              <div><strong>시진:</strong> {qimen.hourTiming.badges.map((b) => b.label).join(', ') || '특이사항 없음'}</div>
+              <div><strong><TermLink termId="qimen_obulwusi_jeolro" label="시진" onOpenTerm={openTerm} />:</strong> {qimen.hourTiming.badges.map((b) => b.label).join(', ') || '특이사항 없음'}</div>
             </div>
           </div>
 
@@ -565,13 +570,13 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
             </div>
             <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--font-serif)' }}>육임신과 (六壬神課)</h4>
             <div style={{ fontSize: '0.84rem', lineHeight: 1.6 }}>
-              <div><strong>일진·월장:</strong> {formatGanzhi(yukim.dayGanzhi, hanjaMode)} · 월장 {formatChar(yukim.monthGeneral, hanjaMode)} ({yukim.plotResult?.meta.isDaytime ? '주간' : '야간'})</div>
-              <div><strong>과체:</strong> {yukim.lessonName}{yukim.subType ? ` (${yukim.subType})` : ''}</div>
+              <div><strong>일진·<TermLink termId="yukim_woljang_gasi" label="월장" onOpenTerm={openTerm} />:</strong> {formatGanzhi(yukim.dayGanzhi, hanjaMode)} · 월장 {formatChar(yukim.monthGeneral, hanjaMode)} ({yukim.plotResult?.meta.isDaytime ? '주간' : '야간'})</div>
+              <div><strong>과체:</strong> {yukim.plotResult ? <TermLink termId={`yukim_class_${yukim.lessonName === '중심과' ? 1 : yukim.lessonName === '원수과' ? 2 : yukim.lessonName === '지일과' ? 3 : yukim.lessonName === '섭해과' ? 4 : yukim.lessonName === '요극과' ? 5 : yukim.lessonName === '묘성과' ? 6 : yukim.lessonName === '별책과' ? 7 : yukim.lessonName === '팔전과' ? 8 : yukim.lessonName === '복음과' ? 9 : 10}`} label={yukim.lessonName ?? ''} onOpenTerm={openTerm} /> : yukim.lessonName}{yukim.subType ? ` (${yukim.subType})` : ''}</div>
               <div>
-                <strong>삼전:</strong>{' '}
+                <strong><TermLink termId="yukim_sagua_samjeon" label="삼전" onOpenTerm={openTerm} />:</strong>{' '}
                 {yukim.plotResult?.transmissions.map((t) => `${formatChar(t.branch, hanjaMode)}(${formatGeneralShort(t.general.name, hanjaMode)}${t.dungan ? `/${formatChar(t.dungan, hanjaMode)}` : '/공망'})`).join(' → ')}
               </div>
-              <div><strong>귀계문:</strong> {yukim.plotResult?.interpretation.l1VsMaljeon.primary} · 공망 {yukim.plotResult?.meta.gongmangBranches.map((b) => formatChar(b, hanjaMode)).join('·')}</div>
+              <div><strong><TermLink termId="yukim_jeongdan_palmun" label="귀계문" onOpenTerm={openTerm} />:</strong> {yukim.plotResult?.interpretation.l1VsMaljeon.primary} · <TermLink termId="yukim_sinsal" label="공망" onOpenTerm={openTerm} /> {yukim.plotResult?.meta.gongmangBranches.map((b) => formatChar(b, hanjaMode)).join('·')}</div>
             </div>
           </div>
         </div>
@@ -651,12 +656,12 @@ export const SanshiIntegrationView: React.FC<{ input: TaiyiInput }> = ({ input }
               <SanshiDirectionTable rows={directionRows} />
             </div>
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>기문명리 9궁 명반</div>
-              <QimenNinePalaceGrid qimen={qimen} hanjaMode={hanjaMode} />
+              <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>기문명리 9궁 명반 (항목 클릭 시 용어사전·백격 이동)</div>
+              <QimenNinePalaceGrid qimen={qimen} hanjaMode={hanjaMode} onOpenTerm={openTerm} />
             </div>
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>육임신과 삼전(三傳)·사과(四課) 명반</div>
-              <YukimLessonAndTransmissions yukim={yukim} hanjaMode={hanjaMode} />
+              <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>육임신과 삼전(三傳)·사과(四課) 명반 (천장 클릭 시 용어사전 이동)</div>
+              <YukimLessonAndTransmissions yukim={yukim} hanjaMode={hanjaMode} onOpenTerm={openTerm} />
             </div>
           </div>
         )}

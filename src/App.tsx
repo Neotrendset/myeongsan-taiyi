@@ -83,6 +83,30 @@ export function App() {
   const [mobileSettingsOpen, setMobileSettingsOpen] = useState<boolean>(false);
   const [drawerTermId, setDrawerTermId] = useState<string | null>(null);
   const [highlightedGlossaryId, setHighlightedGlossaryId] = useState<string | null>(null);
+  const [glossaryReturnView, setGlossaryReturnView] = useState<ActiveView | null>(null);
+
+  const VIEW_LABELS: Record<ActiveView, string> = {
+    year: '세계(歲計)',
+    month: '월계(月計)',
+    day: '일계(日計)',
+    hour: '시계(時計)',
+    destiny: '인도명법',
+    period: '기간 검색',
+    schools: '유파 비교',
+    bureau144: '144국 탐색',
+    history: '역사 검증',
+    sanshi: '삼식 통합',
+    glossary: '용어사전',
+  };
+
+  const openGlossaryTerm = (termId: string) => {
+    if (activeView !== 'glossary') {
+      setGlossaryReturnView(activeView);
+    }
+    setHighlightedGlossaryId(termId);
+    setDrawerTermId(null);
+    setActiveView('glossary');
+  };
   const [savedConsultations, setSavedConsultations] = useState<SavedConsultation[]>(() => loadConsultations());
   const [saveTitle, setSaveTitle] = useState('');
 
@@ -190,9 +214,21 @@ export function App() {
           ) : activeView === 'history' ? (
             <HistoricalCasesView input={input} />
           ) : activeView === 'sanshi' ? (
-            <SanshiIntegrationView input={input} />
+            <SanshiIntegrationView input={input} onOpenTerm={openGlossaryTerm} />
           ) : activeView === 'glossary' ? (
-            <GlossaryView highlightedTermId={highlightedGlossaryId} />
+            <GlossaryView
+              highlightedTermId={highlightedGlossaryId}
+              returnLabel={glossaryReturnView ? VIEW_LABELS[glossaryReturnView] : null}
+              onReturnBack={
+                glossaryReturnView
+                  ? () => {
+                      const target = glossaryReturnView;
+                      setGlossaryReturnView(null);
+                      setActiveView(target);
+                    }
+                  : undefined
+              }
+            />
           ) : (
             <></>
           )}
@@ -798,11 +834,7 @@ export function App() {
         termId={drawerTermId}
         onClose={() => setDrawerTermId(null)}
         onSelectTerm={(id) => setDrawerTermId(id)}
-        onGoToGlossaryTab={(id) => {
-          setHighlightedGlossaryId(id);
-          setDrawerTermId(null);
-          setActiveView('glossary');
-        }}
+        onGoToGlossaryTab={openGlossaryTerm}
       />
     </div>
   );
