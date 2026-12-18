@@ -214,7 +214,11 @@ export function App() {
           ) : activeView === 'history' ? (
             <HistoricalCasesView input={input} />
           ) : activeView === 'sanshi' ? (
-            <SanshiIntegrationView input={input} onOpenTerm={openGlossaryTerm} />
+            <SanshiIntegrationView
+              input={input}
+              onOpenTerm={openGlossaryTerm}
+              onChangeInput={(patch) => setInput((prev) => ({ ...prev, ...patch }))}
+            />
           ) : activeView === 'glossary' ? (
             <GlossaryView
               highlightedTermId={highlightedGlossaryId}

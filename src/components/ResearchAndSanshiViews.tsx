@@ -291,7 +291,8 @@ function toDateInputValue(dt: SanshiDateTime): string {
 export const SanshiIntegrationView: React.FC<{
   input: TaiyiInput;
   onOpenTerm?: (termId: string) => void;
-}> = ({ input, onOpenTerm }) => {
+  onChangeInput?: (patch: Partial<TaiyiInput>) => void;
+}> = ({ input, onOpenTerm, onChangeInput }) => {
   const openTerm = onOpenTerm ?? (() => {});
   const [category, setCategory] = useState<ConsultationCategory>('business_start');
   const [qimenCalendarMode, setQimenCalendarMode] = useState<QimenCalendarMode>('civil');
@@ -424,6 +425,106 @@ export const SanshiIntegrationView: React.FC<{
             {formatGanzhi(taiyiChart.calendar.yearPillar.hanja, hanjaMode)}年 {formatGanzhi(taiyiChart.calendar.monthPillar.hanja, hanjaMode)}月 {formatGanzhi(taiyiChart.calendar.dayPillar.hanja, hanjaMode)}日 {formatGanzhi(taiyiChart.calendar.hourPillar.hanja, hanjaMode)}時
           </span>
         </div>
+
+        {/* 공통 상담 정보 입력 바 (삼식 탭 내 직접 입력) */}
+        {onChangeInput && (
+          <div
+            className="no-print"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '8px',
+              marginBottom: '12px',
+              padding: '12px',
+              background: '#fffaf9',
+              borderRadius: '8px',
+              border: '1px solid #fecaca',
+            }}
+          >
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(220px, 2fr) auto auto auto auto', gap: '8px', alignItems: 'end' }}>
+              <div>
+                <label className="form-label">상담 질문 (입력 시 분야 자동 추천)</label>
+                <input
+                  type="text"
+                  className="form-input"
+                  value={input.question}
+                  onChange={(e) => onChangeInput({ question: e.target.value })}
+                  placeholder="예: 내년에 사업을 확장하면서 동업 계약을 맺어도 될까요?"
+                />
+              </div>
+              <div>
+                <label className="form-label">점사일자</label>
+                <input
+                  type="date"
+                  className="form-input"
+                  value={toDateInputValue({ year: input.year, month: input.month, day: input.day, hour: input.hour, minute: input.minute })}
+                  onChange={(e) => {
+                    const [y, m, d] = e.target.value.split('-').map(Number);
+                    if (y && m && d) onChangeInput({ year: y, month: m, day: d });
+                  }}
+                />
+              </div>
+              <div>
+                <label className="form-label">시(0~23)</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={23}
+                  className="form-input"
+                  style={{ width: '68px' }}
+                  value={input.hour}
+                  onChange={(e) => onChangeInput({ hour: Math.max(0, Math.min(23, Number(e.target.value))) })}
+                />
+              </div>
+              <div>
+                <label className="form-label">분(0~59)</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={59}
+                  className="form-input"
+                  style={{ width: '68px' }}
+                  value={input.minute}
+                  onChange={(e) => onChangeInput({ minute: Math.max(0, Math.min(59, Number(e.target.value))) })}
+                />
+              </div>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => {
+                  const now = new Date();
+                  onChangeInput({
+                    year: now.getFullYear(),
+                    month: now.getMonth() + 1,
+                    day: now.getDate(),
+                    hour: now.getHours(),
+                    minute: now.getMinutes(),
+                  });
+                }}
+              >
+                현재 시각
+              </button>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', fontSize: '0.76rem', color: '#64748b' }}>
+              <span>빠른 질문 예시:</span>
+              {[
+                '내년에 사업을 확장해도 될까요?',
+                '이번 달 동업 계약 서명이 유리한가요?',
+                '사무실 이사 및 방위 선택이 궁금합니다.',
+              ].map((sampleQ) => (
+                <button
+                  key={sampleQ}
+                  type="button"
+                  className="btn-secondary"
+                  style={{ padding: '2px 8px', fontSize: '0.75rem' }}
+                  onClick={() => onChangeInput({ question: sampleQ })}
+                >
+                  {sampleQ}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* 상담 분야, 기문 옵션 및 3시간축 입력 컨트롤 */}
         <div

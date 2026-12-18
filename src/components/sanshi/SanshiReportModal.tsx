@@ -17,6 +17,7 @@ export const SanshiReportModal: React.FC<SanshiReportModalProps> = ({
 
   return (
     <div
+      className="sanshi-print-overlay"
       style={{
         position: 'fixed',
         inset: 0,
@@ -30,6 +31,7 @@ export const SanshiReportModal: React.FC<SanshiReportModalProps> = ({
       }}
     >
       <div
+        className="sanshi-print-sheet"
         style={{
           background: '#ffffff',
           width: '100%',
@@ -59,7 +61,7 @@ export const SanshiReportModal: React.FC<SanshiReportModalProps> = ({
               삼식(三式) 종합 감명서
             </h2>
           </div>
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div className="no-print" style={{ display: 'flex', gap: '8px' }}>
             <button type="button" className="btn-primary" onClick={() => window.print()}>
               <Printer size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
               인쇄 / PDF 저장
