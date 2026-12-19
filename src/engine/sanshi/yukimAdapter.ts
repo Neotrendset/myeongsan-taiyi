@@ -52,6 +52,7 @@ export function runYukimAdapter(sanshiInput: SanshiInput): YukimAdapterOutput {
   // 출생일시가 지정된 경우 생년 지지(년명), 허세 행년, 삼전 본수 가변 대운 산출
   let nyeonmyeong: string | null = null;
   let birthLifeHighlight: string | null = null;
+  let birthMeta: import('./types').YukimAdapterOutput['birthMeta'] = undefined;
   if (sanshiInput.subjectBirth) {
     const sb = sanshiInput.subjectBirth;
     const solarBirth =
@@ -67,7 +68,16 @@ export function runYukimAdapter(sanshiInput: SanshiInput): YukimAdapterOutput {
       ? getSexagenaryByIndex(2 + (age - 1)) // 남 1세 丙寅(idx=2) 순행
       : getSexagenaryByIndex(8 - (age - 1)); // 여 1세 壬申(idx=8) 역행
     birthLifeHighlight = `본명 ${nyeonmyeong} · ${age}세 행년 ${haengnyeon}(${isMale ? '남순' : '여역'})`;
+    birthMeta = {
+      nyeonmyeong,
+      haengnyeonGanzhi: haengnyeon,
+      haengnyeonBranch: haengnyeon[1] ?? nyeonmyeong,
+      age,
+    };
   }
+
+  const effectiveJeomsi = sanshiInput.yukimOptions?.jeomsiOverride || cal.hourPillar.branch;
+  const effectiveDayNight = sanshiInput.yukimOptions?.dayNightMode ?? 'auto';
 
   const plotResult = plotYukim({
     yearGanzhi: cal.yearPillar.hanja,
@@ -75,8 +85,8 @@ export function runYukimAdapter(sanshiInput: SanshiInput): YukimAdapterOutput {
     dayGanzhi: cal.dayPillar.hanja,
     hourGanzhi: cal.hourPillar.hanja,
     woljang: woljangInfo.woljang,
-    jeomsi: cal.hourPillar.branch,
-    dayNightMode: 'auto',
+    jeomsi: effectiveJeomsi,
+    dayNightMode: effectiveDayNight,
     nyeonmyeong,
   });
 
@@ -153,6 +163,7 @@ export function runYukimAdapter(sanshiInput: SanshiInput): YukimAdapterOutput {
     lessonName: plotResult.classInfo.key,
     subType: plotResult.classInfo.subType,
     plotResult,
+    birthMeta,
     assessment,
   };
 }

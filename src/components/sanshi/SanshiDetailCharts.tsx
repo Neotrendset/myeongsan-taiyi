@@ -437,6 +437,152 @@ export const YukimLessonAndTransmissions: React.FC<{
           </div>
         ))}
       </div>
+
+      {/* 정단팔문 · 5대 신살 · 육임 방위 선길 */}
+      <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px dashed #86efac', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px', fontSize: '0.76rem' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #dcfce7', borderRadius: '6px', padding: '7px 9px' }}>
+          <div style={{ fontWeight: 700, color: '#15803d', marginBottom: '4px' }}>정단팔문 · 6대 생극 지표</div>
+          <div>• 직사/내면(1↔2과): {plot.interpretation.l1VsL2.primary}</div>
+          <div>• 상대/내면(3↔4과): {plot.interpretation.l3VsL4.primary}</div>
+          <div>• 외사(1↔3과): {plot.interpretation.l1VsL3.primary}</div>
+          <div>• 발단/이역(초↔중↔말): {plot.interpretation.choVsJung.primary} / {plot.interpretation.jungVsMal.primary}</div>
+        </div>
+        <div style={{ background: '#ffffff', border: '1px solid #dcfce7', borderRadius: '6px', padding: '7px 9px' }}>
+          <div style={{ fontWeight: 700, color: '#15803d', marginBottom: '4px' }}>5대 신살 · 육임 방위 선길 TOP 4</div>
+          <div>
+            • 공망: {plot.meta.gongmangBranches.join('·')} · 병부 {formatChar(plot.meta.byeongbuBranch, hanjaMode)} · 파쇄 {formatChar(plot.meta.paswaeBranch, hanjaMode)} · 월염 {formatChar(plot.meta.wolyeomBranch, hanjaMode)}
+          </div>
+          <div style={{ marginTop: '3px', color: '#334155' }}>
+            • 선길 방위:{' '}
+            {[...plot.directionalAnalysis]
+              .sort((a, b) => b.totalScore - a.totalScore)
+              .slice(0, 4)
+              .map((d) => `${d.direction}(${formatChar(d.earth, hanjaMode)}·${d.grade}${d.totalScore})`)
+              .join(' > ')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* 천지반 12궁 4×4 외곽 명반 */}
+    <div style={{ marginTop: '12px' }}>
+      <div style={{ fontWeight: 700, fontSize: '0.84rem', color: '#1e293b', marginBottom: '6px' }}>
+        육임 천지반 12궁 (4×4 명반) · {plot.meta.isDaytime ? '주간(낮 귀인)' : '야간(밤 귀인)'}
+        {yukim.birthMeta && (
+          <span style={{ marginLeft: '8px', fontWeight: 600, fontSize: '0.78rem', color: '#0369a1' }}>
+            · 본명 {formatChar(yukim.birthMeta.nyeonmyeong, hanjaMode)} · {yukim.birthMeta.age}세 행년 {yukim.birthMeta.haengnyeonGanzhi}
+          </span>
+        )}
+      </div>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+          gridTemplateRows: 'repeat(4, auto)',
+          gap: '4px',
+          background: '#e2e8f0',
+          padding: '4px',
+          borderRadius: '8px',
+          border: '1.5px solid #334155',
+        }}
+      >
+        {(
+          [
+            { branch: '巳', col: 1, row: 1 },
+            { branch: '午', col: 2, row: 1 },
+            { branch: '未', col: 3, row: 1 },
+            { branch: '申', col: 4, row: 1 },
+            { branch: '酉', col: 4, row: 2 },
+            { branch: '戌', col: 4, row: 3 },
+            { branch: '亥', col: 4, row: 4 },
+            { branch: '子', col: 3, row: 4 },
+            { branch: '丑', col: 2, row: 4 },
+            { branch: '寅', col: 1, row: 4 },
+            { branch: '卯', col: 1, row: 3 },
+            { branch: '辰', col: 1, row: 2 },
+          ] as const
+        ).map(({ branch, col, row }) => {
+          const p = plot.palaces[branch];
+          if (!p) return null;
+          const isJeomsi = branch === plot.meta.jeomsi;
+          const isBonmyeong = yukim.birthMeta?.nyeonmyeong === branch;
+          const isHaengnyeon = yukim.birthMeta?.haengnyeonBranch === branch;
+          const genLabel = formatGeneralShort(p.general.name, hanjaMode);
+          return (
+            <div
+              key={branch}
+              style={{
+                gridColumn: col,
+                gridRow: row,
+                background: isJeomsi ? '#fef9c3' : '#ffffff',
+                borderRadius: '6px',
+                padding: '5px 6px',
+                border: isJeomsi ? '1.5px solid #ca8a04' : '1px solid #cbd5e1',
+                fontSize: '0.73rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '2px',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '2px', flexWrap: 'wrap' }}>
+                <span style={{ color: '#6d28d9', fontWeight: 700 }}>
+                  {p.dungan ? formatChar(p.dungan, hanjaMode) : '◯'}
+                </span>
+                <span style={{ color: '#1d4ed8', fontWeight: 700 }}>
+                  {renderGenLink(genLabel, p.general.order)}
+                </span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
+                <span style={{ fontWeight: 800, fontSize: '0.88rem', color: '#0f172a' }}>
+                  천 {formatChar(p.heaven, hanjaMode)}
+                </span>
+                <span style={{ fontWeight: 600, fontSize: '0.76rem', color: '#475569' }}>
+                  지 {formatChar(p.earth, hanjaMode)}
+                </span>
+              </div>
+              <div style={{ display: 'flex', gap: '3px', flexWrap: 'wrap', alignItems: 'center' }}>
+                {isJeomsi && <span style={{ fontSize: '0.64rem', background: '#fef08a', color: '#854d0e', padding: '0 4px', borderRadius: '4px', fontWeight: 700 }}>點時</span>}
+                {isBonmyeong && <span style={{ fontSize: '0.64rem', background: '#dbeafe', color: '#1e40af', padding: '0 4px', borderRadius: '4px', fontWeight: 700 }}>本命</span>}
+                {isHaengnyeon && <span style={{ fontSize: '0.64rem', background: '#dcfce7', color: '#166534', padding: '0 4px', borderRadius: '4px', fontWeight: 700 }}>行年</span>}
+                {p.isGongmang && <span style={{ fontSize: '0.64rem', background: '#f1f5f9', color: '#64748b', padding: '0 4px', borderRadius: '4px' }}>공망</span>}
+              </div>
+            </div>
+          );
+        })}
+
+        {/* 중앙 2×2 요약 박스 */}
+        <div
+          style={{
+            gridColumn: '2 / 4',
+            gridRow: '2 / 4',
+            background: '#faf7f0',
+            borderRadius: '6px',
+            border: '1px solid #d6cbb5',
+            padding: '10px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            textAlign: 'center',
+            gap: '4px',
+            fontSize: '0.78rem',
+            color: '#1e293b',
+          }}
+        >
+          <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#9e2a2b' }}>
+            {plot.classInfo.key} {plot.classInfo.hanja ? `(${plot.classInfo.hanja})` : ''}
+          </div>
+          <div>
+            월장 <strong>{formatChar(plot.meta.woljang, hanjaMode)}</strong> · 점시 <strong>{formatChar(plot.meta.jeomsi, hanjaMode)}</strong>
+          </div>
+          <div style={{ fontSize: '0.74rem', color: '#475569' }}>
+            순수 {plot.meta.sunsu} · 순공망 {plot.meta.gongmangBranches.join('·')}
+          </div>
+          <div style={{ fontSize: '0.74rem', color: '#475569' }}>
+            병부 {formatChar(plot.meta.byeongbuBranch, hanjaMode)} · 파쇄 {formatChar(plot.meta.paswaeBranch, hanjaMode)} · 월염 {formatChar(plot.meta.wolyeomBranch, hanjaMode)}
+          </div>
+        </div>
+      </div>
     </div>
   </div>
   );

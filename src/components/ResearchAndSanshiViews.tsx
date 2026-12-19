@@ -365,6 +365,9 @@ export const SanshiIntegrationView: React.FC<{
   const [customW, setCustomW] = useState({ taiyi: 35, qimen: 35, yukim: 30 });
   const [showReportModal, setShowReportModal] = useState(false);
   const [showAiPromptModal, setShowAiPromptModal] = useState(false);
+  const [yukimDayNightMode, setYukimDayNightMode] = useState<'auto' | 'day' | 'night'>('auto');
+  const [yukimJeomsiOverride, setYukimJeomsiOverride] = useState<string | null>(null);
+  const [clientViewMode, setClientViewMode] = useState(false);
   const [savedList, setSavedList] = useState(() => loadConsultations().filter((c) => Boolean(c.sanshi)));
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
 
@@ -424,9 +427,13 @@ export const SanshiIntegrationView: React.FC<{
         calendarMode: qimenCalendarMode,
         boardType: qimenBoardType,
       },
+      yukimOptions: {
+        dayNightMode: yukimDayNightMode,
+        jeomsiOverride: yukimJeomsiOverride,
+      },
       customWeights: useCustomWeights ? customW : undefined,
     };
-  }, [input, category, qimenCalendarMode, qimenBoardType, useSubjectBirth, birthCalendar, birthLeap, birthDate, birthHour, useSeparateTarget, targetDate, targetHour, useCustomWeights, customW]);
+  }, [input, category, qimenCalendarMode, qimenBoardType, yukimDayNightMode, yukimJeomsiOverride, useSubjectBirth, birthCalendar, birthLeap, birthDate, birthHour, useSeparateTarget, targetDate, targetHour, useCustomWeights, customW]);
 
   const result = useMemo(() => analyzeSanshiV2(sanshiRequest), [sanshiRequest]);
   const directionRows = useMemo(() => buildSanshiDirectionComparison(result), [result]);
@@ -464,6 +471,14 @@ export const SanshiIntegrationView: React.FC<{
     setSavedList(next.filter((c) => Boolean(c.sanshi)));
   };
 
+  const handleChagaekNext = () => {
+    const branches = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+    const cur = yukimJeomsiOverride ?? result.yukim.plotResult?.meta.jeomsi ?? '子';
+    const idx = Math.max(0, branches.indexOf(cur));
+    const nextIdx = idx % 2 === 0 ? (idx + 4) % 12 : (idx + 6) % 12;
+    setYukimJeomsiOverride(branches[nextIdx]);
+  };
+
   const handleExportCsv = () => {
     const csv = exportConsultationsCsv(loadConsultations());
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
@@ -487,13 +502,24 @@ export const SanshiIntegrationView: React.FC<{
             <Compass size={17} style={{ verticalAlign: '-3px', marginRight: '6px' }} />
             삼식(三式) 통합 의사결정 분석 · 천시(太乙) × 지리(奇門) × 인사(六壬)
           </span>
-          <span className="badge badge-neutral">
-            {formatGanzhi(taiyiChart.calendar.yearPillar.hanja, hanjaMode)}年 {formatGanzhi(taiyiChart.calendar.monthPillar.hanja, hanjaMode)}月 {formatGanzhi(taiyiChart.calendar.dayPillar.hanja, hanjaMode)}日 {formatGanzhi(taiyiChart.calendar.hourPillar.hanja, hanjaMode)}時
-          </span>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <span className="badge badge-neutral">
+              {formatGanzhi(taiyiChart.calendar.yearPillar.hanja, hanjaMode)}年 {formatGanzhi(taiyiChart.calendar.monthPillar.hanja, hanjaMode)}月 {formatGanzhi(taiyiChart.calendar.dayPillar.hanja, hanjaMode)}日 {formatGanzhi(taiyiChart.calendar.hourPillar.hanja, hanjaMode)}時
+            </span>
+            <button
+              type="button"
+              className={clientViewMode ? 'btn-primary' : 'btn-secondary'}
+              style={{ padding: '4px 10px', fontSize: '0.76rem' }}
+              onClick={() => setClientViewMode((prev) => !prev)}
+            >
+              <Eye size={13} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+              {clientViewMode ? '상담가 모드 복귀' : '내담자 리포트'}
+            </button>
+          </div>
         </div>
 
         {/* 공통 상담 정보 입력 바 (삼식 탭 내 직접 입력) */}
-        {onChangeInput && (
+        {!clientViewMode && onChangeInput && (
           <div
             className="no-print"
             style={{
@@ -590,7 +616,8 @@ export const SanshiIntegrationView: React.FC<{
           </div>
         )}
 
-        {/* 상담 분야, 기문 옵션 및 3시간축 입력 컨트롤 */}
+        {/* 상담 분야, 기문·육임 옵션 및 3시간축 입력 컨트롤 */}
+        {!clientViewMode && (
         <div
           style={{
             display: 'flex',
@@ -639,6 +666,42 @@ export const SanshiIntegrationView: React.FC<{
                 <option value="iphyang">입향반 (立向盤)</option>
                 <option value="jwasan">좌산반 (坐山盤)</option>
               </select>
+            </div>
+            <div>
+              <label className="form-label">육임 주야 귀인</label>
+              <select
+                className="form-select"
+                value={yukimDayNightMode}
+                onChange={(e) => setYukimDayNightMode(e.target.value as 'auto' | 'day' | 'night')}
+              >
+                <option value="auto">자동 (시각 기준)</option>
+                <option value="day">주간 (낮 귀인)</option>
+                <option value="night">야간 (밤 귀인)</option>
+              </select>
+            </div>
+            <div>
+              <label className="form-label">육임 점시 / 차객법</label>
+              <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+                <select
+                  className="form-select"
+                  value={yukimJeomsiOverride ?? ''}
+                  onChange={(e) => setYukimJeomsiOverride(e.target.value || null)}
+                >
+                  <option value="">자동 ({taiyiChart.calendar.hourPillar.branch}시)</option>
+                  {['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'].map((b) => (
+                    <option key={b} value={b}>{b}시</option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  style={{ padding: '6px 8px', fontSize: '0.74rem', whiteSpace: 'nowrap', flexShrink: 0 }}
+                  onClick={handleChagaekNext}
+                  title="차객법 다음 점시 (양전4위·음후6위)"
+                >
+                  차객법
+                </button>
+              </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4px' }}>
               <div style={{ fontSize: '0.75rem', color: '#64748b' }}>표기 방식 (한글·한자·병기)</div>
@@ -732,6 +795,7 @@ export const SanshiIntegrationView: React.FC<{
             </div>
           )}
         </div>
+        )}
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px', marginBottom: '16px' }}>
           {/* 1. 태을수 */}
@@ -827,28 +891,36 @@ export const SanshiIntegrationView: React.FC<{
               <FileText size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
               종합 감명서 (PDF)
             </button>
-            <button type="button" className="btn-secondary" onClick={() => setShowAiPromptModal(true)}>
-              <Sparkles size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
-              AI 해설 프롬프트
-            </button>
-            <button type="button" className="btn-secondary" onClick={handleSaveSanshi}>
-              <BookmarkPlus size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
-              삼식 상담 저장
-            </button>
-            <button type="button" className="btn-secondary" onClick={handleExportCsv}>
-              <Download size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
-              연구용 CSV 내보내기
-            </button>
+            {!clientViewMode && (
+              <>
+                <button type="button" className="btn-secondary" onClick={() => setShowAiPromptModal(true)}>
+                  <Sparkles size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+                  AI 해설 프롬프트
+                </button>
+                <button type="button" className="btn-secondary" onClick={handleSaveSanshi}>
+                  <BookmarkPlus size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+                  삼식 상담 저장
+                </button>
+                <button type="button" className="btn-secondary" onClick={handleExportCsv}>
+                  <Download size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+                  연구용 CSV 내보내기
+                </button>
+              </>
+            )}
             {saveNotice && <span style={{ fontSize: '0.8rem', color: '#15803d', fontWeight: 600 }}>{saveNotice}</span>}
           </div>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <button type="button" className="btn-secondary" onClick={() => setShowWeightLab((prev) => !prev)}>
-              {showWeightLab ? '가중치·연구 패널 닫기' : '가중치·연구 통계'}
-            </button>
-            <button type="button" className="btn-secondary" onClick={() => setShowTimingScan((prev) => !prev)}>
-              <CalendarClock size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
-              {showTimingScan ? '응기 스캔 닫기' : `향후 ${timingDays}일 응기·택일 스캔`}
-            </button>
+            {!clientViewMode && (
+              <>
+                <button type="button" className="btn-secondary" onClick={() => setShowWeightLab((prev) => !prev)}>
+                  {showWeightLab ? '가중치·연구 패널 닫기' : '가중치·연구 통계'}
+                </button>
+                <button type="button" className="btn-secondary" onClick={() => setShowTimingScan((prev) => !prev)}>
+                  <CalendarClock size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+                  {showTimingScan ? '응기 스캔 닫기' : `향후 ${timingDays}일 응기·택일 스캔`}
+                </button>
+              </>
+            )}
             <button type="button" className="btn-secondary" onClick={() => setShowDetailCharts((prev) => !prev)}>
               <Eye size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
               {showDetailCharts ? '상세 명반 접기' : '상세 명반 펼치기'}
@@ -856,7 +928,7 @@ export const SanshiIntegrationView: React.FC<{
           </div>
         </div>
 
-        {showWeightLab && (
+        {!clientViewMode && showWeightLab && (
           <div style={{ marginBottom: '16px', padding: '12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
               <strong>AHP 가중치 실험 · 사후 검증 통계</strong>
@@ -886,7 +958,7 @@ export const SanshiIntegrationView: React.FC<{
           </div>
         )}
 
-        {showTimingScan && (
+        {!clientViewMode && showTimingScan && (
           <div style={{ marginBottom: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
               <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>향후 {timingDays}일 삼식(三式) 응기·택일 비교</span>
@@ -928,7 +1000,7 @@ export const SanshiIntegrationView: React.FC<{
           </div>
         )}
 
-        {savedList.length > 0 && (
+        {!clientViewMode && savedList.length > 0 && (
           <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
             <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>저장된 삼식 상담 · 사후 실제 결과 기록 (현재 기기 저장)</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>

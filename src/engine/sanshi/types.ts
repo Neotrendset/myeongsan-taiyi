@@ -63,6 +63,11 @@ export interface SanshiInput {
   targetTime?: SanshiDateTime;
   /** 기문둔갑 엔진 옵션 */
   qimenOptions?: Partial<SanshiQimenOptions>;
+  /** 육임신과 엔진 옵션 */
+  yukimOptions?: {
+    dayNightMode?: 'auto' | 'day' | 'night';
+    jeomsiOverride?: string | null;
+  };
   /** 연구·AHP 검증용 사용자 정의 가중치 (미지정 시 분야 기본 가중치 적용) */
   customWeights?: { taiyi: number; qimen: number; yukim: number };
 }
@@ -107,6 +112,12 @@ export interface YukimAdapterOutput {
   lessonName?: string;
   subType?: string;
   plotResult?: YukimPlotResult;
+  birthMeta?: {
+    nyeonmyeong: string;
+    haengnyeonGanzhi: string;
+    haengnyeonBranch: string;
+    age: number;
+  };
   assessment: NormalizedArtAssessment;
 }
 
