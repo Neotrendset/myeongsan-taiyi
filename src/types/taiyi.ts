@@ -208,6 +208,9 @@ export interface DestinyAnalysis {
   wealth: string;
   relationships: string;
   yearlyFlow: Array<{ age: number; year: number; palace: number; theme: string }>;
+  huayao?: { luHost: string; jiStar: string; element: string };
+  patterns?: Array<{ name: string; hanja: string; verdict: '길' | '중립' | '주의'; desc: string }>;
+  movingSpirits?: { biru: string; bima: string; heukbu: string };
 }
 
 export interface TaiyiChartResult {

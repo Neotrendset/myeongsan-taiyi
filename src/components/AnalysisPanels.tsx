@@ -63,6 +63,24 @@ export const DestinySummaryCard: React.FC<{
     <p style={{ margin: '0 0 4px', fontSize: '0.81rem' }}><strong>직업:</strong> {destiny.career}</p>
     <p style={{ margin: '0 0 4px', fontSize: '0.81rem' }}><strong>재물:</strong> {destiny.wealth}</p>
     <p style={{ margin: '0 0 8px', fontSize: '0.81rem' }}><strong>인간관계:</strong> {destiny.relationships}</p>
+    {destiny.patterns && destiny.patterns.length > 0 && (
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
+        {destiny.patterns.map((pt) => (
+          <span
+            key={pt.name}
+            className={`badge ${pt.verdict === '길' ? 'badge-good' : pt.verdict === '주의' ? 'badge-bad' : 'badge-neutral'}`}
+            title={pt.desc}
+          >
+            {pt.name}({pt.hanja})
+          </span>
+        ))}
+      </div>
+    )}
+    {destiny.movingSpirits && (
+      <div style={{ fontSize: '0.76rem', color: '#334155', marginBottom: '8px', background: '#ffffff', padding: '6px 8px', borderRadius: '6px', border: '1px solid #bae6fd' }}>
+        <strong>올해 이동 신장:</strong> 비록 {destiny.movingSpirits.biru} · 비마 {destiny.movingSpirits.bima} · 흑부 {destiny.movingSpirits.heukbu}
+      </div>
+    )}
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', marginBottom: '10px', fontSize: '0.77rem', color: '#0369a1' }}>
       <strong>해석 용어사전:</strong>
       <TermLink termId="destiny_huayao" label="일간 화요(천원녹주·기성)" onOpenTerm={onOpenTerm} />

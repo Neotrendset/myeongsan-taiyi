@@ -181,30 +181,50 @@ export function App() {
       </header>
 
       {/* Mode Tabs */}
-      <nav className="mode-nav no-print">
+      <nav className="mode-nav no-print" aria-label="주 메뉴">
         <div className="mode-nav-inner">
           {[
-            { id: 'year', label: '세계(歲計)' },
-            { id: 'month', label: '월계(月計)' },
-            { id: 'day', label: '일계(日計)' },
-            { id: 'hour', label: '시계(時計)' },
-            { id: 'destiny', label: '태을인도명법' },
-            { id: 'period', label: '기간·역검색' },
-            { id: 'schools', label: '4대 유파 비교' },
-            { id: 'bureau144', label: '144국 조견표' },
-            { id: 'history', label: '역사 검증' },
-            { id: 'sanshi', label: '삼식 통합' },
-            { id: 'guide', label: '해석법' },
-            { id: 'glossary', label: '용어사전' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`mode-tab ${activeView === tab.id ? 'active' : ''}`}
-              onClick={() => handleModeSwitch(tab.id as ActiveView)}
-            >
-              {tab.label}
-            </button>
+            {
+              group: '포국',
+              tabs: [
+                { id: 'year', label: '세계(歲計)' },
+                { id: 'month', label: '월계(月計)' },
+                { id: 'day', label: '일계(日計)' },
+                { id: 'hour', label: '시계(時計)' },
+                { id: 'destiny', label: '태을인도명법' },
+              ],
+            },
+            {
+              group: '연구·비교',
+              tabs: [
+                { id: 'period', label: '기간·역검색' },
+                { id: 'schools', label: '4대 유파 비교' },
+                { id: 'bureau144', label: '144국 조견표' },
+                { id: 'history', label: '역사 검증' },
+              ],
+            },
+            {
+              group: '삼식·해설',
+              tabs: [
+                { id: 'sanshi', label: '삼식 통합' },
+                { id: 'guide', label: '해석법' },
+                { id: 'glossary', label: '용어사전' },
+              ],
+            },
+          ].map((grp) => (
+            <div key={grp.group} className="mode-tab-group">
+              <span className="mode-tab-group-label">{grp.group}</span>
+              {grp.tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  className={`mode-tab ${activeView === tab.id ? 'active' : ''}`}
+                  onClick={() => handleModeSwitch(tab.id as ActiveView)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           ))}
         </div>
       </nav>

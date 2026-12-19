@@ -1,3 +1,4 @@
+import { getCalendarInfo } from '../../calendar';
 import { calculateCivilCalendar } from '../qimen-core/calendar/civilCalendar';
 import { calculateJinjeonCalendar } from '../qimen-core/calendar/jinjeonCalendar';
 import { evaluateBoardDirections } from '../qimen-core/evaluation/evaluateDirections';
@@ -166,11 +167,40 @@ export function runQimenAdapter(sanshiInput: SanshiInput): QimenAdapterOutput {
     ? `${jikbuPalace.directionKo}(${jikbuPalace.trigram}${jikbuPalace.palace}궁) · ${jikbuPalace.gate ?? '중궁'} · ${jikbuPalace.star}`
     : `${board.leaderGanzhi} 순수`;
 
+  // 출생일시 입력 시 연명간(출생 연간) 낙궁 조회 (기문명리 연명법 연동)
+  let yeonmyeongHighlight: string | null = null;
+  if (sanshiInput.subjectBirth) {
+    const sb = sanshiInput.subjectBirth;
+    const birthCal = getCalendarInfo({
+      ...base,
+      calendarType: sb.calendarType ?? 'solar',
+      isLeapMonth: Boolean(sb.isLeapMonth),
+      year: sb.year,
+      month: sb.month,
+      day: sb.day,
+      hour: sb.hour,
+      minute: sb.minute,
+    });
+    const birthYearStem = birthCal.yearPillar.stem;
+    const birthDayStem = birthCal.dayPillar.stem;
+    const findStemPalace = (stem: string) =>
+      OUTER_PALACES.map((pId) => board.palaces[pId]).find(
+        (p) => p && (p.heaven.includes(stem) || p.earth.includes(stem))
+      );
+    const ymPalace = findStemPalace(birthYearStem);
+    const dmPalace = findStemPalace(birthDayStem);
+    if (ymPalace) {
+      const dmNote = dmPalace ? ` · 일간(${birthDayStem}) ${dmPalace.trigram}${dmPalace.palace}궁` : '';
+      yeonmyeongHighlight = `연명(${birthYearStem}간) 낙궁: ${ymPalace.directionKo}(${ymPalace.trigram}${ymPalace.palace}궁 · ${ymPalace.gate ?? '-'} · ${ymPalace.star})${dmNote}`;
+    }
+  }
+
   const highlights = [
     `${board.dun} ${board.guksu}국 (${optionsUsed.boardType === 'iphyang' ? '입향반' : '좌산반'} · ${optionsUsed.calendarMode === 'jinjeon' ? '진전력' : '민간력'})`,
     `직부 위치: ${zhifuInfo}`,
     `최적 방위: ${bestDirection.directionKo}(${bestDirection.trigram}${bestDirection.palace}궁) ${bestDirection.grade}(${bestDirection.score}점)`,
     `시진 판정: ${hourTiming.badges.map((b) => b.label).join(', ') || '특이사항 없음'}`,
+    ...(yeonmyeongHighlight ? [yeonmyeongHighlight] : []),
   ];
 
   const assessment: NormalizedArtAssessment = {

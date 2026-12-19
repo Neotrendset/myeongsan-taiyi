@@ -121,6 +121,21 @@ const DAY_STEM_HUAYAO: Record<string, { luHost: string; jiStar: string; element:
   癸: { luHost: '시격(始擊)', jiStar: '사신(四神)', element: '火' },
 };
 
+// 비록·비마 천간 장생 출발궁 (『태을인도명법』)
+const JANGSAENG_START: Record<string, string> = {
+  甲: '亥', 乙: '亥',
+  丙: '寅', 丁: '寅',
+  戊: '午', 己: '午',
+  庚: '巳', 辛: '巳',
+  壬: '申', 癸: '申',
+};
+
+// 흑부 시천간 출발궁 (『태을인도명법』)
+const HEUKBU_START: Record<string, string> = {
+  甲: '寅', 乙: '卯', 丙: '子', 丁: '亥', 戊: '戌',
+  己: '酉', 庚: '申', 辛: '未', 壬: '午', 癸: '巳',
+};
+
 function getSpiritWangXian(branch: string): string {
   if (['辰', '戌', '丑', '未'].includes(branch)) return '왕지(旺)';
   if (['申', '亥'].includes(branch)) return '복지(福)';
@@ -177,6 +192,20 @@ export function calculateDestinyAnalysis(params: {
   const ministerBaseBranch = BRANCHES[mod12(earth72 - 1)];
   const peopleBaseBranch = BRANCHES[mod12(human12 - 1)];
 
+  // 나머지 12신 배치 (소유24·문창18·계신12·사신36·시격·주대/주참·객대/객참·비부·천을·지을)
+  const soyouBranch = BRANCHES[mod12(Math.floor((heaven720 - 1) / 24))];
+  const munchangBranch = BRANCHES[mod12(Math.floor((heaven720 - 1) / 18))];
+  const gyesinBranch = BRANCHES[mod12(Math.floor((heaven720 - 1) / 12))];
+  const sasinBranch = BRANCHES[mod12(Math.floor((heaven720 - 1) / 36))];
+  const sigyeokBranch = BRANCHES[mod12(BRANCHES.indexOf(munchangBranch) + BRANCHES.indexOf(gyesinBranch))];
+  const judaeBranch = BRANCHES[mod12(earth72 + 2)];
+  const juchamBranch = BRANCHES[mod12(earth72 + 5)];
+  const gaekdaeBranch = BRANCHES[mod12(heaven720 + 3)];
+  const gaekchamBranch = BRANCHES[mod12(heaven720 + 6)];
+  const bibuBranch = BRANCHES[mod12(BRANCHES.indexOf(sasinBranch) + 3)];
+  const cheoneulBranch = BRANCHES[mod12(BRANCHES.indexOf(sasinBranch) + 6)];
+  const jieulBranch = BRANCHES[mod12(BRANCHES.indexOf(sasinBranch) + 9)];
+
   const twelvePalaces: DestinyPalaceCell[] = BRANCHES.map((earthBranch, eIdx) => {
     // 천반: 생시 위치(hourBranchIdx)에 생월(monthBranchIdx)을 놓고 역행
     const heavenIdx = mod12(monthBranchIdx - (eIdx - hourBranchIdx));
@@ -191,6 +220,18 @@ export function calculateDestinyAnalysis(params: {
     if (earthBranch === kingBaseBranch) spirits.push('군기(君基)');
     if (earthBranch === ministerBaseBranch) spirits.push('신기(臣基)');
     if (earthBranch === peopleBaseBranch) spirits.push('민기(民基)');
+    if (earthBranch === munchangBranch) spirits.push('문창');
+    if (earthBranch === gyesinBranch) spirits.push('계신');
+    if (earthBranch === soyouBranch) spirits.push('소유');
+    if (earthBranch === sigyeokBranch) spirits.push('시격');
+    if (earthBranch === judaeBranch) spirits.push('주대');
+    if (earthBranch === juchamBranch) spirits.push('주참');
+    if (earthBranch === gaekdaeBranch) spirits.push('객대');
+    if (earthBranch === gaekchamBranch) spirits.push('객참');
+    if (earthBranch === sasinBranch) spirits.push('사신');
+    if (earthBranch === bibuBranch) spirits.push('비부');
+    if (earthBranch === cheoneulBranch) spirits.push('천을');
+    if (earthBranch === jieulBranch) spirits.push('지을');
 
     return {
       earthBranch,
@@ -312,6 +353,78 @@ export function calculateDestinyAnalysis(params: {
   const huayao = DAY_STEM_HUAYAO[calendar.dayPillar.stem] ?? DAY_STEM_HUAYAO['甲'];
   const fbWang = getSpiritWangXian(fiveBlessingsBranch);
   const kingWang = getSpiritWangXian(kingBaseBranch);
+
+  // 비록·비마·흑부 유년 이동 신장 산출
+  const biruStart = JANGSAENG_START[calendar.yearPillar.stem] ?? '亥';
+  const bimaStart = JANGSAENG_START[calendar.hourPillar.stem] ?? '寅';
+  const heukbuStart = HEUKBU_START[calendar.hourPillar.stem] ?? '寅';
+  const biruIdx = mod12(BRANCHES.indexOf(biruStart) + (baseAge - 1) * dir);
+  const bimaIdx = mod12(BRANCHES.indexOf(bimaStart) - (baseAge - 1) * dir);
+  const heukbuIdx = mod12(BRANCHES.indexOf(heukbuStart) + (baseAge - 1) * dir);
+  const movingSpirits = {
+    biru: `${BRANCHES[biruIdx]}궁 (${palaceNameForBranch(BRANCHES[biruIdx])})`,
+    bima: `${BRANCHES[bimaIdx]}궁 (${palaceNameForBranch(BRANCHES[bimaIdx])})`,
+    heukbu: `${BRANCHES[heukbuIdx]}궁 (${palaceNameForBranch(BRANCHES[heukbuIdx])})`,
+  };
+
+  // 동궁 합격 및 이신동궁 판별
+  const patterns: NonNullable<DestinyAnalysis['patterns']> = [];
+  if (fiveBlessingsBranch === kingBaseBranch && kingBaseBranch === ministerBaseBranch) {
+    patterns.push({
+      name: '순우일당격',
+      hanja: '舜禹一堂格',
+      verdict: '길',
+      desc: `${fiveBlessingsBranch}궁에 오복·군기·신기가 동궁하여 복덕과 조직 권한이 조화롭게 결합합니다.`,
+    });
+  } else if (kingBaseBranch === ministerBaseBranch) {
+    patterns.push({
+      name: '군신경회격',
+      hanja: '君臣慶會格',
+      verdict: '길',
+      desc: `${kingBaseBranch}궁에 군기·신기가 동궁하여 지도력과 조직 관리 역량이 강화됩니다.`,
+    });
+  }
+  if (fiveBlessingsBranch === kingBaseBranch) {
+    patterns.push({
+      name: '복군동궁',
+      hanja: '福君同宮',
+      verdict: '길',
+      desc: `${fiveBlessingsBranch}궁에서 오복과 군기가 만나 복덕과 사회적 명예가 함께 작동합니다.`,
+    });
+  }
+  if (munchangBranch === fiveBlessingsBranch) {
+    patterns.push({
+      name: '오복·문창 동궁',
+      hanja: '五福文昌同宮',
+      verdict: '길',
+      desc: `${munchangBranch}궁에서 학문·문서(문창)와 복덕(오복)이 결합해 교육·연구 성과에 유리합니다.`,
+    });
+  }
+  if (peopleBaseBranch === gyesinBranch) {
+    patterns.push({
+      name: '민기·계신 동궁',
+      hanja: '民基計神同宮',
+      verdict: '길',
+      desc: `${peopleBaseBranch}궁에서 생활 기반(민기)과 재정 기획(계신)이 결합해 자산 관리에 강점을 보입니다.`,
+    });
+  }
+  if (sigyeokBranch === soyouBranch) {
+    patterns.push({
+      name: '엄격(掩格)',
+      hanja: '掩格',
+      verdict: '주의',
+      desc: `${soyouBranch}궁에서 소유와 시격이 동궁해 경쟁·변동 요인을 점검하고 신중히 대응할 필요가 있습니다.`,
+    });
+  }
+  if (patterns.length === 0) {
+    patterns.push({
+      name: '분산 포국형',
+      hanja: '分散平衡',
+      verdict: '중립',
+      desc: '오복삼기와 주요 신장이 각 궁에 고르게 분산되어 분야별 균형 조율이 가능한 구조입니다.',
+    });
+  }
+
   const ring = TAIYI_PALACE_ORDER[dun];
   const startIdx = ring.indexOf(taiyiPalace);
 
@@ -364,5 +477,8 @@ export function calculateDestinyAnalysis(params: {
       `민기(${peopleBaseBranch})는 ${palaceNameForBranch(peopleBaseBranch)}에 임하여 자산·생활 기반을 형성합니다.`,
     relationships: `${theme.rel} (${isMale ? '남명' : '여명'} · ${isYangDay ? '양일' : '음일'} ${isForward ? '순행' : '역행'} · 명궁↔신궁 조응 확인)`,
     yearlyFlow,
+    huayao,
+    patterns,
+    movingSpirits,
   };
 }
