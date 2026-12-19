@@ -514,10 +514,11 @@ export const YukimLessonAndTransmissions: React.FC<{
               style={{
                 gridColumn: col,
                 gridRow: row,
-                background: isJeomsi ? '#fef9c3' : '#ffffff',
+                background: isJeomsi ? '#fef9c3' : p.isGongmang ? '#fef2f2' : '#ffffff',
                 borderRadius: '6px',
                 padding: '5px 6px',
-                border: isJeomsi ? '1.5px solid #ca8a04' : '1px solid #cbd5e1',
+                border: p.isGongmang ? '2px solid #dc2626' : isJeomsi ? '1.5px solid #ca8a04' : '1px solid #cbd5e1',
+                boxShadow: p.isGongmang && isJeomsi ? 'inset 0 0 0 1px #ca8a04' : undefined,
                 fontSize: '0.73rem',
                 display: 'flex',
                 flexDirection: 'column',
@@ -544,7 +545,7 @@ export const YukimLessonAndTransmissions: React.FC<{
                 {isJeomsi && <span style={{ fontSize: '0.64rem', background: '#fef08a', color: '#854d0e', padding: '0 4px', borderRadius: '4px', fontWeight: 700 }}>點時</span>}
                 {isBonmyeong && <span style={{ fontSize: '0.64rem', background: '#dbeafe', color: '#1e40af', padding: '0 4px', borderRadius: '4px', fontWeight: 700 }}>本命</span>}
                 {isHaengnyeon && <span style={{ fontSize: '0.64rem', background: '#dcfce7', color: '#166534', padding: '0 4px', borderRadius: '4px', fontWeight: 700 }}>行年</span>}
-                {p.isGongmang && <span style={{ fontSize: '0.64rem', background: '#f1f5f9', color: '#64748b', padding: '0 4px', borderRadius: '4px' }}>공망</span>}
+                {p.isGongmang && <span style={{ fontSize: '0.64rem', background: '#fee2e2', color: '#b91c1c', padding: '0 4px', borderRadius: '4px', fontWeight: 700 }}>공망</span>}
               </div>
             </div>
           );
