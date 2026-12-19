@@ -251,7 +251,7 @@ export const YukimLessonAndTransmissions: React.FC<{
             >
               <div
                 style={{
-                  background: '#fde8e8',
+                  background: '#fef9c3',
                   color: '#b91c1c',
                   fontWeight: 800,
                   fontSize: '0.92rem',
@@ -331,7 +331,7 @@ export const YukimLessonAndTransmissions: React.FC<{
             >
               <div
                 style={{
-                  background: '#fde8e8',
+                  background: '#fef9c3',
                   color: '#b91c1c',
                   fontWeight: 800,
                   fontSize: '0.9rem',
