@@ -454,11 +454,44 @@ export const SanshiIntegrationView: React.FC<{
         taiyiVerdict: result.taiyi.assessment.verdict,
         qimenVerdict: result.qimen.assessment.verdict,
         yukimVerdict: result.yukim.assessment.verdict,
+        optionsSnapshot: {
+          categoryKey: category,
+          qimenCalendarMode,
+          qimenBoardType,
+          yukimDayNightMode,
+          yukimJeomsiOverride,
+          useSubjectBirth,
+          birthCalendar,
+          birthLeap,
+          birthDate,
+          birthHour,
+        },
       },
     });
     setSavedList(next.filter((c) => Boolean(c.sanshi)));
     setSaveNotice('삼식 통합 상담 이력을 현재 기기에 저장했습니다.');
     setTimeout(() => setSaveNotice(null), 3000);
+  };
+
+  const handleLoadSaved = (item: (typeof savedList)[number]) => {
+    if (onChangeInput) {
+      onChangeInput(item.input);
+    }
+    const snap = item.sanshi?.optionsSnapshot;
+    if (snap) {
+      if (snap.categoryKey) setCategory(snap.categoryKey as ConsultationCategory);
+      if (snap.qimenCalendarMode) setQimenCalendarMode(snap.qimenCalendarMode);
+      if (snap.qimenBoardType) setQimenBoardType(snap.qimenBoardType);
+      if (snap.yukimDayNightMode) setYukimDayNightMode(snap.yukimDayNightMode);
+      setYukimJeomsiOverride(snap.yukimJeomsiOverride ?? null);
+      if (typeof snap.useSubjectBirth === 'boolean') setUseSubjectBirth(snap.useSubjectBirth);
+      if (snap.birthCalendar) setBirthCalendar(snap.birthCalendar);
+      if (typeof snap.birthLeap === 'boolean') setBirthLeap(snap.birthLeap);
+      if (snap.birthDate) setBirthDate(snap.birthDate);
+      if (typeof snap.birthHour === 'number') setBirthHour(snap.birthHour);
+    }
+    setSaveNotice(`'${item.title}' 상담 설정을 불러왔습니다.`);
+    setTimeout(() => setSaveNotice(null), 2500);
   };
 
   const handleOutcomeChange = (id: string, outcome: string) => {
@@ -517,6 +550,34 @@ export const SanshiIntegrationView: React.FC<{
             </button>
           </div>
         </div>
+
+        {/* 내담자 리포트 전용 상담 개요 배너 */}
+        {clientViewMode && (
+          <div
+            style={{
+              marginBottom: '14px',
+              padding: '10px 14px',
+              background: '#f8fafc',
+              borderRadius: '8px',
+              border: '1px solid #cbd5e1',
+              fontSize: '0.84rem',
+              lineHeight: 1.6,
+              color: '#1e293b',
+            }}
+          >
+            <div>
+              <strong>상담 분야:</strong> {result.weights.label} · <strong>통합 지수:</strong> {result.compositeScore}점 ({result.overallVerdict})
+            </div>
+            <div>
+              <strong>상담 질문:</strong> {input.question?.trim() || '종합 운세 및 의사결정 검토'}
+            </div>
+            {result.subjectDestinySummary && (
+              <div style={{ fontSize: '0.78rem', color: '#475569' }}>
+                <strong>선천 인도명법:</strong> {result.subjectDestinySummary}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* 공통 상담 정보 입력 바 (삼식 탭 내 직접 입력) */}
         {!clientViewMode && onChangeInput && (
@@ -1021,6 +1082,15 @@ export const SanshiIntegrationView: React.FC<{
                       <option value="부분 성사·보류">부분 성사·보류</option>
                       <option value="무산·불리">무산·불리</option>
                     </select>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      style={{ padding: '4px 8px', fontSize: '0.75rem' }}
+                      onClick={() => handleLoadSaved(item)}
+                      title="저장 당시 상담 조건으로 불러오기"
+                    >
+                      불러오기
+                    </button>
                     <button
                       type="button"
                       className="btn-secondary"

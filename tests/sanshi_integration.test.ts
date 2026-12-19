@@ -9,6 +9,7 @@ import { buildSanshiDirectionComparison, scanSanshiTimingWindow } from '../src/e
 import { formatChar, formatGanzhi, formatGeneralShort } from '../src/engine/sanshi/displayFormat';
 import { buildSanshiAiPrompt } from '../src/engine/sanshi/aiPrompt';
 import { QIMEN_100_PATTERN_ENTRIES, QIMEN_CORE_ENTRIES, YUKIM_CORE_ENTRIES } from '../src/data/sanshiGlossary';
+import { calculateTaiyiChart } from '../src/engine';
 import { analyzeSanshiIntegration } from '../src/engine/research';
 import { exportConsultationsCsv } from '../src/storage/consultationHistory';
 import type { TaiyiInput } from '../src/types/taiyi';
@@ -281,5 +282,51 @@ describe('삼식 통합 엔진 (기문명리 실엔진 연동) 검증', () => {
       targetTime: { year: 2, month: 6, day: 11, hour: 12, minute: 0 },
     });
     expect(outOfRange.qimen.assessment.status).toBe('error');
+  });
+
+  it('육임 차객법 점시 오버라이드와 기문 甲 연명 치환 및 태을 16신 배치가 정상 동작해야 한다', () => {
+    // 1. 기문 甲년생(1984 甲子) 연명 치환 + 육임 차객법/주야귀인 옵션
+    const res = analyzeSanshiV2({
+      taiyiBase: SAMPLE_INPUT,
+      category: 'business_start',
+      subjectBirth: {
+        year: 1984,
+        month: 5,
+        day: 15,
+        hour: 10,
+        minute: 0,
+        gender: 'male',
+        calendarType: 'solar',
+      },
+      consultationTime: { year: 2026, month: 12, day: 18, hour: 9, minute: 30 },
+      yukimOptions: {
+        dayNightMode: 'night',
+        jeomsiOverride: '午',
+      },
+    });
+    expect(res.yukim.plotResult?.meta.jeomsi).toBe('午');
+    expect(res.yukim.plotResult?.meta.isDaytime).toBe(false);
+    expect(res.yukim.assessment.summary).toContain('점시 午(수동)');
+    expect(res.yukim.birthMeta?.nyeonmyeong).toBe('子');
+    expect(res.qimen.assessment.highlights.some((h) => h.includes('연명(甲→戊간) 낙궁'))).toBe(true);
+
+    // 2. 태을인도명법 16신·합격·이동 신장 검증
+    const destinyChart = calculateTaiyiChart({
+      ...SAMPLE_INPUT,
+      mode: 'destiny',
+      year: 1984,
+      month: 5,
+      day: 15,
+      hour: 10,
+      minute: 0,
+    });
+    expect(destinyChart.destiny).toBeDefined();
+    const allSpirits = destinyChart.destiny!.twelvePalaces.flatMap((c) => c.spirits);
+    expect(allSpirits).toContain('문창');
+    expect(allSpirits).toContain('계신');
+    expect(allSpirits).toContain('소유');
+    expect(allSpirits).toContain('시격');
+    expect(destinyChart.destiny!.patterns?.length).toBeGreaterThan(0);
+    expect(destinyChart.destiny!.movingSpirits?.biru).toBeTruthy();
   });
 });

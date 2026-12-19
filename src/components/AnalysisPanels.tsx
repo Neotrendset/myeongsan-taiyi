@@ -128,7 +128,7 @@ export const DestinySummaryCard: React.FC<{
       </table>
     </div>
 
-    <details style={{ marginBottom: '10px' }}>
+    <details open style={{ marginBottom: '10px' }}>
       <summary style={{ cursor: 'pointer', fontSize: '0.8rem', fontWeight: 700, color: '#0369a1' }}>
         <TermLink termId="destiny_twelve_palaces" label="천반·지반 12사항궁" onOpenTerm={onOpenTerm} /> 배치표 보기
       </summary>

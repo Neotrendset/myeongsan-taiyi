@@ -8,6 +8,18 @@ export interface SanshiSnapshot {
   qimenVerdict: string;
   yukimVerdict: string;
   actualOutcome?: string;
+  optionsSnapshot?: {
+    categoryKey?: string;
+    qimenCalendarMode?: 'civil' | 'jinjeon';
+    qimenBoardType?: 'iphyang' | 'jwasan';
+    yukimDayNightMode?: 'auto' | 'day' | 'night';
+    yukimJeomsiOverride?: string | null;
+    useSubjectBirth?: boolean;
+    birthCalendar?: 'solar' | 'lunar';
+    birthLeap?: boolean;
+    birthDate?: string;
+    birthHour?: number;
+  };
 }
 
 export interface SavedConsultation {

@@ -140,13 +140,15 @@ export function runYukimAdapter(sanshiInput: SanshiInput): YukimAdapterOutput {
     ...(birthLifeHighlight ? [birthLifeHighlight] : []),
   ];
 
+  const isManualJeomsi = Boolean(sanshiInput.yukimOptions?.jeomsiOverride && sanshiInput.yukimOptions.jeomsiOverride !== cal.hourPillar.branch);
+
   const assessment: NormalizedArtAssessment = {
     art: 'yukim',
     label: '육임신과 (六壬神課)',
     status: 'ready',
     verdict,
     score,
-    summary: `${cal.dayPillar.hanja}일 · 월장 ${woljangInfo.woljang} · ${plotResult.classInfo.key} · 삼전 ${sanChuan.join('→')}`,
+    summary: `${cal.dayPillar.hanja}일 · 월장 ${woljangInfo.woljang}${isManualJeomsi ? ` · 점시 ${effectiveJeomsi}(수동)` : ''} · ${plotResult.classInfo.key} · 삼전 ${sanChuan.join('→')}`,
     highlights,
     riskFlags,
     calendarMeta: {

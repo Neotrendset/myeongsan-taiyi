@@ -183,15 +183,23 @@ export function runQimenAdapter(sanshiInput: SanshiInput): QimenAdapterOutput {
     });
     const birthYearStem = birthCal.yearPillar.stem;
     const birthDayStem = birthCal.dayPillar.stem;
+    const resolveQimenStem = (stem: string, index60: number): string => {
+      if (stem !== '甲') return stem;
+      const xunStart = Math.floor((((index60 % 60) + 60) % 60) / 10); // 0:甲子(戊), 1:甲戌(己), 2:甲申(庚), 3:甲午(辛), 4:甲辰(壬), 5:甲寅(癸)
+      return ['戊', '己', '庚', '辛', '壬', '癸'][xunStart] ?? '戊';
+    };
+    const resolvedYearStem = resolveQimenStem(birthYearStem, birthCal.yearPillar.index60);
+    const resolvedDayStem = resolveQimenStem(birthDayStem, birthCal.dayPillar.index60);
     const findStemPalace = (stem: string) =>
       OUTER_PALACES.map((pId) => board.palaces[pId]).find(
         (p) => p && (p.heaven.includes(stem) || p.earth.includes(stem))
       );
-    const ymPalace = findStemPalace(birthYearStem);
-    const dmPalace = findStemPalace(birthDayStem);
+    const ymPalace = findStemPalace(resolvedYearStem);
+    const dmPalace = findStemPalace(resolvedDayStem);
     if (ymPalace) {
-      const dmNote = dmPalace ? ` · 일간(${birthDayStem}) ${dmPalace.trigram}${dmPalace.palace}궁` : '';
-      yeonmyeongHighlight = `연명(${birthYearStem}간) 낙궁: ${ymPalace.directionKo}(${ymPalace.trigram}${ymPalace.palace}궁 · ${ymPalace.gate ?? '-'} · ${ymPalace.star})${dmNote}`;
+      const dmNote = dmPalace ? ` · 일간(${birthDayStem}${birthDayStem === '甲' ? `→${resolvedDayStem}` : ''}) ${dmPalace.trigram}${dmPalace.palace}궁` : '';
+      const ymLabel = `${birthYearStem}${birthYearStem === '甲' ? `→${resolvedYearStem}` : ''}`;
+      yeonmyeongHighlight = `연명(${ymLabel}간) 낙궁: ${ymPalace.directionKo}(${ymPalace.trigram}${ymPalace.palace}궁 · ${ymPalace.gate ?? '-'} · ${ymPalace.star})${dmNote}`;
     }
   }
 

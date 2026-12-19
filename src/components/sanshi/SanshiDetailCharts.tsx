@@ -532,11 +532,11 @@ export const YukimLessonAndTransmissions: React.FC<{
                   {renderGenLink(genLabel, p.general.order)}
                 </span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-                <span style={{ fontWeight: 800, fontSize: '0.88rem', color: '#0f172a' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', lineHeight: 1.25 }}>
+                <span style={{ fontWeight: 800, fontSize: '0.84rem', color: '#0f172a', wordBreak: 'keep-all' }}>
                   천 {formatChar(p.heaven, hanjaMode)}
                 </span>
-                <span style={{ fontWeight: 600, fontSize: '0.76rem', color: '#475569' }}>
+                <span style={{ fontWeight: 600, fontSize: '0.73rem', color: '#475569', wordBreak: 'keep-all' }}>
                   지 {formatChar(p.earth, hanjaMode)}
                 </span>
               </div>
