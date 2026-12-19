@@ -227,7 +227,10 @@ export function App() {
               onChangeInput={(patch) => setInput((prev) => ({ ...prev, ...patch }))}
             />
           ) : activeView === 'guide' ? (
-            <InterpretationGuideView onNavigate={(view) => handleModeSwitch(view)} />
+            <InterpretationGuideView
+              onNavigate={(view) => handleModeSwitch(view)}
+              onOpenTerm={openGlossaryTerm}
+            />
           ) : activeView === 'glossary' ? (
             <GlossaryView
               highlightedTermId={highlightedGlossaryId}

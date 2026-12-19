@@ -5,12 +5,14 @@ import {
   INTERPRETATION_GUIDE_SECTIONS,
   type GuideArtId,
 } from '../data/interpretationGuide';
+import { TermLink } from './GlossaryShared';
 
 interface InterpretationGuideViewProps {
   onNavigate?: (view: 'destiny' | 'sanshi' | 'glossary') => void;
+  onOpenTerm: (termId: string) => void;
 }
 
-export const InterpretationGuideView: React.FC<InterpretationGuideViewProps> = ({ onNavigate }) => {
+export const InterpretationGuideView: React.FC<InterpretationGuideViewProps> = ({ onNavigate, onOpenTerm }) => {
   const [selectedArt, setSelectedArt] = useState<'all' | GuideArtId>('all');
   const [query, setQuery] = useState('');
 
@@ -208,6 +210,27 @@ export const InterpretationGuideView: React.FC<InterpretationGuideViewProps> = (
               >
                 <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>{sec.caution}</span>
+              </div>
+            )}
+
+            {sec.relatedTerms && sec.relatedTerms.length > 0 && (
+              <div
+                style={{
+                  marginTop: '10px',
+                  paddingTop: '8px',
+                  borderTop: '1px dashed #cbd5e1',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: '8px',
+                  fontSize: '0.78rem',
+                  color: '#475569',
+                }}
+              >
+                <strong style={{ color: '#334155' }}>용어사전 연결:</strong>
+                {sec.relatedTerms.map((term) => (
+                  <TermLink key={term.id} termId={term.id} label={term.label} onOpenTerm={onOpenTerm} />
+                ))}
               </div>
             )}
           </section>

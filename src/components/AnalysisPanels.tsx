@@ -62,7 +62,16 @@ export const DestinySummaryCard: React.FC<{
     <p style={{ margin: '0 0 6px', fontSize: '0.84rem', lineHeight: 1.55 }}>{destiny.innateTemperament}</p>
     <p style={{ margin: '0 0 4px', fontSize: '0.81rem' }}><strong>직업:</strong> {destiny.career}</p>
     <p style={{ margin: '0 0 4px', fontSize: '0.81rem' }}><strong>재물:</strong> {destiny.wealth}</p>
-    <p style={{ margin: '0 0 10px', fontSize: '0.81rem' }}><strong>인간관계:</strong> {destiny.relationships}</p>
+    <p style={{ margin: '0 0 8px', fontSize: '0.81rem' }}><strong>인간관계:</strong> {destiny.relationships}</p>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', marginBottom: '10px', fontSize: '0.77rem', color: '#0369a1' }}>
+      <strong>해석 용어사전:</strong>
+      <TermLink termId="destiny_huayao" label="일간 화요(천원녹주·기성)" onOpenTerm={onOpenTerm} />
+      <TermLink termId="destiny_wangxian" label="묘왕함" onOpenTerm={onOpenTerm} />
+      <TermLink termId="destiny_sangmo_palace" label="상모궁" onOpenTerm={onOpenTerm} />
+      <TermLink termId="destiny_sanyuan_shiyuan" label="사원(시원)" onOpenTerm={onOpenTerm} />
+      <TermLink termId="destiny_sunwu_yitang" label="순우일당격" onOpenTerm={onOpenTerm} />
+      <TermLink termId="destiny_biru_bima_heukbu" label="비록·비마·흑부" onOpenTerm={onOpenTerm} />
+    </div>
 
     <div style={{ fontWeight: 700, fontSize: '0.82rem', color: '#0369a1', marginBottom: '6px' }}>5대 다중 운한 병렬 비교</div>
     <div style={{ overflowX: 'auto', marginBottom: '10px' }}>

@@ -16,6 +16,7 @@ export interface GuideSection {
   bullets?: string[];
   tables?: GuideTable[];
   caution?: string;
+  relatedTerms?: Array<{ id: string; label: string }>;
 }
 
 export const GUIDE_ART_TABS: Array<{ id: GuideArtId; label: string; subtitle: string }> = [
@@ -81,6 +82,13 @@ export const INTERPRETATION_GUIDE_SECTIONS: GuideSection[] = [
       '초기 가중치(태을 35% · 기문 35% · 육임 30%)는 상담 목적(국가·사업·계약·이동 등)에 따라 동적으로 조절합니다.',
       '정량 지수(TTI·QTI·LTI)는 전통 원전의 해석 규칙을 구조화한 연구 모형이며, 사건 발생의 확률 예측치로 단정해서는 안 됩니다.',
     ],
+    relatedTerms: [
+      { id: 'destiny_tci_tti', label: '태을 평가 지수(TNI·TTI)' },
+      { id: 'qimen_npi_mai', label: '기문 평가 지수(NPI·MAI·QTI)' },
+      { id: 'yukim_lni_lti', label: '육임 평가 지수(LNI·LPI·LTI)' },
+      { id: 'qimen_hongyeon', label: '홍연기문(홍국·연국)' },
+      { id: 'yukim_pilbeopbu', label: '필법부(畢法賦)' },
+    ],
   },
 
   // ==================== TAIYI ====================
@@ -110,6 +118,11 @@ export const INTERPRETATION_GUIDE_SECTIONS: GuideSection[] = [
       '중원갑자(1564, 126,944,450)·하원갑자(1624, 130,899,950)·상원갑자(1684, 133,235,450) 기준 조수와 세실 3,652,425(기책 152,184.375)로 적수 A를 구해 T=A mod 720, D=T mod 72, H=D mod 12를 산출합니다.',
     ],
     caution: '원전 전사본의 戊辰年 사례(천수 188·지수 44·인수 8)는 적수 합계와 일부 차이가 있어 판본별 절법·절기 기준 대조가 병행되어야 합니다.',
+    relatedTerms: [
+      { id: 'destiny_ancestor_sesil', label: '조수·세실수·기책' },
+      { id: 'destiny_three_numbers', label: '천수(720)·지수(72)·인수(12)' },
+      { id: 'destiny_personal_bureau', label: '당생국(720국)' },
+    ],
   },
   {
     id: 'taiyi-palaces',
@@ -133,6 +146,12 @@ export const INTERPRETATION_GUIDE_SECTIONS: GuideSection[] = [
     bullets: [
       '태을 십이궁 순서: ①명궁 → ②형제궁 → ③처첩궁(배우자) → ④남녀궁(자녀) → ⑤재백궁 → ⑥전택궁 → ⑦관록궁 → ⑧비복궁(협력자) → ⑨질액궁 → ⑩복덕궁 → ⑪상모궁(인상·대외모습) → ⑫부모궁.',
       '삼방대조(三方對照): 명궁의 별만 보지 않고 삼합 두 궁과 대궁(관록궁)의 신장을 함께 검토한 뒤 신궁과 시원(時元)으로 최종 판단합니다.',
+    ],
+    relatedTerms: [
+      { id: 'destiny_life_body_palace', label: '명궁·신궁' },
+      { id: 'destiny_twelve_palaces', label: '태을 십이궁' },
+      { id: 'destiny_sangmo_palace', label: '상모궁(相貌宮)' },
+      { id: 'destiny_sanyuan_shiyuan', label: '사원(명원·신원·일원·시원)' },
     ],
   },
   {
@@ -172,6 +191,12 @@ export const INTERPRETATION_GUIDE_SECTIONS: GuideSection[] = [
         ],
       },
     ],
+    relatedTerms: [
+      { id: 'destiny_five_blessings_bases', label: '오복삼기(오복·군기·신기·민기)' },
+      { id: 'destiny_huayao', label: '일간 화요(천원녹주·기성)' },
+      { id: 'destiny_wangxian', label: '묘왕함(廟旺陷)' },
+      { id: 'destiny_sunwu_yitang', label: '순우일당격·이신동궁격' },
+    ],
   },
   {
     id: 'taiyi-limits',
@@ -189,6 +214,14 @@ export const INTERPRETATION_GUIDE_SECTIONS: GuideSection[] = [
     bullets: [
       '실전 해단 7단계 질문: ① 명궁의 신장 → ② 왕함 여부 → ③ 신궁의 현실 뒷받침 → ④ 오복삼기의 인사 영역 → ⑤ 길격/동궁 성립 → ⑥ 대운·대유한 활성화 궁 → ⑦ 유년 이동 신장 영향.',
       '연구 평가 지수: TTI = 0.4·TNI(원국) + 0.35·TLI(대운·운한) + 0.25·TYI(유년).',
+    ],
+    relatedTerms: [
+      { id: 'destiny_dayou_limit', label: '대유진한(85년)' },
+      { id: 'destiny_major_limit', label: '일반 대운(5+10년)' },
+      { id: 'destiny_yanggu_limit', label: '양구한' },
+      { id: 'destiny_baekyuk_limit', label: '백육한·당생괘' },
+      { id: 'destiny_biru_bima_heukbu', label: '비록·비마·흑부' },
+      { id: 'destiny_tci_tti', label: '태을 평가 지수(TCI·TTI)' },
     ],
   },
 
@@ -218,6 +251,12 @@ export const INTERPRETATION_GUIDE_SECTIONS: GuideSection[] = [
       '홍국 유리 + 연국 유리 → 현실 발현 높음 | 홍국 유리 + 연국 불리 → 잠재 기회는 있으나 실행 제약 | 홍국 불리 + 연국 유리 → 외부 상황으로 보완.',
       '홍국의 화기팔문과 연국의 시가팔문은 산출 체계가 다르므로 혼용하지 말고 각각 독립 판단해야 합니다.',
     ],
+    relatedTerms: [
+      { id: 'qimen_hongyeon', label: '홍연기문(홍국·연국)' },
+      { id: 'qimen_hongguk_yukchin', label: '홍국 육친(형·손·재·관·부)' },
+      { id: 'qimen_yeomyung_method', label: '연명법·일간중심법' },
+      { id: 'qimen_samgi_yukeui', label: '삼기육의' },
+    ],
   },
   {
     id: 'qimen-stars-gates',
@@ -244,6 +283,14 @@ export const INTERPRETATION_GUIDE_SECTIONS: GuideSection[] = [
       '조합 예시: 천보+개문(지식 사업화), 천보+두문(전문 연구·비공개 기술), 천보+경문景(강의·출판), 천보+생문(교육 수익화), 두문+태음(심층 R&D).',
       '팔신(직부·등사·태음·육합·백호·현무·구지·구천)은 단독 사건 확정보다 구성과 팔문의 작용 양상을 보충하는 정보로 활용합니다.',
     ],
+    relatedTerms: [
+      { id: 'qimen_nine_stars', label: '구성(九星)' },
+      { id: 'qimen_eight_gates', label: '팔문(八門)' },
+      { id: 'qimen_eight_spirits', label: '팔신(八神)' },
+      { id: 'qimen_star_天輔', label: '천보성' },
+      { id: 'qimen_gate_開門', label: '개문' },
+      { id: 'qimen_gate_杜門', label: '두문' },
+    ],
   },
   {
     id: 'qimen-constraints',
@@ -259,6 +306,12 @@ export const INTERPRETATION_GUIDE_SECTIONS: GuideSection[] = [
       '평가 지표: QNI(원국 잠재력 NPI / 발현력 MAI 구분) · QDI(대운) · QYI(행년) → QTI = 0.4·N + 0.35·D + 0.25·Y',
     ],
     caution: '천반간과 지반간의 순서를 바꾸면 기의격이 완전히 달라지며, 구성·팔문·궁·천간의 왕쇠 표를 하나로 혼용해서는 안 됩니다.',
+    relatedTerms: [
+      { id: 'qimen_star_wangsoe', label: '구성 왕쇠(왕상사수폐)' },
+      { id: 'qimen_munbak_ipmyo', label: '문박·입묘·격형' },
+      { id: 'qimen_gueung', label: '기문 구응(救應)' },
+      { id: 'qimen_npi_mai', label: '기문 평가 지수(NPI·MAI·QTI)' },
+    ],
   },
 
   // ==================== YUKIM ====================
@@ -281,6 +334,11 @@ export const INTERPRETATION_GUIDE_SECTIONS: GuideSection[] = [
           ['(기타 중기)', '-', '상강·소설 / 동지·대한', '卯(태충)·寅(공조) / 丑(대길)·子(신후)'],
         ],
       },
+    ],
+    relatedTerms: [
+      { id: 'yukim_jongsingwa', label: '출생 종신과·신명과' },
+      { id: 'yukim_woljang_gasi', label: '월장가시' },
+      { id: 'yukim_sipgan_gigung', label: '십간기궁(十干寄宮)' },
     ],
   },
   {
@@ -308,6 +366,14 @@ export const INTERPRETATION_GUIDE_SECTIONS: GuideSection[] = [
       '구종문: 적극법(원수·중심)·비용법(지일: 일간과 음양 비교)·섭해법·요극법·묘성법(호시·동사엄목)·별책법·팔전법·복음법·반음법.',
       '십이지신(子神后~亥登明) 명칭과 천을귀인 기준 십이천장(귀인~천후)은 별개 층위이므로 반드시 구분해 판독합니다.',
     ],
+    relatedTerms: [
+      { id: 'yukim_sagua_samjeon', label: '사과·삼전' },
+      { id: 'yukim_gujongmun', label: '구종문(九宗門)' },
+      { id: 'yukim_yukchin', label: '육임 육친' },
+      { id: 'yukim_trans_0', label: '초전(發用)' },
+      { id: 'yukim_trans_1', label: '중전(移易)' },
+      { id: 'yukim_trans_2', label: '말전(歸計)' },
+    ],
   },
   {
     id: 'yukim-limits-pilbeop',
@@ -333,6 +399,13 @@ export const INTERPRETATION_GUIDE_SECTIONS: GuideSection[] = [
       '필법부 핵심: 삼전 상생(木→火→土)이라도 일간을 극하는 관귀를 키우면 오히려 부담 증가. 삼전 내부 생극과 일간에 대한 작용을 분리해야 합니다.',
       '공망 해단: 초전 공망(초기 불확실성)·말전 공망(결과 실체화 부족)·관귀 공망(부담 완화). 초전이 공망이어도 중·말전에 보완이 있으면 후속 구응을 봅니다.',
       '평가 지수: LTI = 0.4·LNI(원국) + 0.3·LDI(대운) + 0.3·LYI(행년), 및 LPI(삼전 진행성: 후반 개선형/약화형/중간 회복형).',
+    ],
+    relatedTerms: [
+      { id: 'yukim_bonmyeong_haengnyeon', label: '본명·행년' },
+      { id: 'yukim_eunhado_daeun', label: '삼전 대운(균등·본수가변)' },
+      { id: 'yukim_sehap_wolhap', label: '세합법·월합법' },
+      { id: 'yukim_pilbeopbu', label: '필법부(畢法賦)' },
+      { id: 'yukim_lni_lti', label: '육임 평가 지수(LNI·LPI·LTI)' },
     ],
   },
 ];
