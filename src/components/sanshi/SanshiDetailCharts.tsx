@@ -237,6 +237,7 @@ export const YukimLessonAndTransmissions: React.FC<{
           const upperGen = formatGeneralShort(t.general.name, hanjaMode);
           const lowerGen = generalOfHeaven(lowerBranch);
           const dunganLabel = t.dungan ? formatChar(t.dungan, hanjaMode) : formatPair('공', '空', hanjaMode, true);
+          const isGongmang = t.dungan === null || plot.meta.gongmangBranches.includes(t.branch);
 
           return (
             <div
@@ -244,6 +245,8 @@ export const YukimLessonAndTransmissions: React.FC<{
               style={{
                 borderRight: idx < 2 ? '1px solid #334155' : 'none',
                 borderBottom: '1px solid #334155',
+                background: isGongmang ? '#fef2f2' : '#ffffff',
+                boxShadow: isGongmang ? 'inset 0 0 0 2px #dc2626' : undefined,
               }}
             >
               <div
@@ -273,7 +276,14 @@ export const YukimLessonAndTransmissions: React.FC<{
                   fontSize: '1rem',
                 }}
               >
-                <div style={{ color: '#6d28d9', fontWeight: 700, fontSize: '0.95rem' }}>{dunganLabel}</div>
+                <div style={{ color: isGongmang ? '#b91c1c' : '#6d28d9', fontWeight: 700, fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span>{dunganLabel}</span>
+                  {isGongmang && (
+                    <span style={{ fontSize: '0.66rem', background: '#fee2e2', color: '#b91c1c', padding: '0 4px', borderRadius: '4px', fontWeight: 700 }}>
+                      공망
+                    </span>
+                  )}
+                </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <span style={{ color: '#1d4ed8', fontWeight: 700, minWidth: '28px', textAlign: 'right' }}>
                     {onOpenTerm ? (
@@ -308,12 +318,15 @@ export const YukimLessonAndTransmissions: React.FC<{
           const lowerBranch = l.id === 1 ? earthUnderHeaven(l.upper) : l.lower;
           const lowerGen = generalOfHeaven(lowerBranch);
           const dunganLabel = l.dungan ? formatChar(l.dungan, hanjaMode) : dunganOfHeaven(l.upper);
+          const isGongmang = l.dungan === null || plot.meta.gongmangBranches.includes(l.upper);
 
           return (
             <div
               key={l.id}
               style={{
                 borderRight: idx < 3 ? '1px solid #334155' : 'none',
+                background: isGongmang ? '#fef2f2' : '#ffffff',
+                boxShadow: isGongmang ? 'inset 0 0 0 2px #dc2626' : undefined,
               }}
             >
               <div
@@ -343,7 +356,14 @@ export const YukimLessonAndTransmissions: React.FC<{
                   fontSize: '0.98rem',
                 }}
               >
-                <div style={{ color: '#6d28d9', fontWeight: 700, fontSize: '0.92rem' }}>{dunganLabel}</div>
+                <div style={{ color: isGongmang ? '#b91c1c' : '#6d28d9', fontWeight: 700, fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span>{dunganLabel}</span>
+                  {isGongmang && (
+                    <span style={{ fontSize: '0.64rem', background: '#fee2e2', color: '#b91c1c', padding: '0 4px', borderRadius: '4px', fontWeight: 700 }}>
+                      공망
+                    </span>
+                  )}
+                </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <span style={{ color: '#1d4ed8', fontWeight: 700 }}>
                     {renderGenLink(upperGen, l.general.order)}
