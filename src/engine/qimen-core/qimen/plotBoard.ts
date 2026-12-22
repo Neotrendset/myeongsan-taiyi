@@ -17,7 +17,8 @@ const SIX_JIA_LEADERS: Record<string, string> = {
 const CLOCKWISE_RING = [1, 8, 3, 4, 9, 2, 7, 6];
 const COUNTER_CLOCKWISE_RING = [1, 6, 7, 2, 9, 4, 3, 8];
 
-const EIGHT_SPIRITS = ['直符', '騰蛇', '太陰', '六合', '勾陳', '朱雀', '九地', '九天'];
+const EIGHT_SPIRITS_YANG = ['直符', '騰蛇', '太陰', '六合', '勾陳', '朱雀', '九地', '九天'];
+const EIGHT_SPIRITS_YIN = ['直符', '騰蛇', '太陰', '六合', '白虎', '玄武', '九地', '九天'];
 
 const HOME_STAR: Record<number, string> = {
   1: '天蓬',
@@ -30,8 +31,6 @@ const HOME_STAR: Record<number, string> = {
   6: '天心',
   5: '天禽',
 };
-
-const TUPA_CLOCKWISE_STARS = ['天輔', '天芮', '天心', '天柱', '天沖', '天禽', '天蓬', '天英'];
 
 const HOME_GATE: Record<number, string> = {
   1: '休門',
@@ -133,22 +132,21 @@ export function plotQimenBoard(params: {
     heaven[dstPalace] = earth[srcPalace];
   }
 
-  // Step 4: 팔신 포국
+  // Step 4: 팔신 포국 (양둔: 勾陳·朱雀 시계방향, 음둔: 白虎·玄武 반시계방향)
   const spirit: Record<number, string | null> = { 5: null };
+  const spiritList = isYang ? EIGHT_SPIRITS_YANG : EIGHT_SPIRITS_YIN;
   const spiritRing = isYang ? CLOCKWISE_RING : COUNTER_CLOCKWISE_RING;
   const spiritStartIdx = spiritRing.indexOf(targetPalace);
   for (let i = 0; i < 8; i++) {
-    spirit[spiritRing[mod(spiritStartIdx + i, 8)]] = EIGHT_SPIRITS[i];
+    spirit[spiritRing[mod(spiritStartIdx + i, 8)]] = spiritList[i];
   }
 
-  // Step 5: 구성 포국 (중궁 5는 天任 잔류, 외곽은 tupa_clockwise_ring_stars 순환)
-  const star: Record<number, string> = { 5: '天任' };
-  const jikbuStar = HOME_STAR[leaderPalace];
-  const starArrIdx = TUPA_CLOCKWISE_STARS.indexOf(jikbuStar);
-  const starPalaceIdx = CLOCKWISE_RING.indexOf(targetPalace);
-  for (let i = 0; i < 8; i++) {
-    star[CLOCKWISE_RING[mod(starPalaceIdx + i, 8)]] =
-      TUPA_CLOCKWISE_STARS[mod(starArrIdx + i, 8)];
+  // Step 5: 구성 포국 (新路 진전력 방식: 중궁 포함 9궁 전체 비궁(飛宮))
+  const starShift = targetRawPalace - leaderRawPalace;
+  const star: Record<number, string> = {};
+  for (let p = 1; p <= 9; p++) {
+    const srcHome = mod(p - 1 - starShift, 9) + 1;
+    star[p] = HOME_STAR[srcHome];
   }
 
   // Step 6: 팔문 포국

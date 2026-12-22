@@ -1,4 +1,8 @@
 import type { CalendarInfo, DayBoundary, GanzhiPillar, YearBoundary } from '../types/taiyi';
+import {
+  lunarToSolar as lunarToSolarKst,
+  solarToLunar as solarToLunarKst,
+} from '../engine/qimen-core/calendar/lunarCalendar';
 
 export const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'] as const;
 export const STEMS_KR = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'] as const;
@@ -79,8 +83,8 @@ export function getEquationOfTimeMinutes(year: number, month: number, day: numbe
 }
 
 /**
- * Convert Lunar date (approximate/Intl-assisted) to Solar date if user selects lunar input.
- * Uses binary/day-stepping around the target year using Intl Chinese Calendar.
+ * Convert Lunar date to Solar date.
+ * Uses KST (UTC+9, KASI standard) astronomy for 1900~2100, with Intl fallback outside range.
  */
 export function lunarToSolar(
   lunarYear: number,
@@ -88,6 +92,14 @@ export function lunarToSolar(
   lunarDay: number,
   isLeapMonth: boolean
 ): { year: number; month: number; day: number } {
+  if (lunarYear >= 1900 && lunarYear <= 2100) {
+    try {
+      const solar = lunarToSolarKst(lunarYear, lunarMonth, lunarDay, isLeapMonth);
+      return { year: solar.year, month: solar.month, day: solar.day };
+    } catch {
+      // Fallback to Intl if date is invalid
+    }
+  }
   try {
     const fmt = new Intl.DateTimeFormat('en-US-u-ca-chinese', {
       year: 'numeric',
@@ -119,6 +131,14 @@ export function lunarToSolar(
 }
 
 export function formatLunarDate(year: number, month: number, day: number): string {
+  if (year >= 1900 && year <= 2100) {
+    try {
+      const lunar = solarToLunarKst(year, month, day);
+      return `음력 ${lunar.year}년 ${lunar.isLeapMonth ? '윤' : ''}${lunar.month}월 ${lunar.day}일`;
+    } catch {
+      // Fallback to Intl
+    }
+  }
   try {
     const d = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
     const fmt = new Intl.DateTimeFormat('ko-KR-u-ca-chinese', {

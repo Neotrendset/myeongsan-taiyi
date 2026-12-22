@@ -86,13 +86,19 @@ function scoreToGrade(score: number): {
   return { grade: '대흉', colorHex: '#B71C1C', bgHex: 'rgba(211, 47, 47, 0.24)' };
 }
 
+function normalizeSpiritForLookup(spirit: string | null): string | null {
+  if (spirit === '白虎') return '勾陳';
+  if (spirit === '玄武') return '朱雀';
+  return spirit;
+}
+
 function matchCondition(when: Record<string, any>, p: PalaceData): boolean {
   const h = stripDunGap(p.heaven);
   const e = stripDunGap(p.earth);
   if (when.heaven && when.heaven !== h) return false;
   if (when.earth && when.earth !== e) return false;
   if (when.gate && when.gate !== p.gate) return false;
-  if (when.spirit && when.spirit !== p.spirit) return false;
+  if (when.spirit && when.spirit !== normalizeSpiritForLookup(p.spirit)) return false;
   if (when.star && when.star !== p.star) return false;
   if (when.palace && when.palace !== p.palace) return false;
   return true;
@@ -127,9 +133,10 @@ export function evaluatePalace(
   // 3. 인사 (10%): 팔신 × 자백구성
   let humanAffairDesc: string | null = null;
   let renshiScore = 50;
-  if (p.spirit && humanRows[p.spirit]) {
+  const lookupSpirit = normalizeSpiritForLookup(p.spirit);
+  if (lookupSpirit && humanRows[lookupSpirit]) {
     const colIdx = Math.max(0, Math.min(8, p.purpleWhite - 1));
-    humanAffairDesc = humanRows[p.spirit][colIdx] ?? null;
+    humanAffairDesc = humanRows[lookupSpirit][colIdx] ?? null;
     renshiScore = gradeToScore(humanAffairDesc);
   }
 

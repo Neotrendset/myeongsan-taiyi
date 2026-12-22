@@ -10,6 +10,7 @@ import { formatChar, formatGanzhi, formatGeneralShort } from '../src/engine/sans
 import { buildSanshiAiPrompt } from '../src/engine/sanshi/aiPrompt';
 import { QIMEN_100_PATTERN_ENTRIES, QIMEN_CORE_ENTRIES, YUKIM_CORE_ENTRIES } from '../src/data/sanshiGlossary';
 import { calculateTaiyiChart } from '../src/engine';
+import { lunarToSolar } from '../src/calendar';
 import { analyzeSanshiIntegration } from '../src/engine/research';
 import { exportConsultationsCsv } from '../src/storage/consultationHistory';
 import type { TaiyiInput } from '../src/types/taiyi';
@@ -328,5 +329,24 @@ describe('삼식 통합 엔진 (기문명리 실엔진 연동) 검증', () => {
     expect(allSpirits).toContain('시격');
     expect(destinyChart.destiny!.patterns?.length).toBeGreaterThan(0);
     expect(destinyChart.destiny!.movingSpirits?.biru).toBeTruthy();
+  });
+
+  it('한국 기준 음력 변환(1978-03-03→1978-04-10) 및 新路 진전력 비궁·음둔 팔신이 일치해야 한다', () => {
+    const solar = lunarToSolar(1978, 3, 3, false);
+    expect(solar).toEqual({ year: 1978, month: 4, day: 10 });
+
+    const b1 = plotQimenBoard({
+      unit: 'hour',
+      boardType: 'iphyang',
+      dun: '음둔',
+      guksu: 5,
+      ninePalaceCenter: 2,
+      targetGanzhi: '壬戌',
+    });
+    expect(b1.palaces[5].star).toBe('天輔');
+    expect(b1.palaces[1].star).toBe('天英');
+    expect(b1.palaces[1].spirit).toBe('直符');
+    expect(b1.palaces[9].spirit).toBe('白虎');
+    expect(b1.palaces[4].spirit).toBe('玄武');
   });
 });
