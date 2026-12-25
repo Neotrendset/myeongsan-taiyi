@@ -17,6 +17,15 @@ export interface SchoolProfile {
   description: string;
 }
 
+/**
+ * 현대 일계 기준일: 1900-06-20(JDN 2415191) 甲子일의 적일을 708,010,921로 둔다.
+ * 이 값은 360으로 나눈 나머지가 1이라 甲子일이 60주기의 1이 되고, 360일 주기도 이날 1국에서 시작한다.
+ * 60갑자만으로는 360일 안의 여섯 甲子일 중 어느 날이 첫날인지 정해지지 않아,
+ * 공개 태을 프로그램 kintaiyi의 통종보감 일계와 같은 기준일을 쓴다. (원전 조문으로 확인한 값은 아님)
+ */
+const DAY_EPOCH_JDN = 2415191;
+const DAY_EPOCH_ACCUMULATED = 708010921;
+
 export function getSchoolProfile(school: SchoolId): SchoolProfile {
   return (schoolProfiles as Record<string, SchoolProfile>)[school] ?? schoolProfiles.jinjing;
 }
@@ -55,7 +64,7 @@ export function calculateAccumulation(
   // 3. 적일 (Accumulated Day)
   const accDay = lunar
     ? Math.floor((accMonth * 1447) / 49) + (lunar.day - 1) + profile.dayEpochJulianOffset
-    : accYear * 365 + Math.floor(accYear / 4) + (calendar.julianDay - 2415021) + profile.dayEpochJulianOffset;
+    : DAY_EPOCH_ACCUMULATED + (calendar.julianDay - DAY_EPOCH_JDN) + profile.dayEpochJulianOffset;
 
   // 4. 적시 (Accumulated Hour): (적일 - 1) * 12 + 시지순서(子=1..亥=12) + 유파보정
   const hourBranchOrder = (calendar.hourPillar.index60 % 12) + 1;
@@ -78,7 +87,7 @@ export function calculateAccumulation(
     formulaStr =
       lunar
         ? `⌊(적월 × 1447) / 49⌋ + 음력 일(${lunar.day - 1}) + 보정(${profile.dayEpochJulianOffset}) = ${accDay.toLocaleString()}`
-        : `JDN(${calendar.julianDay}) 기반 상원갑자 누적일 + 보정(${profile.dayEpochJulianOffset}) = ${accDay.toLocaleString()}`;
+        : `${DAY_EPOCH_ACCUMULATED.toLocaleString()} + (JDN ${calendar.julianDay} - ${DAY_EPOCH_JDN}) + 보정(${profile.dayEpochJulianOffset}) = ${accDay.toLocaleString()}`;
   } else if (mode === 'hour') {
     accumulatedNumber = accHour;
     modeLabel = '적시(積時)';
@@ -100,7 +109,10 @@ export function calculateAccumulation(
       formula: formulaStr,
       source: `${profile.hanja} (${profile.name})`,
       verificationStatus: mode === 'year' ? 'source_reviewed' : 'classical_formula',
-      detail: `기준연도 ${profile.baseYear}년 적년 ${profile.baseAccumulatedYear.toLocaleString()}을 기점으로 누적 수를 산출하였습니다.`,
+      detail:
+        !lunar && (mode === 'day' || mode === 'destiny' || mode === 'hour')
+          ? '1900년 6월 20일 甲子일을 60갑자와 360일 주기의 첫날로 삼아 하루에 1씩 누적하였습니다.'
+          : `기준연도 ${profile.baseYear}년 적년 ${profile.baseAccumulatedYear.toLocaleString()}을 기점으로 누적 수를 산출하였습니다.`,
     },
   };
 }

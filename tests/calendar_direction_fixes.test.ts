@@ -166,3 +166,44 @@ describe('저장 시각과 서버', () => {
     expect((await ask({}, {})).status).toBe(501);
   });
 });
+
+describe('현대 일계 기준일(60갑자)', () => {
+  const on = (iso: string, o: Partial<TaiyiInput> = {}) => {
+    const [year, month, day] = iso.split('-').map(Number);
+    return chart({ mode: 'day', year, month, day, ...o });
+  };
+
+  it.each(['1592-05-23', '1900-06-20', '1950-06-25', '2026-12-31', '2027-01-01', '2100-03-01'])(
+    '금경식경 적일의 60주기는 그날 일진 순서와 같다(%s, 甲子=1)',
+    (iso) => {
+      for (const mode of ['day', 'destiny'] as const) {
+        const c = on(iso, { mode });
+        expect(c.accumulatedNumber).toBeGreaterThan(0);
+        expect(c.cycle60).toBe(c.calendar.dayPillar.index60 + 1);
+      }
+    }
+  );
+
+  it('360일 주기는 1900-06-20 甲子일에 1국으로 시작한다', () => {
+    const c = on('1900-06-20');
+    expect(c.calendar.dayPillar.hanja).toBe('甲子');
+    expect([c.cycle360, c.bureau]).toEqual([1, 1]);
+  });
+
+  it.each(['jinjing', 'tongzong', 'taojinge', 'taiyiju'] as const)('새해·윤년·연도 경계 설정에서도 하루에 1씩 늘어난다(%s)', (school) => {
+    for (const yearBoundary of ['source', 'solar', 'lichun', 'dongzhi'] as const) {
+      const acc = Array.from({ length: 460 }, (_, i) => {
+        const d = new Date(Date.UTC(2027, 10, 20 + i)).toISOString().slice(0, 10);
+        return on(d, { school, yearBoundary }).accumulatedNumber;
+      });
+      acc.slice(1).forEach((v, i) => expect(v - acc[i]).toBe(1));
+    }
+  });
+
+  it('시계는 새해를 지나도 한 시진에 1씩 늘고, 60주기가 시주 순서와 같다', () => {
+    const at = (iso: string, hour: number) => on(iso, { mode: 'hour', hour });
+    const seq = [at('2026-12-31', 21), at('2026-12-31', 23), at('2027-01-01', 0), at('2027-01-01', 1)];
+    expect(seq.map((c) => c.accumulatedNumber - seq[0].accumulatedNumber)).toEqual([0, 1, 1, 2]);
+    seq.forEach((c) => expect(c.cycle60).toBe(c.calendar.hourPillar.index60 + 1));
+  });
+});
