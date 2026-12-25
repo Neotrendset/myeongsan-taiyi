@@ -38,8 +38,8 @@
       "name": "금경식경 월계 적월 상수",
       "source": "太乙金鏡式經 卷一",
       "grade": "B",
-      "constants": { "zhangsui": 657, "zhangyue": 8726, "runcha": 20, "miao": 27, "miaofa": 200 },
-      "formula": "A_m = floor((A_y * 8726) / 657) + monthOffset"
+      "constants": { "zhangsui": 657, "zhangyue": 8126, "runcha": 20, "miao": 27, "miaofa": 200 },
+      "formula": "A_m = floor((A_y * 8126) / 657) + monthOffset"
     },
     {
       "rule_id": "TY-ACC-DAY-MODERN",

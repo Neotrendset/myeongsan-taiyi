@@ -8,7 +8,8 @@ import { buildSanshiDirectionComparison, scanSanshiTimingWindow } from '../engin
 import { analyzeSanshiV2, SANSHI_CATEGORY_WEIGHTS } from '../engine/sanshi/integration';
 import type { ConsultationCategory, SanshiDateTime } from '../engine/sanshi/types';
 import type { BoardType, CalendarMode as QimenCalendarMode } from '../engine/qimen-core/types';
-import { deleteConsultation, exportConsultationsCsv, loadConsultations, saveConsultation, updateConsultationOutcome } from '../storage/consultationHistory';
+import { getDateInputError, toSolarInput } from '../calendar';
+import { deleteConsultation, exportConsultationsCsv, formatKstDateTime, loadConsultations, saveConsultation, updateConsultationOutcome } from '../storage/consultationHistory';
 import type { HanjaDisplay, TaiyiInput } from '../types/taiyi';
 import {
   DomainComparisonMatrix,
@@ -334,13 +335,18 @@ function toDateInputValue(dt: SanshiDateTime): string {
   return `${dt.year}-${String(dt.month).padStart(2, '0')}-${String(dt.day).padStart(2, '0')}`;
 }
 
+type SanshiTaiyiMode = 'year' | 'month' | 'day' | 'hour';
+
 export const SanshiIntegrationView: React.FC<{
   input: TaiyiInput;
   onOpenTerm?: (termId: string) => void;
   onChangeInput?: (patch: Partial<TaiyiInput>) => void;
-}> = ({ input, onOpenTerm, onChangeInput }) => {
+}> = ({ input: rawInput, onOpenTerm, onChangeInput }) => {
+  // 기문·육임은 양력 날짜로 계산하므로 음력 입력은 먼저 양력으로 바꾼다.
+  const input = useMemo(() => toSolarInput(rawInput), [rawInput]);
   const openTerm = onOpenTerm ?? (() => {});
   const [category, setCategory] = useState<ConsultationCategory>('business_start');
+  const [taiyiMode, setTaiyiMode] = useState<SanshiTaiyiMode>('year');
   const [qimenCalendarMode, setQimenCalendarMode] = useState<QimenCalendarMode>('civil');
   const [qimenBoardType, setQimenBoardType] = useState<BoardType>('iphyang');
   const [hanjaMode, setHanjaMode] = useState<HanjaDisplay>(input.hanjaDisplay);
@@ -392,13 +398,20 @@ export const SanshiIntegrationView: React.FC<{
     [input.question]
   );
 
+  const birthDateError = useMemo(() => {
+    if (!useSubjectBirth) return null;
+    const [year, month, day] = birthDate.split('-').map(Number);
+    if (!year || !month || !day) return '출생일을 입력해 주세요.';
+    return getDateInputError({ calendarType: birthCalendar, isLeapMonth: birthCalendar === 'lunar' && birthLeap, year, month, day });
+  }, [useSubjectBirth, birthDate, birthCalendar, birthLeap]);
+
   const sanshiRequest = useMemo(() => {
     const [by, bm, bd] = birthDate.split('-').map(Number);
     const [ty, tm, td] = targetDate.split('-').map(Number);
-    const isValidBirth = Boolean(useSubjectBirth && by >= 1900 && by <= 2100 && bm >= 1 && bm <= 12 && bd >= 1 && bd <= 31);
+    const isValidBirth = Boolean(useSubjectBirth && by >= 1900 && by <= 2100 && bm >= 1 && bm <= 12 && bd >= 1 && bd <= 31 && !birthDateError);
     const isValidTarget = Boolean(useSeparateTarget && ty >= 1900 && ty <= 2100 && tm >= 1 && tm <= 12 && td >= 1 && td <= 31);
     return {
-      taiyiBase: input,
+      taiyiBase: { ...input, mode: taiyiMode },
       category,
       question: input.question,
       subjectBirth: isValidBirth
@@ -433,7 +446,7 @@ export const SanshiIntegrationView: React.FC<{
       },
       customWeights: useCustomWeights ? customW : undefined,
     };
-  }, [input, category, qimenCalendarMode, qimenBoardType, yukimDayNightMode, yukimJeomsiOverride, useSubjectBirth, birthCalendar, birthLeap, birthDate, birthHour, useSeparateTarget, targetDate, targetHour, useCustomWeights, customW]);
+  }, [input, taiyiMode, birthDateError, category, qimenCalendarMode, qimenBoardType, yukimDayNightMode, yukimJeomsiOverride, useSubjectBirth, birthCalendar, birthLeap, birthDate, birthHour, useSeparateTarget, targetDate, targetHour, useCustomWeights, customW]);
 
   const result = useMemo(() => analyzeSanshiV2(sanshiRequest), [sanshiRequest]);
   const directionRows = useMemo(() => buildSanshiDirectionComparison(result), [result]);
@@ -456,6 +469,7 @@ export const SanshiIntegrationView: React.FC<{
         yukimVerdict: result.yukim.assessment.verdict,
         optionsSnapshot: {
           categoryKey: category,
+          taiyiMode,
           qimenCalendarMode,
           qimenBoardType,
           yukimDayNightMode,
@@ -479,6 +493,8 @@ export const SanshiIntegrationView: React.FC<{
     }
     const snap = item.sanshi?.optionsSnapshot;
     if (snap) {
+      const savedMode = item.input.mode === 'destiny' ? 'year' : item.input.mode;
+      setTaiyiMode(snap.taiyiMode ?? savedMode);
       if (snap.categoryKey) setCategory(snap.categoryKey as ConsultationCategory);
       if (snap.qimenCalendarMode) setQimenCalendarMode(snap.qimenCalendarMode);
       if (snap.qimenBoardType) setQimenBoardType(snap.qimenBoardType);
@@ -518,7 +534,7 @@ export const SanshiIntegrationView: React.FC<{
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `sanshi-consultations-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `sanshi-consultations-${formatKstDateTime(new Date()).slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -613,7 +629,7 @@ export const SanshiIntegrationView: React.FC<{
                   value={toDateInputValue({ year: input.year, month: input.month, day: input.day, hour: input.hour, minute: input.minute })}
                   onChange={(e) => {
                     const [y, m, d] = e.target.value.split('-').map(Number);
-                    if (y && m && d) onChangeInput({ year: y, month: m, day: d });
+                    if (y && m && d) onChangeInput({ calendarType: 'solar', isLeapMonth: false, year: y, month: m, day: d });
                   }}
                 />
               </div>
@@ -645,6 +661,8 @@ export const SanshiIntegrationView: React.FC<{
                 onClick={() => {
                   const now = new Date();
                   onChangeInput({
+                    calendarType: 'solar',
+                    isLeapMonth: false,
                     year: now.getFullYear(),
                     month: now.getMonth() + 1,
                     day: now.getDate(),
@@ -704,6 +722,20 @@ export const SanshiIntegrationView: React.FC<{
                     {item.label} (태{Math.round(item.taiyi * 100)}·기{Math.round(item.qimen * 100)}·육{Math.round(item.yukim * 100)})
                   </option>
                 ))}
+              </select>
+            </div>
+            <div>
+              <label className="form-label" htmlFor="sanshi-taiyi-mode">태을 기준 판</label>
+              <select
+                id="sanshi-taiyi-mode"
+                className="form-select"
+                value={taiyiMode}
+                onChange={(e) => setTaiyiMode(e.target.value as SanshiTaiyiMode)}
+              >
+                <option value="year">세계 (한 해)</option>
+                <option value="month">월계 (한 달)</option>
+                <option value="day">일계 (하루)</option>
+                <option value="hour">시계 (두 시간)</option>
               </select>
             </div>
             <div>
@@ -798,6 +830,11 @@ export const SanshiIntegrationView: React.FC<{
               <input type="checkbox" checked={useSubjectBirth} onChange={(e) => setUseSubjectBirth(e.target.checked)} />
               <span>출생일시 반영 (인도명법·육임 변체문)</span>
             </label>
+            {birthDateError && (
+              <span role="alert" style={{ color: '#b91c1c', fontWeight: 600 }}>
+                {birthDateError} 출생일시는 계산에 넣지 않았습니다.
+              </span>
+            )}
             {useSubjectBirth && (
               <span style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
                 <select

@@ -98,7 +98,7 @@ export async function fetchCloudCases(): Promise<SavedConsultation[]> {
   }
 }
 
-export async function requestAiInterpretation(prompt: string): Promise<{
+export async function requestAiInterpretation(prompt: string, accessCode: string): Promise<{
   ok: boolean;
   text?: string;
   model?: string;
@@ -107,7 +107,8 @@ export async function requestAiInterpretation(prompt: string): Promise<{
   try {
     const res = await fetch('/api/v1/interpret', {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      // 헤더에는 한글을 넣을 수 없으므로 접근 코드는 영문·숫자로 정한다.
+      headers: { 'content-type': 'application/json', 'x-access-code': accessCode },
       body: JSON.stringify({ prompt }),
     });
     const data = (await res.json()) as { ok?: boolean; text?: string; model?: string; error?: string; message?: string };

@@ -1,3 +1,4 @@
+import { QIMEN_TO_TAIYI_PALACE } from '../math';
 import { analyzeSanshiV2 } from './integration';
 import type { SanshiInput, SanshiIntegratedAnalysis } from './types';
 
@@ -57,14 +58,16 @@ export function buildSanshiDirectionComparison(analysis: SanshiIntegratedAnalysi
     const yukimLabel =
       yukimAvgRaw >= 1.5 ? '길' : yukimAvgRaw <= -1.5 ? '흉' : '평';
 
+    // 표의 palace는 기문(낙서) 번호이므로 같은 방위의 태을 궁 번호로 바꿔 견준다.
+    const taiyiPalace = QIMEN_TO_TAIYI_PALACE[palace];
     const taiyiMarkers: string[] = [];
-    if (taiyi.taiyiPalace === palace) taiyiMarkers.push('태을궁');
-    if (taiyi.counts.hostGeneral === palace) taiyiMarkers.push('주장');
-    if (taiyi.counts.guestGeneral === palace) taiyiMarkers.push('객장');
-    if (taiyi.gates.directPalace === palace) taiyiMarkers.push(`직문(${taiyi.gates.directGateName})`);
+    if (taiyi.taiyiPalace === taiyiPalace) taiyiMarkers.push('태을궁');
+    if (taiyi.counts.hostGeneral === taiyiPalace) taiyiMarkers.push('주장');
+    if (taiyi.counts.guestGeneral === taiyiPalace) taiyiMarkers.push('객장');
+    if (taiyi.gates.directPalace === taiyiPalace) taiyiMarkers.push(`직문(${taiyi.gates.directGateName})`);
 
     const taiyiBonus =
-      taiyi.taiyiPalace === palace || taiyi.counts.hostGeneral === palace ? 5 : 0;
+      taiyi.taiyiPalace === taiyiPalace || taiyi.counts.hostGeneral === taiyiPalace ? 5 : 0;
     const combinedScore = Math.min(100, Math.round(qimenScore * 0.55 + yukimNorm * 0.45 + taiyiBonus));
 
     const consensus: SanshiDirectionRow['consensus'] =

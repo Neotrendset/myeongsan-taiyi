@@ -1,16 +1,19 @@
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
-  DB?: {
-    prepare(query: string): {
-      bind(...values: unknown[]): {
-        all<T = Record<string, unknown>>(): Promise<{ results: T[] }>;
-        run(): Promise<{ success: boolean }>;
-      };
-      all<T = Record<string, unknown>>(): Promise<{ results: T[] }>;
-    };
-  };
+  DB?: unknown;
   GEMINI_API_KEY?: string;
   OPENAI_API_KEY?: string;
+  /** AI 해설을 쓸 사람에게만 알려 주는 접근 코드. 없으면 AI 해설을 열지 않는다. */
+  AI_ACCESS_CODE?: string;
+}
+
+const MAX_PROMPT_LENGTH = 20000;
+
+async function sameSecret(a: string, b: string): Promise<boolean> {
+  const digest = async (v: string) =>
+    new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)));
+  const [x, y] = await Promise.all([digest(a), digest(b)]);
+  return x.reduce((diff, byte, i) => diff | (byte ^ y[i]), 0) === 0;
 }
 
 function jsonResponse(data: unknown, status = 200): Response {
@@ -35,78 +38,31 @@ export default {
       });
     }
 
-    if (url.pathname === '/api/v1/cases' && request.method === 'GET') {
-      if (!env.DB) {
-        return jsonResponse({ cases: [], storage: 'local_only' });
-      }
-      const { results } = await env.DB.prepare(
-        'SELECT id, title, category, question, composite_score, overall_verdict, taiyi_verdict, qimen_verdict, yukim_verdict, actual_outcome, summary, input_json, created_at FROM sanshi_cases ORDER BY created_at DESC LIMIT 200'
-      ).all();
-      return jsonResponse({ cases: results, storage: 'd1' });
-    }
-
-    if (url.pathname === '/api/v1/cases' && request.method === 'POST') {
-      if (!env.DB) {
-        return jsonResponse({ error: 'D1_NOT_CONFIGURED' }, 501);
-      }
-      const body = (await request.json()) as {
-        id?: string;
-        title?: string;
-        category?: string;
-        question?: string;
-        compositeScore?: number;
-        overallVerdict?: string;
-        taiyiVerdict?: string;
-        qimenVerdict?: string;
-        yukimVerdict?: string;
-        actualOutcome?: string;
-        summary?: string;
-        input?: unknown;
-        createdAt?: string;
-      };
-      const id = body.id || `cons-${Date.now()}`;
-      const createdAt = body.createdAt || new Date().toISOString().slice(0, 16).replace('T', ' ');
-      await env.DB.prepare(
-        `INSERT OR REPLACE INTO sanshi_cases
-         (id, title, category, question, composite_score, overall_verdict, taiyi_verdict, qimen_verdict, yukim_verdict, actual_outcome, summary, input_json, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-      )
-        .bind(
-          id,
-          body.title ?? '삼식 통합 상담',
-          body.category ?? '',
-          body.question ?? '',
-          body.compositeScore ?? 0,
-          body.overallVerdict ?? '',
-          body.taiyiVerdict ?? '',
-          body.qimenVerdict ?? '',
-          body.yukimVerdict ?? '',
-          body.actualOutcome ?? null,
-          body.summary ?? '',
-          JSON.stringify(body.input ?? {}),
-          createdAt
-        )
-        .run();
-      return jsonResponse({ ok: true, id, createdAt });
-    }
-
-    if (url.pathname.startsWith('/api/v1/cases/') && request.method === 'PATCH') {
-      if (!env.DB) {
-        return jsonResponse({ error: 'D1_NOT_CONFIGURED' }, 501);
-      }
-      const id = decodeURIComponent(url.pathname.slice('/api/v1/cases/'.length));
-      const body = (await request.json()) as { actualOutcome?: string };
-      await env.DB.prepare('UPDATE sanshi_cases SET actual_outcome = ? WHERE id = ?')
-        .bind(body.actualOutcome ?? null, id)
-        .run();
-      return jsonResponse({ ok: true, id });
+    // 로그인 기능이 생기기 전까지 상담 기록 API는 닫아 둔다. (고객 상담 내용이 공개되는 것을 막기 위함)
+    if (url.pathname === '/api/v1/cases' || url.pathname.startsWith('/api/v1/cases/')) {
+      return jsonResponse({ error: 'CASES_API_DISABLED' }, 403);
     }
 
     if (url.pathname === '/api/v1/interpret' && request.method === 'POST') {
+      if (env.GEMINI_API_KEY || env.OPENAI_API_KEY) {
+        if (!env.AI_ACCESS_CODE) {
+          return jsonResponse(
+            { error: 'AI_ACCESS_CODE_NOT_CONFIGURED', message: '접근 코드(AI_ACCESS_CODE)가 설정되지 않아 서버 AI 해설을 열지 않았습니다.' },
+            503
+          );
+        }
+        if (!(await sameSecret(request.headers.get('x-access-code') ?? '', env.AI_ACCESS_CODE))) {
+          return jsonResponse({ error: 'INVALID_ACCESS_CODE', message: '접근 코드가 맞지 않습니다.' }, 401);
+        }
+      }
+
       const body = (await request.json()) as { prompt?: string };
       const prompt = body.prompt?.trim();
       if (!prompt) {
         return jsonResponse({ error: 'PROMPT_REQUIRED' }, 400);
+      }
+      if (prompt.length > MAX_PROMPT_LENGTH) {
+        return jsonResponse({ error: 'PROMPT_TOO_LONG', message: '요청 내용이 너무 깁니다.' }, 413);
       }
 
       if (env.GEMINI_API_KEY) {

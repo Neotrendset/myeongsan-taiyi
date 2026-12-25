@@ -266,6 +266,29 @@ body {
   background: #e6dfd1;
 }
 
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.date-error {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 0.86rem;
+}
+
+.form-hint {
+  margin: 0 0 10px;
+  color: #92400e;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
 .summary-strip {
   margin-top: 16px;
   background: var(--bg-ink);
@@ -406,6 +429,10 @@ body {
 }
 
 @media (max-width: 860px) {
+  .btn-primary,
+  .btn-secondary {
+    min-height: 40px;
+  }
   .top-header {
     padding: 10px 14px;
   }

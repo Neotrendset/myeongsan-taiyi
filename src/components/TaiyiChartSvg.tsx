@@ -1,5 +1,5 @@
 import React from 'react';
-import { getPalaceInfo, GRID_ORDER, SIXTEEN_SPIRITS } from '../engine/math';
+import { getPalaceInfo, GRID_ORDER, ringAngleDeg, SIXTEEN_SPIRITS } from '../engine/math';
 import type { HanjaDisplay, RuleTrace, TaiyiChartResult } from '../types/taiyi';
 
 export interface LocationInspection {
@@ -61,7 +61,7 @@ export const TaiyiChartSvg: React.FC<TaiyiChartSvgProps> = ({ chart, onSelectTra
 
         {/* 16-Spirit Outer Ring Sectors */}
         {SIXTEEN_SPIRITS.map((sp, idx) => {
-          const baseAngleDeg = orientation === 'southTop' ? sp.angleDeg - 90 : sp.angleDeg + 90;
+          const baseAngleDeg = ringAngleDeg(sp.angleDeg, orientation);
           const stepDeg = 22.5;
           const a1 = ((baseAngleDeg - stepDeg / 2) * Math.PI) / 180;
           const a2 = ((baseAngleDeg + stepDeg / 2) * Math.PI) / 180;
