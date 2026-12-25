@@ -1,4 +1,5 @@
 import type { TaiyiChartResult, TaiyiInput } from '../types/taiyi';
+import { toSolarInput } from '../calendar';
 import { analyzeSanshiV2 } from './sanshi/integration';
 import type { SanshiIntegratedAnalysis } from './sanshi/types';
 
@@ -46,7 +47,8 @@ export interface SanshiIntegratedResult {
   v2: SanshiIntegratedAnalysis;
 }
 
-export function analyzeSanshiIntegration(input: TaiyiInput): SanshiIntegratedResult {
+export function analyzeSanshiIntegration(rawInput: TaiyiInput): SanshiIntegratedResult {
+  const input = toSolarInput(rawInput);
   const v2 = analyzeSanshiV2({
     taiyiBase: input,
     category: 'business_start',

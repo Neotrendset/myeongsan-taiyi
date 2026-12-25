@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Check, Copy, Download, Sparkles, Wand2, X } from 'lucide-react';
 import { buildSanshiAiPrompt, type AiPromptAudience } from '../../engine/sanshi/aiPrompt';
 import type { SanshiIntegratedAnalysis } from '../../engine/sanshi/types';
+import { formatKstDateTime } from '../../storage/consultationHistory';
 import { requestAiInterpretation } from '../../storage/sanshiCloudApi';
 
 interface SanshiAiPromptModalProps {
@@ -17,6 +18,7 @@ export const SanshiAiPromptModal: React.FC<SanshiAiPromptModalProps> = ({
 }) => {
   const [audience, setAudience] = useState<AiPromptAudience>('client');
   const [copied, setCopied] = useState(false);
+  const [accessCode, setAccessCode] = useState('');
   const [aiLoading, setAiLoading] = useState(false);
   const [aiResult, setAiResult] = useState<{ text: string; model?: string } | null>(null);
   const [aiError, setAiError] = useState<string | null>(null);
@@ -29,7 +31,7 @@ export const SanshiAiPromptModal: React.FC<SanshiAiPromptModalProps> = ({
   const handleGenerateAi = async () => {
     setAiLoading(true);
     setAiError(null);
-    const res = await requestAiInterpretation(generatedPrompt);
+    const res = await requestAiInterpretation(generatedPrompt, accessCode.trim());
     setAiLoading(false);
     if (res.ok && res.text) {
       setAiResult({ text: res.text, model: res.model });
@@ -53,7 +55,7 @@ export const SanshiAiPromptModal: React.FC<SanshiAiPromptModalProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `sanshi-ai-prompt-${new Date().toISOString().slice(0, 10)}.${ext}`;
+    a.download = `sanshi-ai-prompt-${formatKstDateTime(new Date()).slice(0, 10)}.${ext}`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -112,6 +114,16 @@ export const SanshiAiPromptModal: React.FC<SanshiAiPromptModalProps> = ({
             </button>
           </div>
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            <input
+              type="password"
+              className="form-input"
+              style={{ width: '130px' }}
+              value={accessCode}
+              onChange={(e) => setAccessCode(e.target.value)}
+              placeholder="AI 접근 코드"
+              aria-label="AI 접근 코드"
+              autoComplete="off"
+            />
             <button type="button" className="btn-primary" onClick={handleGenerateAi} disabled={aiLoading}>
               <Wand2 size={14} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
               {aiLoading ? 'AI 해설 생성 중...' : '서버 AI 해설 생성'}

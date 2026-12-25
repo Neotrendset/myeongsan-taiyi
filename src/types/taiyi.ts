@@ -63,6 +63,10 @@ export interface CalendarInfo {
   solarTerm: string;
   isYangSolarHalf: boolean; // true if between Winter Solstice and Summer Solstice
   taiyiYearUsed: number;
+  /** 입춘에 바뀌는 해. 연주·월주와 월계 적월의 기준 (연도 경계 설정과 무관) */
+  solarTermYear: number;
+  /** 자시(23시)가 시작됐지만 일진은 아직 바뀌지 않은 때 1, 그 외 0 */
+  hourDayOffset: 0 | 1;
 }
 
 export interface PalaceInfo {

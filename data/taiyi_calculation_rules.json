@@ -38,15 +38,16 @@
       "name": "금경식경 월계 적월 상수",
       "source": "太乙金鏡式經 卷一",
       "grade": "B",
-      "constants": { "zhangsui": 657, "zhangyue": 8726, "runcha": 20, "miao": 27, "miaofa": 200 },
-      "formula": "A_m = floor((A_y * 8726) / 657) + monthOffset"
+      "constants": { "zhangsui": 657, "zhangyue": 8126, "runcha": 20, "miao": 27, "miaofa": 200 },
+      "formula": "A_m = floor((A_y * 8126) / 657) + monthOffset"
     },
     {
       "rule_id": "TY-ACC-DAY-MODERN",
       "name": "현대 등가 적일 (JDN 기준)",
       "source": "현대 천문·역법 기준일 변환",
       "grade": "B",
-      "formula": "A_d = A_{d,ref} + JDN(t) - JDN(t_{ref})"
+      "reference": { "date": "1900-06-20", "ganzhi": "甲子", "jdn": 2415191, "accumulatedDay": 708010921 },
+      "formula": "A_d = 708010921 + JDN(t) - 2415191 + dayOffset"
     },
     {
       "rule_id": "TY-ACC-HOUR-TONGZONG",

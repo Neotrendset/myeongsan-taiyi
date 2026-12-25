@@ -1,11 +1,12 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { BookmarkPlus, ChevronDown, ChevronUp, Info, RotateCcw, Sparkles, Trash2 } from 'lucide-react';
 import { BottomAnalysisTabs, DestinySummaryCard, RightComparisonPanel } from './components/AnalysisPanels';
 import { GlossaryDrawer, TermLink } from './components/GlossaryShared';
 import { NumericField } from './components/NumericField';
 import { TaiyiChartSvg, type LocationInspection } from './components/TaiyiChartSvg';
+import { getDateInputError } from './calendar';
 import { calculateTaiyiChart } from './engine';
-import { deleteConsultation, importConsultationsJson, loadConsultations, saveConsultation, type SavedConsultation } from './storage/consultationHistory';
+import { deleteConsultation, formatKstDateTime, importConsultationsJson, loadConsultations, saveConsultation, type SavedConsultation } from './storage/consultationHistory';
 import type {
   CalendarMode,
   ChartOrientation,
@@ -50,15 +51,21 @@ const REGION_PRESETS: Record<string, { lon: number; lat: number; tz: number }> =
   '미국 (뉴욕)': { lon: -74.006, lat: 40.7128, tz: -5 },
 };
 
-const INITIAL_INPUT: TaiyiInput = {
+function currentDateFields(): Pick<TaiyiInput, 'calendarType' | 'isLeapMonth' | 'year' | 'month' | 'day' | 'hour' | 'minute'> {
+  const now = new Date();
+  return {
+    calendarType: 'solar',
+    isLeapMonth: false,
+    year: now.getFullYear(),
+    month: now.getMonth() + 1,
+    day: now.getDate(),
+    hour: now.getHours(),
+    minute: now.getMinutes(),
+  };
+}
+
+const INITIAL_SETTINGS: Omit<TaiyiInput, keyof ReturnType<typeof currentDateFields>> = {
   mode: 'year',
-  calendarType: 'solar',
-  isLeapMonth: false,
-  year: 2026,
-  month: 12,
-  day: 17,
-  hour: 16,
-  minute: 56,
   gender: 'male',
   region: '대한민국 (서울)',
   longitude: 126.978,
@@ -81,7 +88,7 @@ const INITIAL_INPUT: TaiyiInput = {
 
 export function App() {
   const [activeView, setActiveView] = useState<ActiveView>('year');
-  const [input, setInput] = useState<TaiyiInput>(INITIAL_INPUT);
+  const [input, setInput] = useState<TaiyiInput>(() => ({ ...INITIAL_SETTINGS, ...currentDateFields() }));
   const [selectedTrace, setSelectedTrace] = useState<RuleTrace | null>(null);
   const [locationInspection, setLocationInspection] = useState<LocationInspection | null>(null);
   const [mobileSettingsOpen, setMobileSettingsOpen] = useState<boolean>(false);
@@ -115,7 +122,12 @@ export function App() {
   const [savedConsultations, setSavedConsultations] = useState<SavedConsultation[]>(() => loadConsultations());
   const [saveTitle, setSaveTitle] = useState('');
 
-  const chart = useMemo(() => calculateTaiyiChart(input), [input]);
+  // 달력에 없는 날짜면 계산을 멈추고, 마지막으로 올바랐던 날짜의 결과를 그대로 둔다.
+  const dateError = useMemo(() => getDateInputError(input), [input]);
+  const lastValidInput = useRef(input);
+  if (!dateError) lastValidInput.current = input;
+  const calcInput = lastValidInput.current;
+  const chart = useMemo(() => calculateTaiyiChart(calcInput), [calcInput]);
 
   const handleModeSwitch = (view: ActiveView) => {
     setActiveView(view);
@@ -138,16 +150,7 @@ export function App() {
   };
 
   const handleSetNow = () => {
-    const now = new Date();
-    setInput((prev) => ({
-      ...prev,
-      calendarType: 'solar',
-      year: now.getFullYear(),
-      month: now.getMonth() + 1,
-      day: now.getDate(),
-      hour: now.getHours(),
-      minute: now.getMinutes(),
-    }));
+    setInput((prev) => ({ ...prev, ...currentDateFields() }));
   };
 
   const isChartView =
@@ -231,18 +234,23 @@ export function App() {
 
       {/* Main Content */}
       <main className="main-container">
+        {dateError && (
+          <div role="alert" className="date-error no-print">
+            <strong>{dateError}</strong> 날짜를 고칠 때까지 바로 전의 올바른 날짜로 계산한 결과를 보여 드립니다.
+          </div>
+        )}
         <Suspense fallback={<div className="card" style={{ textAlign: 'center', padding: '40px' }}>모듈을 불러오는 중...</div>}>
           {activeView === 'schools' ? (
-            <SchoolComparisonView input={input} />
+            <SchoolComparisonView input={calcInput} />
           ) : activeView === 'period' ? (
-            <PeriodAnalysisView input={input} />
+            <PeriodAnalysisView input={calcInput} />
           ) : activeView === 'bureau144' ? (
             <Bureau144ExplorerView />
           ) : activeView === 'history' ? (
-            <HistoricalCasesView input={input} />
+            <HistoricalCasesView input={calcInput} />
           ) : activeView === 'sanshi' ? (
             <SanshiIntegrationView
-              input={input}
+              input={calcInput}
               onOpenTerm={openGlossaryTerm}
               onChangeInput={(patch) => setInput((prev) => ({ ...prev, ...patch }))}
             />
@@ -380,6 +388,12 @@ export function App() {
                       />
                     </div>
                   </div>
+
+                  {input.calendarType === 'lunar' && input.year < 1900 && (
+                    <p className="form-hint">
+                      1900년 이전의 음력은 윤달 위치가 옛 기록과 다를 수 있습니다. 양력 날짜를 아시면 양력으로 넣어 주세요.
+                    </p>
+                  )}
 
                   {input.mode === 'destiny' && (
                     <div className="form-group">
@@ -546,6 +560,7 @@ export function App() {
                   <button
                     type="button"
                     className="btn-primary"
+                    disabled={Boolean(dateError)}
                     onClick={() => {
                       setSelectedTrace(chart.traces[0] ?? null);
                       setMobileSettingsOpen(false);
@@ -569,7 +584,7 @@ export function App() {
                               const url = URL.createObjectURL(blob);
                               const a = document.createElement('a');
                               a.href = url;
-                              a.download = `mtas-consultations-${new Date().toISOString().slice(0, 10)}.json`;
+                              a.download = `mtas-consultations-${formatKstDateTime(new Date()).slice(0, 10)}.json`;
                               a.click();
                               URL.revokeObjectURL(url);
                             }}
@@ -610,6 +625,7 @@ export function App() {
                         type="button"
                         className="btn-secondary"
                         style={{ flexShrink: 0 }}
+                        disabled={Boolean(dateError)}
                         onClick={() => {
                           const title =
                             saveTitle.trim() ||
@@ -827,7 +843,7 @@ export function App() {
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center', fontSize: '0.82rem' }}>
                   <span>360주기: <strong>{chart.cycle360}</strong></span>
                   <span>24주기: <strong>{chart.taiyiCycle24}</strong></span>
-                  <span>{chart.calendar.lunarText}</span>
+                  <span>{chart.calendar.lunarText}{chart.calendar.solarDate.year < 1900 && ' (참고)'}</span>
                 </div>
               </div>
             )}
@@ -835,7 +851,7 @@ export function App() {
             {/* Bottom Tabs */}
             <BottomAnalysisTabs
               chart={chart}
-              input={input}
+              input={calcInput}
               selectedTrace={selectedTrace}
               onSelectTrace={setSelectedTrace}
             />

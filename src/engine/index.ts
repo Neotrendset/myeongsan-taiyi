@@ -1,5 +1,5 @@
 import classicalSamples from '../../data/classical_144_samples.json';
-import { getCalendarInfo } from '../calendar';
+import { clampToExistingDate, getCalendarInfo } from '../calendar';
 import type { RuleTrace, SchoolId, TaiyiChartResult, TaiyiInput, TaiyiMode } from '../types/taiyi';
 import { calculateAccumulation, getSchoolProfile } from './accumulation';
 import { calculateBureauAndDun } from './bureau';
@@ -208,7 +208,7 @@ export function analyzePeriodFlow(
       y = Math.floor(totalM / 12);
       m = (totalM % 12) + 1;
     }
-    const chart = calculateTaiyiChart({ ...baseInput, mode, year: y, month: m });
+    const chart = calculateTaiyiChart(clampToExistingDate({ ...baseInput, mode, year: y, month: m }));
     items.push({
       label: mode === 'year' ? `${y}년` : `${y}.${String(m).padStart(2, '0')}`,
       year: y,

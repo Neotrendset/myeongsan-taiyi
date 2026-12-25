@@ -1,4 +1,5 @@
 import classicalSamples from '../../data/classical_144_samples.json';
+import { makePillar } from '../calendar';
 import type { CalendarInfo, DunType, SpiritPlacement } from '../types/taiyi';
 import { getSpiritByOrder, getSpiritByPosition, mod1 } from './math';
 
@@ -65,7 +66,7 @@ export function calculateSpirits(params: {
   // 4. 태세 (太歲)
   const pillar =
     mode === 'year'
-      ? calendar.yearPillar
+      ? makePillar(calendar.taiyiYearUsed - 1984) // 적년과 같은 해의 간지
       : mode === 'month'
         ? calendar.monthPillar
         : mode === 'hour'

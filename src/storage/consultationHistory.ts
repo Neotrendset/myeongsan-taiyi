@@ -9,6 +9,7 @@ export interface SanshiSnapshot {
   yukimVerdict: string;
   actualOutcome?: string;
   optionsSnapshot?: {
+    taiyiMode?: 'year' | 'month' | 'day' | 'hour';
     categoryKey?: string;
     qimenCalendarMode?: 'civil' | 'jinjeon';
     qimenBoardType?: 'iphyang' | 'jwasan';
@@ -31,6 +32,11 @@ export interface SavedConsultation {
   sanshi?: SanshiSnapshot;
 }
 
+/** 한국 시각 'YYYY-MM-DD HH:mm' */
+export function formatKstDateTime(date: Date): string {
+  return new Date(date.getTime() + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ');
+}
+
 const STORAGE_KEY = 'mtas_saved_consultations_v1';
 
 export function loadConsultations(): SavedConsultation[] {
@@ -48,7 +54,7 @@ export function saveConsultation(item: Omit<SavedConsultation, 'id' | 'savedAt'>
   const entry: SavedConsultation = {
     ...item,
     id: `cons-${Date.now()}`,
-    savedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+    savedAt: formatKstDateTime(new Date()),
   };
   const next = [entry, ...current].slice(0, 500);
   try {

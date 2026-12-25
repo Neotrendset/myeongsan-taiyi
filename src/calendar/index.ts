@@ -1,5 +1,6 @@
-import type { CalendarInfo, DayBoundary, GanzhiPillar, YearBoundary } from '../types/taiyi';
+import type { CalendarInfo, DayBoundary, GanzhiPillar, TaiyiInput, YearBoundary } from '../types/taiyi';
 import {
+  getLunarLeapMonth,
   lunarToSolar as lunarToSolarKst,
   solarToLunar as solarToLunarKst,
 } from '../engine/qimen-core/calendar/lunarCalendar';
@@ -82,9 +83,40 @@ export function getEquationOfTimeMinutes(year: number, month: number, day: numbe
   return 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
 }
 
+/** Date.UTC는 0~99년을 1900년대로 바꾸므로 연도를 따로 지정한다. */
+function utcDate(year: number, month: number, day: number): Date {
+  const d = new Date(Date.UTC(2000, 0, 1));
+  d.setUTCFullYear(year, month - 1, day);
+  return d;
+}
+
+interface IntlLunar {
+  year: number;
+  month: number;
+  day: number;
+  isLeapMonth: boolean;
+}
+
+function intlLunarFormatter(): Intl.DateTimeFormat {
+  return new Intl.DateTimeFormat('en-US-u-ca-chinese', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' });
+}
+
+function readIntlLunar(fmt: Intl.DateTimeFormat, d: Date): IntlLunar {
+  const parts = fmt.formatToParts(d);
+  const get = (type: string) => parts.find((p) => (p.type as string) === type)?.value;
+  const month = get('month') ?? '';
+  return {
+    year: parseInt(get('relatedYear') ?? get('year') ?? '0', 10),
+    month: parseInt(month.replace(/[^0-9]/g, ''), 10),
+    day: parseInt(get('day') ?? '', 10),
+    isLeapMonth: month.includes('bis'),
+  };
+}
+
 /**
  * Convert Lunar date to Solar date.
  * Uses KST (UTC+9, KASI standard) astronomy for 1900~2100, with Intl fallback outside range.
+ * 존재하지 않는 음력 날짜(없는 윤달, 29일까지인 달의 30일 등)는 오류를 던진다.
  */
 export function lunarToSolar(
   lunarYear: number,
@@ -93,41 +125,76 @@ export function lunarToSolar(
   isLeapMonth: boolean
 ): { year: number; month: number; day: number } {
   if (lunarYear >= 1900 && lunarYear <= 2100) {
+    const solar = lunarToSolarKst(lunarYear, lunarMonth, lunarDay, isLeapMonth);
+    return { year: solar.year, month: solar.month, day: solar.day };
+  }
+  const fmt = intlLunarFormatter();
+  // Start searching from Jan 15 of lunarYear
+  const start = utcDate(lunarYear, 1, 15).getTime();
+  for (let offset = 0; offset < 420; offset++) {
+    const d = new Date(start + offset * 86400000);
+    const l = readIntlLunar(fmt, d);
+    if (l.year === lunarYear && l.month === lunarMonth && l.day === lunarDay && l.isLeapMonth === isLeapMonth) {
+      return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
+    }
+  }
+  throw new Error(`음력 ${lunarYear}년 ${isLeapMonth ? '윤' : ''}${lunarMonth}월 ${lunarDay}일은 없는 날짜입니다.`);
+}
+
+type DateFields = Pick<TaiyiInput, 'calendarType' | 'isLeapMonth' | 'year' | 'month' | 'day'>;
+
+/** 입력한 날짜가 달력에 없으면 안내 문구를, 있으면 null을 돌려준다. */
+export function getDateInputError(input: DateFields): string | null {
+  if (input.calendarType === 'lunar') {
     try {
-      const solar = lunarToSolarKst(lunarYear, lunarMonth, lunarDay, isLeapMonth);
-      return { year: solar.year, month: solar.month, day: solar.day };
-    } catch {
-      // Fallback to Intl if date is invalid
+      lunarToSolar(input.year, input.month, input.day, input.isLeapMonth);
+      return null;
+    } catch (err) {
+      return err instanceof Error ? err.message : '음력 날짜를 확인해 주세요.';
     }
   }
-  try {
-    const fmt = new Intl.DateTimeFormat('en-US-u-ca-chinese', {
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric',
-    });
-    // Start searching from Jan 15 of lunarYear
-    const startDate = new Date(Date.UTC(lunarYear, 0, 15));
-    for (let offset = 0; offset < 420; offset++) {
-      const d = new Date(startDate.getTime() + offset * 86400000);
-      const parts = fmt.formatToParts(d);
-      const rYearStr = parts.find((p) => (p.type as string) === 'relatedYear')?.value ?? parts.find((p) => p.type === 'year')?.value;
-      const mStr = parts.find((p) => p.type === 'month')?.value ?? '';
-      const dStr = parts.find((p) => p.type === 'day')?.value ?? '';
+  const d = utcDate(input.year, input.month, input.day);
+  return d.getUTCMonth() + 1 === input.month && d.getUTCDate() === input.day
+    ? null
+    : `양력 ${input.year}년 ${input.month}월 ${input.day}일은 없는 날짜입니다.`;
+}
 
-      const rYear = parseInt(rYearStr || '0', 10);
-      const isLeap = mStr.includes('bis');
-      const mNum = parseInt(mStr.replace(/[^0-9]/g, ''), 10);
-      const dNum = parseInt(dStr, 10);
+/** 그 달에 없는 날이면 말일로, 없는 윤달이면 평달로 맞춘다. (여러 달·해를 훑는 기간 분석용) */
+export function clampToExistingDate<T extends DateFields>(input: T): T {
+  const candidates = [input.isLeapMonth, false].flatMap((isLeapMonth) =>
+    [0, 1, 2, 3].map((back) => ({ ...input, isLeapMonth, day: input.day - back }))
+  );
+  return candidates.find((c) => c.day >= 1 && getDateInputError(c) === null) ?? input;
+}
 
-      if (rYear === lunarYear && mNum === lunarMonth && dNum === lunarDay && isLeap === isLeapMonth) {
-        return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
-      }
-    }
-  } catch {
-    // Fallback if Intl chinese calendar is unavailable
+/** 음력 입력을 같은 날의 양력 입력으로 바꾼다. */
+export function toSolarInput<T extends DateFields>(input: T): T {
+  if (input.calendarType !== 'lunar') return input;
+  const solar = lunarToSolar(input.year, input.month, input.day, input.isLeapMonth);
+  return { ...input, ...solar, calendarType: 'solar', isLeapMonth: false };
+}
+
+/** 율리우스일이 속한 음력 해, 그해 정월부터 센 달 순서(윤달 포함, 1부터), 음력 날짜 */
+export function getLunarMonthPosition(julianDay: number): { year: number; monthOrdinal: number; day: number } {
+  const DAY_MS = 86400000;
+  const date = new Date((julianDay - 2440588) * DAY_MS);
+  const y = date.getUTCFullYear();
+  if (y > 1900 && y <= 2100) {
+    const l = solarToLunarKst(y, date.getUTCMonth() + 1, date.getUTCDate());
+    const leap = getLunarLeapMonth(l.year);
+    const afterLeap = leap !== null && (l.month > leap || l.isLeapMonth);
+    return { year: l.year, monthOrdinal: l.month + (afterLeap ? 1 : 0), day: l.day };
   }
-  return { year: lunarYear, month: lunarMonth, day: lunarDay };
+  const fmt = intlLunarFormatter();
+  const { year, day } = readIntlLunar(fmt, date);
+  let monthOrdinal = 0;
+  let first = new Date(date.getTime() - (day - 1) * DAY_MS);
+  while (readIntlLunar(fmt, first).year === year) {
+    monthOrdinal += 1;
+    const prev = new Date(first.getTime() - DAY_MS);
+    first = new Date(prev.getTime() - (readIntlLunar(fmt, prev).day - 1) * DAY_MS);
+  }
+  return { year, monthOrdinal, day };
 }
 
 export function formatLunarDate(year: number, month: number, day: number): string {
@@ -140,11 +207,12 @@ export function formatLunarDate(year: number, month: number, day: number): strin
     }
   }
   try {
-    const d = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
+    const d = utcDate(year, month, day);
     const fmt = new Intl.DateTimeFormat('ko-KR-u-ca-chinese', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
+      timeZone: 'UTC',
     });
     return `음력 ${fmt.format(d)}`;
   } catch {
@@ -191,7 +259,7 @@ export function getCalendarInfo(params: {
     dayShift += 1;
   }
 
-  const adjDate = new Date(Date.UTC(solar.year, solar.month - 1, solar.day + dayShift));
+  const adjDate = utcDate(solar.year, solar.month, solar.day + dayShift);
   const effYear = adjDate.getUTCFullYear();
   const effMonth = adjDate.getUTCMonth() + 1;
   const effDay = adjDate.getUTCDate();
@@ -209,11 +277,10 @@ export function getCalendarInfo(params: {
 
   // Year boundary logic
   let taiyiYearUsed = effYear;
+  // Before Lichun (315 deg) in Jan/Feb belongs to previous year
+  const solarTermYear = effMonth <= 2 && lon >= 270 && lon < 315 ? effYear - 1 : effYear;
   if (params.yearBoundary === 'lichun') {
-    // Before Lichun (315 deg) in Jan/Feb belongs to previous year
-    if (effMonth <= 2 && lon >= 270 && lon < 315) {
-      taiyiYearUsed = effYear - 1;
-    }
+    taiyiYearUsed = solarTermYear;
   } else if (params.yearBoundary === 'dongzhi') {
     // After Dongzhi (270 deg) in Dec belongs to next year
     if (effMonth === 12 && lon >= 270) {
@@ -221,8 +288,8 @@ export function getCalendarInfo(params: {
     }
   }
 
-  // Year Pillar: 1984 is 甲子 (index 0)
-  const yearIndex60 = taiyiYearUsed - 1984;
+  // Year Pillar: 1984 is 甲子 (index 0). 간지의 해는 연도 경계 설정과 무관하게 입춘에 바뀐다.
+  const yearIndex60 = solarTermYear - 1984;
   const yearPillar = makePillar(yearIndex60);
 
   // Month Pillar: based on solar longitude (寅月 starts at 315 deg 입춘)
@@ -255,9 +322,12 @@ export function getCalendarInfo(params: {
   const dayIndex60 = jdn - 2415021 + 10;
   const dayPillar = makePillar(dayIndex60);
 
+  // 23시부터는 다음 날의 자시이므로, 일진이 아직 안 바뀌었어도 시주·적시는 다음 날 기준으로 센다.
+  const hourDayOffset = effHour === 23 && minuteOfDay < boundaryMinute ? 1 : 0;
+
   // Hour Pillar: 23:00~01:00 = 子(0), 01:00~03:00 = 丑(1) ...
   const hourBranch = Math.floor(((effHour + 1) % 24) / 2);
-  const dayStemIdx = ((dayPillar.index60 % 10) + 10) % 10;
+  const dayStemIdx = (dayPillar.index60 + hourDayOffset) % 10;
   // 五鼠遁: 甲己還加甲(0), 乙庚丙作初(2), 丙辛從戊起(4), 丁壬庚子居(6), 戊癸壬子(8)
   const firstHourStem = (dayStemIdx % 5) * 2;
   const hourStem = (firstHourStem + hourBranch) % 10;
@@ -281,5 +351,7 @@ export function getCalendarInfo(params: {
     solarTerm,
     isYangSolarHalf,
     taiyiYearUsed,
+    solarTermYear,
+    hourDayOffset,
   };
 }
